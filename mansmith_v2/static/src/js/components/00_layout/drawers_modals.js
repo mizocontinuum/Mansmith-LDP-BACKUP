@@ -96,7 +96,6 @@ export class DrawersAndModals extends Component {
                 this.store.privacyOpen ||
                 this.store.activeConference ||
                 this.store.activeAward ||
-                this.store.scholarOpen ||
                 this.store.activeDivision ||
                 this.store.searchOpen
         );
@@ -441,20 +440,6 @@ export class DrawersAndModals extends Component {
     onViewConferencesFromAward() {
         this.store.activeAward = null;
         this.store.scrollToSection("conferences");
-    }
-
-    onCloseScholar() {
-        this.store.scholarOpen = false;
-    }
-
-    onApplyScholar() {
-        this.store.scholarOpen = false;
-        this.store.jumpToInquiry("Mansmith Executive Scholar Program");
-    }
-
-    onViewScheduleFromScholar() {
-        this.store.scholarOpen = false;
-        this.store.scrollToSection("practice-events");
     }
 
     onCloseDivision() {

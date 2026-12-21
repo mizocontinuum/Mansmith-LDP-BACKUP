@@ -12,6 +12,7 @@ let toastTimerId = null;
 const THEME_STORAGE_KEY = "mansmith_theme";
 const INQUIRIES_STORAGE_KEY = "mansmith_inquiries_v1";
 const RESERVATIONS_STORAGE_KEY = "mansmith_reservations_v1";
+const SCHOLAR_APPLICATIONS_STORAGE_KEY = "mansmith_scholar_applications_v1";
 
 const SECTION_TO_NAV = {
     top: "home",
@@ -76,11 +77,27 @@ function parseHashRoute(rawHash) {
     if (hash === "#books" || hash === "#books-page" || hash === "#bookstore") {
         return { page: "books", sectionId: null };
     }
+    if (
+        hash === "#executive-scholar" ||
+        hash === "#executive-scholar-page" ||
+        hash === "#scholar"
+    ) {
+        return { page: "executive-scholar", sectionId: null, eventId: null };
+    }
+    const rawTrimmed = String(rawHash || "").trim();
+    const eventMatch = rawTrimmed.match(/^#event\/([^/?#]+)/i);
+    if (eventMatch && eventMatch[1]) {
+        return {
+            page: "event-detail",
+            sectionId: null,
+            eventId: decodeURIComponent(eventMatch[1]),
+        };
+    }
     const bare = hash.startsWith("#") ? hash.slice(1) : hash;
     if (HOME_SECTION_HASHES.has(bare)) {
-        return { page: "home", sectionId: bare };
+        return { page: "home", sectionId: bare, eventId: null };
     }
-    return { page: "home", sectionId: null };
+    return { page: "home", sectionId: null, eventId: null };
 }
 
 function loadInitialRoute() {
@@ -156,20 +173,25 @@ function createMansmithStore() {
         inquiryTopic: "2026 Mansmith Prosperity Forum",
         inquiryRequestSeq: 0,
         activePage: initialPage,
+        activeEventId: initialRoute.eventId || null,
         initialSectionId: initialRoute.sectionId,
         selectedBookId: null,
         activeNav:
             initialPage === "who-we-are"
                 ? "about"
-                : initialPage === "about" ||
-                    initialPage === "conferences" ||
-                    initialPage === "awards" ||
-                    initialPage === "events" ||
-                    initialPage === "in-house" ||
-                    initialPage === "books" ||
-                    initialPage === "privacy"
-                  ? initialPage
-                  : SECTION_TO_NAV[initialRoute.sectionId] || "home",
+                : initialPage === "event-detail"
+                  ? "events"
+                  : initialPage === "executive-scholar"
+                    ? "home"
+                    : initialPage === "about" ||
+                        initialPage === "conferences" ||
+                        initialPage === "awards" ||
+                        initialPage === "events" ||
+                        initialPage === "in-house" ||
+                        initialPage === "books" ||
+                        initialPage === "privacy"
+                      ? initialPage
+                      : SECTION_TO_NAV[initialRoute.sectionId] || "home",
         programsCatalog: SEMINAR_PROGRAMS.map((p) => ({ ...p })),
         awardsCatalog: AWARD_PROGRAMS.map((a) => ({ ...a })),
         inHouseCatalog: IN_HOUSE_MODULES.map((m) => ({
@@ -336,6 +358,12 @@ function createMansmithStore() {
             store.activeDivision = division;
         },
 
+        openEventDetail(programId) {
+            if (!programId) return;
+            store.activeEventId = programId;
+            store.openPage("event-detail", null, `#event/${encodeURIComponent(programId)}`);
+        },
+
         openPage(page, sectionId = null, hashOverride = null, historyMode = "push") {
             const nextPage =
                 page === "about"
@@ -348,13 +376,17 @@ function createMansmithStore() {
                           ? "awards"
                           : page === "events"
                             ? "events"
-                            : page === "in-house"
-                              ? "in-house"
-                              : page === "books"
-                                ? "books"
-                                : page === "privacy"
-                                  ? "privacy"
-                                  : "home";
+                            : page === "event-detail"
+                              ? "event-detail"
+                              : page === "in-house"
+                                ? "in-house"
+                                : page === "books"
+                                  ? "books"
+                                  : page === "privacy"
+                                    ? "privacy"
+                                    : page === "executive-scholar"
+                                      ? "executive-scholar"
+                                      : "home";
             store.activePage = nextPage;
             store.initialSectionId = null;
 
@@ -378,11 +410,20 @@ function createMansmithStore() {
                 nextPage === "conferences" ||
                 nextPage === "awards" ||
                 nextPage === "events" ||
+                nextPage === "event-detail" ||
                 nextPage === "in-house" ||
                 nextPage === "books" ||
-                nextPage === "privacy"
+                nextPage === "privacy" ||
+                nextPage === "executive-scholar"
             ) {
-                store.activeNav = nextPage === "who-we-are" ? "about" : nextPage;
+                store.activeNav =
+                    nextPage === "who-we-are"
+                        ? "about"
+                        : nextPage === "event-detail"
+                          ? "events"
+                          : nextPage === "executive-scholar"
+                            ? "home"
+                            : nextPage;
                 const defaultHash =
                     nextPage === "about"
                         ? "#about-us"
@@ -394,11 +435,15 @@ function createMansmithStore() {
                               ? "#awards"
                               : nextPage === "events"
                                 ? "#public-schedule"
-                                : nextPage === "in-house"
-                                  ? "#in-house"
-                                  : nextPage === "books"
-                                    ? "#books"
-                                    : "#privacy-policy";
+                                : nextPage === "event-detail"
+                                  ? `#event/${encodeURIComponent(store.activeEventId || (store.programsCatalog[0] && store.programsCatalog[0].id) || "prog-consumer-behavior")}`
+                                  : nextPage === "in-house"
+                                    ? "#in-house"
+                                    : nextPage === "books"
+                                      ? "#books"
+                                      : nextPage === "executive-scholar"
+                                        ? "#executive-scholar"
+                                        : "#privacy-policy";
                 updateHistoryHash(hashOverride || defaultHash);
                 smoothScrollToY(0, 560);
                 return;
@@ -426,6 +471,9 @@ function createMansmithStore() {
             if (typeof window === "undefined") return;
             store.closeAllModals();
             const route = parseHashRoute(window.location.hash);
+            if (route.page === "event-detail" && route.eventId) {
+                store.activeEventId = route.eventId;
+            }
             store.openPage(route.page, route.sectionId, null, "none");
         },
 
@@ -530,6 +578,47 @@ function createMansmithStore() {
             const reference = buildReservationReference(seqNumber);
             store.clearCart();
             return { ok: true, reference, totalPhp };
+        },
+
+        async submitScholarApplication(payload) {
+            const firstName = String(payload?.firstName || "").trim();
+            const lastName = String(payload?.lastName || "").trim();
+            const position = String(payload?.position || "").trim();
+            const company = String(payload?.company || "").trim();
+            const mobile = String(payload?.mobile || "").trim();
+            const companyEmail = String(payload?.companyEmail || "").trim();
+            const specialization = String(payload?.specialization || "").trim();
+            if (
+                !firstName ||
+                !lastName ||
+                !position ||
+                !company ||
+                !mobile ||
+                !companyEmail ||
+                !specialization
+            ) {
+                return { ok: false, error: "Please complete all required fields." };
+            }
+            const record = {
+                id: Date.now(),
+                lastSeminar: String(payload?.lastSeminar || "").trim(),
+                firstName,
+                lastName,
+                position,
+                company,
+                mobile,
+                companyEmail,
+                altEmail: String(payload?.altEmail || "").trim(),
+                specialization,
+                createdAt: new Date().toISOString(),
+            };
+            const seqNumber = appendLocalRecord(SCHOLAR_APPLICATIONS_STORAGE_KEY, record);
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, "0");
+            const d = String(now.getDate()).padStart(2, "0");
+            const reference = `MES-${y}${m}${d}-${seqNumber}`;
+            return { ok: true, reference, record };
         },
     });
 

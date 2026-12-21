@@ -26,6 +26,10 @@
                         <template data-component="EventsPage"></template>
                         <template data-component="FooterCinema"></template>
                     </template>
+                    <template data-elif="store.activePage === 'event-detail'">
+                        <template data-component="EventDetailPage"></template>
+                        <template data-component="FooterCinema"></template>
+                    </template>
                     <template data-elif="store.activePage === 'in-house'">
                         <template data-component="InHousePage"></template>
                         <template data-component="FooterCinema"></template>
@@ -36,6 +40,10 @@
                     </template>
                     <template data-elif="store.activePage === 'privacy'">
                         <template data-component="PrivacyPolicyPage"></template>
+                        <template data-component="FooterCinema"></template>
+                    </template>
+                    <template data-elif="store.activePage === 'executive-scholar'">
+                        <template data-component="ExecutiveScholarPage"></template>
                         <template data-component="FooterCinema"></template>
                     </template>
                     <template data-else="">

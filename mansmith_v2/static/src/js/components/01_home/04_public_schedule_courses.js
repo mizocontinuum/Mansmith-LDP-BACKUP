@@ -78,7 +78,7 @@ export class Courses3D extends Component {
     }
 
     onOpenScholarModal() {
-        this.store.scholarOpen = true;
+        this.store.openPage("executive-scholar");
     }
 
     onViewEvents() {

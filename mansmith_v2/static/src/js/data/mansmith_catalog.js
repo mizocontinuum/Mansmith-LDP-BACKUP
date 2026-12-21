@@ -106,6 +106,63 @@ export const FEATURED_EVENTS = [
     },
 ];
 
+const SPEAKER_PROFILES = {
+    chiqui: {
+        id: "chiqui-escareal-go",
+        name: "Chiqui Escareal-Go",
+        role: "CEO | Marketing Anthropologist | Chief Behavioral Strategist",
+        photoUrl: `${IMG_BASE}/who_we_are/partner-chiqui.jpg`,
+        credentials: [
+            "Co-author/editor of 10 marketing and entrepreneurship books",
+            "Former Chair of the Women’s Business Council Philippines",
+            "Executive Scholar in Marketing and Sales (Kellogg Business School, Northwestern University)",
+            "Finished the Advanced Management Program (IESE Business School New York and Barcelona)",
+            "Took advanced marketing programs at Columbia Business School (CEIBS campus), Harvard Business School, and University of California-Berkeley",
+            "Certified Executive Coach (Behavioral Coaching Institute) and Certified A.I. Training Facilitator (Company of Experts USA)",
+            "Awarded Top Filipina Entrepreneur 2011 (Trailblazer), Go Negosyo Enabler Awardee 2014, and ASEAN Women Entrepreneur Network Awardee 2015",
+            "Mansmith is the first private company awarded Agora Awards in Nation Building",
+            "Graduated from De La Salle University with a double degree in Communication Arts and Marketing Management (Accelerated Program)",
+            "Graduated MA in English Language and Literature Teaching (Ateneo de Manila University) and M.A. in Anthropology (University of the Philippines)",
+        ],
+    },
+    josiah: {
+        id: "josiah-go",
+        name: "Josiah Go",
+        role: "Chairman & Chief Innovation Strategist",
+        photoUrl: `${IMG_BASE}/who_we_are/partner-josiah.jpg`,
+        credentials: [
+            "Most awarded marketing educator in the Philippines and chair of Mansmith and Fielders, Inc.",
+            "Best-selling author of Philippine marketing, entrepreneurship, and innovation textbooks",
+            "Founder of the Market-Driving Strategy and Business Model Innovation frameworks",
+            "Mentor to thousands of CEOs, CMOs, founders, and senior commercial executives across Asia-Pacific",
+            "Lead architect of Mansmith’s executive summits including the Market Masters Conference and Prosperity Forum",
+        ],
+    },
+    rowen: {
+        id: "rowen-untivero",
+        name: "Rowen Untivero",
+        role: "President | Sales & Commercial Leadership Specialist",
+        photoUrl: `${IMG_BASE}/who_we_are/partner-rowen.jpg`,
+        credentials: [
+            "Seasoned commercial executive leading B2B sales, key account, and distributor transformation programs",
+            "Specializes in enterprise sales force cadence, territory planning, and margin-first negotiation",
+            "Facilitates practical workshops for FMCG, pharmaceutical, telco, and industrial sales organizations",
+            "Recognized practitioner in building scalable revenue governance and trade execution teams",
+        ],
+    },
+    emilio: {
+        id: "emilio-macasaet",
+        name: "Emilio Macasaet",
+        role: "Executive Faculty | Strategic Planning & Innovation",
+        photoUrl: `${IMG_BASE}/who_we_are/partner-emilio.jpg`,
+        credentials: [
+            "Senior strategist advising Philippine and regional enterprises on portfolio growth and competitive pivots",
+            "Guides cross-functional leadership cohorts through diagnostic growth sprints and 90-day operating plans",
+            "Deep cross-industry experience spanning consumer goods, retail, financial services, and B2B technology",
+        ],
+    },
+};
+
 export const SEMINAR_PROGRAMS = [
     {
         id: "prog-consumer-behavior",
@@ -116,39 +173,92 @@ export const SEMINAR_PROGRAMS = [
         scheduleStatus: "scheduled",
         dateLabel: "January 19, 2026",
         monthLabel: "JAN",
+        monthFullLabel: "January 2026",
         dayLabel: "19",
-        timeLabel: "9 AM – 5 PM",
+        timeLabel: "9:00 AM – 5:00 PM",
         startDateLabel: "Jan 19, 2026 · 9:00 AM",
         endDateLabel: "Jan 19, 2026 · 5:00 PM",
         registrationDeadline: "Jan 14, 2026",
+        icsStartUTC: "20260119T010000Z",
+        icsEndUTC: "20260119T090000Z",
         formatLabel: "Face-to-Face Seminar",
         venueLabel: "Ortigas Center, Pasig City",
         imageUrl: ASSET_URLS.eventConsumerBehavior,
         posterCrop: true,
+        promoBanner: "4+1 FREE Group Discount — 5th Participant FREE of Charge",
         faculty: "Chiqui Escareal-Go",
         pricePhp: 8800,
         priceNote: "Full-day Face-to-Face seminar · Lunch & workbook included",
         audience: "Marketing Directors, Brand Managers, Consumer Insights Leads, and Commercial Planners",
+        overviewParagraphs: [
+            "This one-day program examines how consumer beliefs, perceptions, and biases influence purchase and usage decisions; and how marketers can apply behavioral theories to guide those decisions with greater precision and empathy. Using these frameworks, participants learn to formulate marketing, sales, and implementation plans, as well as product and user design, that work with the consumer’s often irrational decision-making rather than against it.",
+            "The program integrates psychological risk-taking, cognitive bias awareness, consumer coping frameworks, and a scientific approach to experimentation. In this edition, these tools are applied with a special focus on how global tensions, supply disruptions, and economic uncertainty amplify irrational consumer behavior — and what that means for marketers who need to stay relevant, reassuring, and commercially effective.",
+        ],
+        participantBenefits: [
+            "Gain new frameworks for understanding customers — including those unaware of their own shifting behaviors, fears, or desires",
+            "Design experiments and marketing interventions that work in both stable and volatile demand environments",
+            "Build critical thinking skills that connect macro disruptions to micro consumer decisions",
+            "Apply behavioral economics tools to a wide range of consumer mindsets — from aspirational to anxious, from rational to fear-driven",
+            "Strengthen self-awareness and empathy for more effective leadership, collaboration, and consumer connection",
+        ],
+        companyBenefits: [
+            "Gain teams that generate fresh, executable ideas — and know how to adapt them when market conditions shift",
+            "Build deeper customer-centricity with clearer thinking on solving real marketing and sales problems",
+            "Develop stronger critical thinking and insighting capabilities across the team",
+            "Create institutional capacity for rapid experimentation and strategy pivots in uncertain environments",
+            "Sustain competitive advantage through brand trust and consumer loyalty — even in turbulent times",
+        ],
         modules: [
             {
                 code: "01",
-                title: "Buyer Psychology & Needs Architecture",
+                title: "Consumer Psychology in Disrupted Environments: Beliefs, Perceptions & Memories",
                 summary:
-                    "Decode rational and emotional drivers behind Philippine consumer switching, trading down, and category loyalty.",
+                    "Decode rational and emotional drivers behind Philippine consumer switching, trading down, and category loyalty under economic uncertainty.",
             },
             {
                 code: "02",
-                title: "Behavioral Nudges & Choice Friction",
+                title: "Choice Architecture and Biases Under Stress + Pricing Psychology",
                 summary:
-                    "Identify subtle behavioral cues across retail shelves, digital touchpoints, and pricing tiers that convert hesitating buyers.",
+                    "Identify cognitive biases across retail shelves, digital touchpoints, and pricing tiers that guide hesitating buyers without heavy discounting.",
             },
             {
                 code: "03",
-                title: "Applied Positioning & Messaging Lab",
+                title: "Consumer Coping Behavior Framework (during Disruptions)",
                 summary:
-                    "Translate live consumer research into sharper campaign promises and value framing that resist price-war commoditization.",
+                    "Map how households and businesses adapt purchase frequency, pack sizes, and brand portfolios when budgets tighten.",
+            },
+            {
+                code: "04",
+                title: "Behavioral Economics as a Strategic Toolkit: 6-Step BE Framework, Experimentation & Nudge",
+                summary:
+                    "Translate consumer insight into testable campaign nudges, positioning promises, and measurable commercial outcomes.",
             },
         ],
+        industries: [
+            "Airline",
+            "Appliance & Department Stores",
+            "Bicycles / Vehicles",
+            "Charity",
+            "Digital Photography",
+            "E-commerce",
+            "FMCG",
+            "Food and Beverage",
+            "Insurance / Investments",
+            "Lottery / Gambling",
+            "Media",
+            "Medicines & Vaccinations",
+            "Military",
+            "Mobile Phones",
+            "Restaurant",
+            "Sin Products",
+            "Supermarket",
+            "Watches",
+        ],
+        whoShouldAttend:
+            "Ideal for marketers at all levels who need sharper tools for connecting brands to consumers and driving sales. Sales teams, brand and category managers, and change management or innovation groups will equally benefit from the behavioral science and psychology concepts covered.",
+        methodology:
+            "This program applies adult learning principles through diverse, real-world case examples drawn from multiple industries — so participants can immediately connect insights to their own products and markets. Sessions combine short lectures, class discussions, and hands-on workshops designed for direct application.",
+        speakers: [SPEAKER_PROFILES.chiqui],
     },
     {
         id: "prog-prosperity-forum",
@@ -159,19 +269,39 @@ export const SEMINAR_PROGRAMS = [
         scheduleStatus: "scheduled",
         dateLabel: "December 2, 2026",
         monthLabel: "DEC",
+        monthFullLabel: "December 2026",
         dayLabel: "02",
         timeLabel: "1:30 PM – 5:00 PM",
         startDateLabel: "Dec 2, 2026 · 1:30 PM",
         endDateLabel: "Dec 2, 2026 · 5:00 PM",
         registrationDeadline: "Nov 27, 2026",
+        icsStartUTC: "20261202T053000Z",
+        icsEndUTC: "20261202T090000Z",
         formatLabel: "Live via Zoom",
         venueLabel: "Live via Zoom",
         imageUrl: ASSET_URLS.prosperityForum,
         posterCrop: false,
+        promoBanner: "Executive Team Rate Available — Group Reservations Welcome",
         faculty: "Chiqui Escareal-Go & Josiah Go",
         pricePhp: 4500,
         priceNote: "Per seat · Group rates available",
         audience: "CEOs, Founders, General Managers, and Senior Commercial Leaders",
+        overviewParagraphs: [
+            "When consumer spending tightens and operating costs climb, conventional annual plans break down fast. The 2026 Mansmith Prosperity Forum equips executive teams with a disciplined playbook to separate temporary demand dips from structural shifts — and turn caution into sharper market positioning.",
+            "Co-led by Mansmith CEO Chiqui Escareal-Go and Chairman Josiah Go, this high-density half-day live forum blends economic reality checks, real business-model pivots, and trust-building leadership practices ready for immediate boardroom execution in 2027.",
+        ],
+        participantBenefits: [
+            "Apply the Reasoning Stack to diagnose whether revenue slowdown is cyclical, structural, or execution-driven",
+            "Identify high-margin pivot options across packaging, channels, and pricing before cutting core capabilities",
+            "Learn practical communication rituals that rebuild employee, customer, and partner trust during uncertainty",
+            "Leave with a prioritized executive checklist for Q1 strategic planning and budget reallocation",
+        ],
+        companyBenefits: [
+            "Align C-suite, marketing, sales, and operations around a shared economic diagnosis",
+            "Protect contribution margins without sacrificing long-term brand credibility",
+            "Accelerate cross-functional decision speed when market signals change mid-quarter",
+            "Strengthen organizational resilience and customer retention in a price-sensitive climate",
+        ],
         modules: [
             {
                 code: "01",
@@ -192,6 +322,21 @@ export const SEMINAR_PROGRAMS = [
                     "Align frontline teams, partners, and customers through clear accountability and transparent communication in uncertain quarters.",
             },
         ],
+        industries: [
+            "Conglomerates",
+            "FMCG",
+            "Retail & E-commerce",
+            "Financial Services",
+            "Real Estate & Property",
+            "Hospitality & F&B",
+            "Manufacturing",
+            "SMEs & Family Enterprises",
+        ],
+        whoShouldAttend:
+            "Built for CEOs, founders, business unit heads, general managers, CFOs, CMOs, and senior directors steering teams through margin pressure, slower demand, or strategic transformation.",
+        methodology:
+            "A focused live virtual executive briefing combining twin keynote frameworks, real Philippine turnaround case studies, interactive polling, and moderated executive Q&A.",
+        speakers: [SPEAKER_PROFILES.chiqui, SPEAKER_PROFILES.josiah],
     },
     {
         id: "prog-market-driving-summit",
@@ -202,19 +347,39 @@ export const SEMINAR_PROGRAMS = [
         scheduleStatus: "scheduled",
         dateLabel: "October 15, 2026",
         monthLabel: "OCT",
+        monthFullLabel: "October 2026",
         dayLabel: "15",
         timeLabel: "9:00 AM – 4:30 PM",
         startDateLabel: "Oct 15, 2026 · 9:00 AM",
         endDateLabel: "Oct 15, 2026 · 4:30 PM",
         registrationDeadline: "Oct 9, 2026",
+        icsStartUTC: "20261015T010000Z",
+        icsEndUTC: "20261015T083000Z",
         formatLabel: "Makati & Hybrid",
-        venueLabel: "Makati & Live Stream",
+        venueLabel: "Makati City & Live Stream",
         imageUrl: ASSET_URLS.businessSummit,
         posterCrop: false,
+        promoBanner: "Hybrid Access — Attend On-Site in Makati or via Live Stream",
         faculty: "Josiah Go & Chiqui Escareal-Go",
         pricePhp: 8500,
         priceNote: "Full-day pass with digital workbook",
         audience: "Chief Marketing Officers, Product Directors, and Category Heads",
+        overviewParagraphs: [
+            "Listening closely to existing customers keeps brands competitive — but creating new growth requires shaping what customers come to expect next. The Market-Driving Innovation Summit unpacks how category leaders redefine value curves, unlock non-customers, and neutralize price wars.",
+            "Through live dissection of Philippine and regional breakthroughs, participants learn how to turn customer pain points into defensible business-model innovations backed by disciplined go-to-market execution.",
+        ],
+        participantBenefits: [
+            "Distinguish market-driven optimization from breakthrough market-driving strategy",
+            "Reconstruct your category’s value curve to eliminate low-value cost and amplify true differentiators",
+            "Build clear hypotheses for converting non-customers and adjacent segments",
+            "Translate bold innovation ideas into commercial launch plans with measurable milestones",
+        ],
+        companyBenefits: [
+            "Break free from copycat product launches and discounting cycles",
+            "Focus R&D and marketing budgets on higher-differentiation opportunities",
+            "Equip brand, product, and trade teams with a shared innovation vocabulary",
+            "Establish repeatable frameworks for annual portfolio and business model renewal",
+        ],
         modules: [
             {
                 code: "01",
@@ -230,11 +395,32 @@ export const SEMINAR_PROGRAMS = [
             },
             {
                 code: "03",
+                title: "Non-Customer Conversion Playbooks",
+                summary:
+                    "Spot underserved buyer tiers and redesign access, format, and pricing barriers to expand total addressable demand.",
+            },
+            {
+                code: "04",
                 title: "Go-to-Market Commercialization",
                 summary:
                     "Translate strategic positioning into trade terms, sales force incentives, and launch milestones.",
             },
         ],
+        industries: [
+            "Consumer Goods",
+            "SaaS & Technology",
+            "Telecommunications",
+            "Healthcare & Pharma",
+            "Automotive",
+            "Food Service",
+            "Banking & Fintech",
+            "Modern Retail",
+        ],
+        whoShouldAttend:
+            "Designed for Chief Marketing Officers, Innovation Heads, Product Directors, Category Managers, Strategy Leads, and entrepreneurs preparing next-wave offerings.",
+        methodology:
+            "Full-day summit combining keynote frameworks, multi-industry case breakdowns, live panel insights, and guided innovation worksheets.",
+        speakers: [SPEAKER_PROFILES.josiah, SPEAKER_PROFILES.chiqui],
     },
     {
         id: "prog-b2b-account-growth",
@@ -245,19 +431,39 @@ export const SEMINAR_PROGRAMS = [
         scheduleStatus: "scheduled",
         dateLabel: "November 12–13, 2026",
         monthLabel: "NOV",
+        monthFullLabel: "November 2026",
         dayLabel: "12",
         timeLabel: "9:00 AM – 12:30 PM",
         startDateLabel: "Nov 12, 2026 · 9:00 AM",
         endDateLabel: "Nov 13, 2026 · 12:30 PM",
         registrationDeadline: "Nov 6, 2026",
+        icsStartUTC: "20261112T010000Z",
+        icsEndUTC: "20261113T043000Z",
         formatLabel: "Live via Zoom",
         venueLabel: "Live via Zoom",
         imageUrl: ASSET_URLS.trackSales,
         posterCrop: false,
-        faculty: "Mansmith Commercial Practice",
+        promoBanner: "2-Morning Certification Track · Templates & Playbook Included",
+        faculty: "Rowen Untivero & Mansmith Commercial Practice",
         pricePhp: 7800,
         priceNote: "2-morning certification track",
         audience: "National Sales Managers, Key Account Directors, and B2B Leads",
+        overviewParagraphs: [
+            "Enterprise buyers are scrutinizing every line item, multiplying approval layers, and squeezing supplier margins. This two-morning intensive equips B2B account leaders to move beyond transactional quoting and build strategic partnerships rooted in measurable client value.",
+            "Participants work directly on real account maps, buying-committee politics, and structured negotiation concessions — leaving with a repeatable playbook to defend price integrity and expand wallet share across flagship accounts.",
+        ],
+        participantBenefits: [
+            "Map multi-stakeholder buying committees to uncover hidden blockers and executive sponsors",
+            "Anchor enterprise negotiations on total cost of ownership and ROI instead of unit price",
+            "Design structured give-get concession ladders that protect gross margin",
+            "Run executive-ready Quarterly Business Reviews (QBRs) that generate upsell pipelines",
+        ],
+        companyBenefits: [
+            "Reduce unnecessary margin leakage on renewals and annual supply contracts",
+            "Increase retention and multi-line penetration within top revenue-generating accounts",
+            "Standardize key account planning across national and regional sales teams",
+            "Shorten complex B2B sales cycles through clearer stakeholder engagement",
+        ],
         modules: [
             {
                 code: "01",
@@ -275,9 +481,23 @@ export const SEMINAR_PROGRAMS = [
                 code: "03",
                 title: "Account Expansion Playbooks",
                 summary:
-                    "Build quarterly business reviews that uncover cross-division upsell opportunities.",
+                    "Build quarterly business reviews that uncover cross-division upsell opportunities and lock in preferred-vendor status.",
             },
         ],
+        industries: [
+            "B2B Technology",
+            "FMCG Modern Trade",
+            "Pharmaceuticals",
+            "Logistics & Supply Chain",
+            "Industrial Manufacturing",
+            "Corporate Banking",
+            "Telecom Enterprise",
+        ],
+        whoShouldAttend:
+            "Essential for Key Account Managers, National Sales Managers, Enterprise Account Executives, Business Development Directors, and Commercial Leads handling major corporate accounts.",
+        methodology:
+            "Two interactive live virtual mornings blending practical frameworks, negotiation role-play clinics, peer coaching, and downloadable account-planning templates.",
+        speakers: [SPEAKER_PROFILES.rowen],
     },
     {
         id: "prog-sales-force-cadence",
@@ -288,19 +508,39 @@ export const SEMINAR_PROGRAMS = [
         scheduleStatus: "scheduled",
         dateLabel: "November 19, 2026",
         monthLabel: "NOV",
+        monthFullLabel: "November 2026",
         dayLabel: "19",
         timeLabel: "9:00 AM – 4:00 PM",
         startDateLabel: "Nov 19, 2026 · 9:00 AM",
         endDateLabel: "Nov 19, 2026 · 4:00 PM",
         registrationDeadline: "Nov 13, 2026",
+        icsStartUTC: "20261119T010000Z",
+        icsEndUTC: "20261119T080000Z",
         formatLabel: "Live via Zoom",
         venueLabel: "Live via Zoom",
         imageUrl: ASSET_URLS.trackSalesMgmt,
         posterCrop: false,
-        faculty: "Mansmith Commercial Practice",
+        promoBanner: "Includes Territory Sizing & Distributor Scorecard Toolkit",
+        faculty: "Rowen Untivero & Mansmith Commercial Practice",
         pricePhp: 6800,
         priceNote: "Full-day workshop with channel toolkit",
         audience: "VP Sales, Regional Sales Managers, and Trade Marketing Heads",
+        overviewParagraphs: [
+            "Strong brands lose momentum when field coverage is uneven, quotas reward volume over profit, or distributor incentives fall out of sync. This full-day workshop shows sales leaders how to engineer predictable territory productivity and disciplined channel execution.",
+            "Through diagnostic scorecards and real trade scenarios, leaders learn how to balance numeric distribution, call effectiveness, and joint business planning across modern trade, general trade, and regional distributors.",
+        ],
+        participantBenefits: [
+            "Design fair, data-backed territories and call-frequency rhythms that boost coverage efficiency",
+            "Align sales incentives with profitable product mix, collections, and account health",
+            "Evaluate distributor performance using structured operational and margin scorecards",
+            "Coach field supervisors to lead consistent weekly pipeline and route reviews",
+        ],
+        companyBenefits: [
+            "Improve sales-to-cost efficiency across regional field forces",
+            "Eliminate channel conflict and margin erosion between trade tiers",
+            "Strengthen forecasting accuracy and execution consistency month over month",
+            "Build scalable distributor partnerships grounded in mutual KPIs",
+        ],
         modules: [
             {
                 code: "01",
@@ -312,9 +552,28 @@ export const SEMINAR_PROGRAMS = [
                 code: "02",
                 title: "Trade Margin & Distributor Governance",
                 summary:
-                    "Align modern trade and regional distributor agreements with joint business planning KPIs.",
+                    "Align modern trade and regional distributor agreements with joint business planning KPIs and service-level scorecards.",
+            },
+            {
+                code: "03",
+                title: "Coaching Cadence & Pipeline Reviews",
+                summary:
+                    "Establish weekly operating rhythms that turn lagging sales reports into proactive frontline coaching.",
             },
         ],
+        industries: [
+            "FMCG & Consumer Distribution",
+            "Beverage & Food Manufacturing",
+            "Agri-Business",
+            "Construction Materials",
+            "Healthcare Distribution",
+            "Retail Chains",
+        ],
+        whoShouldAttend:
+            "Tailored for VPs of Sales, Regional and Area Sales Managers, Trade Marketing Managers, Channel Heads, and Distributor Account Leads.",
+        methodology:
+            "Practical full-day online workshop combining benchmark frameworks, diagnostic calculation exercises, case clinics, and ready-to-use Excel scorecards.",
+        speakers: [SPEAKER_PROFILES.rowen],
     },
     {
         id: "prog-entrepreneurial-scale",
@@ -325,19 +584,39 @@ export const SEMINAR_PROGRAMS = [
         scheduleStatus: "scheduled",
         dateLabel: "December 8, 2026",
         monthLabel: "DEC",
+        monthFullLabel: "December 2026",
         dayLabel: "08",
         timeLabel: "1:00 PM – 5:00 PM",
         startDateLabel: "Dec 8, 2026 · 1:00 PM",
         endDateLabel: "Dec 8, 2026 · 5:00 PM",
         registrationDeadline: "Dec 3, 2026",
+        icsStartUTC: "20261208T050000Z",
+        icsEndUTC: "20261208T090000Z",
         formatLabel: "Live via Zoom",
         venueLabel: "Live via Zoom",
         imageUrl: ASSET_URLS.trackEntrepreneurship,
         posterCrop: false,
+        promoBanner: "Interactive Founder Sprint · Practical Cash & Margin Audit",
         faculty: "Josiah Go & Day 8 Faculty",
         pricePhp: 5500,
         priceNote: "Interactive half-day founder sprint",
         audience: "Founders, MSME Owners, and Second-Generation Enterprise Leaders",
+        overviewParagraphs: [
+            "Revenue growth hides fragile economics until cash gets tight. The Entrepreneurial Growth & Margin Blueprint helps founders and MSME leaders inspect their unit economics honestly, sharpen what truly differentiates their offer, and scale without over-extending working capital.",
+            "Led by Josiah Go and Day 8 Business Academy faculty, this compact afternoon sprint replaces theory with grounded founder checklists, margin audits, and repeatable customer-retention systems.",
+        ],
+        participantBenefits: [
+            "Stress-test gross contribution margin and cash conversion per SKU or service line",
+            "Pinpoint repeatable differentiators that protect pricing power against low-cost rivals",
+            "Structure founder priorities around high-leverage commercial decisions each quarter",
+            "Evaluate expansion options — branches, channels, or new offers — before committing capital",
+        ],
+        companyBenefits: [
+            "Strengthen cash flow resilience and profitability before scaling headcount",
+            "Reduce dependency on founder firefighting with clearer commercial KPIs",
+            "Replace reactive price-cutting with value-packed bundles and repeat-buyer systems",
+            "Create a practical 90-day growth roadmap realistic for SME resources",
+        ],
         modules: [
             {
                 code: "01",
@@ -351,7 +630,26 @@ export const SEMINAR_PROGRAMS = [
                 summary:
                     "Replace commodity price competition with defensible service bundles and sticky customer cohorts.",
             },
+            {
+                code: "03",
+                title: "Disciplined Scaling Cadence",
+                summary:
+                    "Build monthly financial and customer scorecards that keep growth aligned with team capacity and cash.",
+            },
         ],
+        industries: [
+            "MSMEs & Startups",
+            "Food & Beverage Concepts",
+            "Specialty Retail",
+            "E-commerce Brands",
+            "Service Businesses",
+            "Family-Owned Enterprises",
+        ],
+        whoShouldAttend:
+            "Ideal for entrepreneurs, SME founders, co-founders, second-generation family business leaders, and business owners planning their next sustainable growth phase.",
+        methodology:
+            "High-energy half-day founder sprint combining real Filipino entrepreneur cases, quick self-audit exercises, and live Q&A feedback.",
+        speakers: [SPEAKER_PROFILES.josiah],
     },
     {
         id: "prog-brand-architecture",
@@ -362,19 +660,39 @@ export const SEMINAR_PROGRAMS = [
         scheduleStatus: "scheduled",
         dateLabel: "November 24, 2026",
         monthLabel: "NOV",
+        monthFullLabel: "November 2026",
         dayLabel: "24",
         timeLabel: "1:00 PM – 5:00 PM",
         startDateLabel: "Nov 24, 2026 · 1:00 PM",
         endDateLabel: "Nov 24, 2026 · 5:00 PM",
         registrationDeadline: "Nov 19, 2026",
+        icsStartUTC: "20261124T050000Z",
+        icsEndUTC: "20261124T090000Z",
         formatLabel: "Live via Zoom",
         venueLabel: "Live via Zoom",
         imageUrl: ASSET_URLS.trackStrategy,
         posterCrop: false,
+        promoBanner: "Half-Day Strategy Clinic · Portfolio Role Matrix Included",
         faculty: "Chiqui Escareal-Go",
         pricePhp: 5200,
         priceNote: "Per participant · Case kit included",
         audience: "Brand Managers, Product Leads, and Founder-Operators",
+        overviewParagraphs: [
+            "As product lines expand, brands often blur their own story — leaving customers confused, sales teams over-discounting, and SKUs cannibalizing one another. This focused afternoon clinic gives marketers and product leaders a sharp blueprint to restore portfolio clarity.",
+            "Using real market examples and structured positioning canvases, participants define distinct roles for flagship, flanker, entry, and premium tiers so every product earns its shelf space and marketing peso.",
+        ],
+        participantBenefits: [
+            "Audit existing product tiers to expose overlaps, deadweight SKUs, and price-ladder gaps",
+            "Assign clear traffic, margin, and prestige roles across your full brand portfolio",
+            "Write verifiable positioning statements anchored on operational proof points",
+            "Prioritize innovation and launch budgets where incremental growth is highest",
+        ],
+        companyBenefits: [
+            "Reduce SKU complexity, inventory drag, and internal cannibalization",
+            "Sharpen marketing ROI with clearer, non-overlapping campaign promises",
+            "Help sales teams articulate why each tier exists without defaulting to discounts",
+            "Build a more coherent brand ladder ready for category expansion",
+        ],
         modules: [
             {
                 code: "01",
@@ -388,7 +706,26 @@ export const SEMINAR_PROGRAMS = [
                 summary:
                     "Craft verifiable brand promises grounded in operational proof points rather than generic claims.",
             },
+            {
+                code: "03",
+                title: "Price-Ladder & Launch Discipline",
+                summary:
+                    "Align packaging, features, and price points to invite trading up while protecting core volume.",
+            },
         ],
+        industries: [
+            "FMCG & Personal Care",
+            "Food & Beverage",
+            "Consumer Electronics",
+            "Fashion & Retail",
+            "Health & Wellness",
+            "Digital Subscriptions",
+        ],
+        whoShouldAttend:
+            "Designed for Brand Managers, Senior Product Managers, Category Directors, Marketing Leads, and founder-operators managing multi-SKU or multi-tier offers.",
+        methodology:
+            "Hands-on half-day live virtual clinic pairing concise positioning frameworks, brand-ladder tear-downs, and guided portfolio mapping exercises.",
+        speakers: [SPEAKER_PROFILES.chiqui],
     },
     {
         id: "prog-inhouse-strategy",
@@ -399,6 +736,7 @@ export const SEMINAR_PROGRAMS = [
         scheduleStatus: "custom",
         dateLabel: "Scheduled by Cohort",
         monthLabel: "OPEN",
+        monthFullLabel: "Flexible Schedule",
         dayLabel: "Q1",
         timeLabel: "4 to 12 Hours",
         startDateLabel: "Flexible Cohort Start",
@@ -408,10 +746,27 @@ export const SEMINAR_PROGRAMS = [
         venueLabel: "Client Boardroom or Live Virtual",
         imageUrl: ASSET_URLS.boardroomSeminar,
         posterCrop: false,
-        faculty: "Mansmith Senior Faculty",
+        promoBanner: "Private Corporate Cohort — Customized for Up to 25 Executives",
+        faculty: "Emilio Macasaet & Mansmith Senior Faculty",
         pricePhp: 185000,
         priceNote: "Up to 25 executives · Includes pre-work audit",
         audience: "Executive Committees, BU Heads, and Cross-Functional Leadership Teams",
+        overviewParagraphs: [
+            "Generic off-the-shelf workshops rarely survive contact with real boardroom trade-offs. The Executive Strategy & Pivot Lab is a private, custom-designed sprint built around your actual P&L, product portfolio, channel economics, and competitive pressures.",
+            "Beginning with a confidential pre-work diagnostic, Mansmith senior faculty facilitate your leadership team straight into concrete strategic choices, aligned operating priorities, and an accountable 90-day execution roadmap.",
+        ],
+        participantBenefits: [
+            "Align senior leaders around an honest view of current margins, gaps, and market shifts",
+            "Debate high-stakes trade-offs inside a structured, facilitated executive environment",
+            "Convert annual strategy ambitions into concrete cross-functional initiatives",
+            "Clarify ownership, KPIs, and review cadences before leaving the room",
+        ],
+        companyBenefits: [
+            "Receive a confidential pre-workshop commercial diagnostic calibrated to your business",
+            "Eliminate silos across marketing, sales, finance, and operations leadership",
+            "Accelerate rollout of strategic pivots with a locked 90-day accountability plan",
+            "Keep proprietary company data and strategy discussions 100% private",
+        ],
         modules: [
             {
                 code: "01",
@@ -432,6 +787,20 @@ export const SEMINAR_PROGRAMS = [
                     "Defined KPI owners, milestone dates, and executive review cadence ready for immediate rollout.",
             },
         ],
+        industries: [
+            "Enterprise Groups",
+            "Manufacturing",
+            "Retail & Distribution",
+            "Banking & Insurance",
+            "Healthcare",
+            "Real Estate",
+            "Technology & Telco",
+        ],
+        whoShouldAttend:
+            "Built exclusively for executive committees, business unit heads, department directors, and cross-functional leadership cohorts preparing annual plans or strategic turnarounds.",
+        methodology:
+            "Fully customized half-day, one-day, or two-day boardroom workshop (on-site or live virtual) combining pre-work diagnostics, facilitated strategy sprints, and executive alignment deliverables.",
+        speakers: [SPEAKER_PROFILES.emilio, SPEAKER_PROFILES.josiah],
     },
 ];
 

@@ -16139,3 +16139,2065 @@ html[data-ms-theme=light] .o_mansmith_showcase_root .ms-bk-bundle-sub {
 html[data-ms-theme=light] .o_mansmith_showcase_root .ms-bk-bundle-note {
   color: #334155;
 }
+
+/* ---------- Dedicated Executive Scholar Page ---------- */
+@keyframes ms-schp-pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.o_mansmith_showcase_root .ms-schp-page-wrap {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.o_mansmith_showcase_root .ms-schp-section {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+  padding: 1.5rem 0 2.5rem;
+  background: radial-gradient(ellipse 85% 65% at 78% 15%, rgba(244, 196, 36, 0.08) 0%, transparent 55%),
+    linear-gradient(165deg, #0b122d 0%, #060919 65%, #070b1e 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.o_mansmith_showcase_root .ms-schp-aura {
+  position: absolute;
+  top: -8rem;
+  left: -6rem;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(244, 196, 36, 0.11) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.o_mansmith_showcase_root .ms-schp-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.o_mansmith_showcase_root .ms-schp-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.o_mansmith_showcase_root .ms-schp-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  background: transparent;
+  padding: 0.25rem 0;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #f4c424;
+  cursor: pointer;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-schp-top-link:hover {
+  color: #fde68a;
+}
+
+.o_mansmith_showcase_root .ms-schp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+/* Left Rail: Brand & Perks */
+.o_mansmith_showcase_root .ms-schp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-brand-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.78rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(244, 196, 36, 0.24);
+  background: linear-gradient(135deg, rgba(19, 29, 68, 0.9) 0%, rgba(11, 17, 42, 0.9) 100%);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.o_mansmith_showcase_root .ms-schp-logo {
+  height: 2.15rem;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.o_mansmith_showcase_root .ms-schp-brand-name {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f4c424;
+  line-height: 1.25;
+}
+
+.o_mansmith_showcase_root .ms-schp-brand-tagline {
+  margin: 0.1rem 0 0;
+  font-size: 0.71875rem;
+  font-style: italic;
+  color: #fde68a;
+  line-height: 1.25;
+}
+
+.o_mansmith_showcase_root .ms-schp-title {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.7rem, 2.7vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #f8fafc;
+}
+
+.o_mansmith_showcase_root .ms-schp-lead {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  max-width: 30rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-perks-kicker {
+  margin: 0.3rem 0 0;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-schp-perks-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-perk-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 0.66rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.o_mansmith_showcase_root .ms-schp-perk-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.4rem;
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+.o_mansmith_showcase_root .ms-schp-perk-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.o_mansmith_showcase_root .ms-schp-perk-text strong {
+  font-size: 0.78125rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.o_mansmith_showcase_root .ms-schp-perk-text span {
+  font-size: 0.6875rem;
+  color: #94a3b8;
+  margin-top: 0.08rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-disclaimer {
+  margin: 0.1rem 0 0;
+  font-size: 0.71875rem;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+/* Right Panel: 3-Step Form Card */
+.o_mansmith_showcase_root .ms-schp-card {
+  position: relative;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  border: 1px solid rgba(244, 196, 36, 0.25);
+  background: linear-gradient(165deg, #10193b 0%, #090f26 100%);
+  box-shadow: 0 32px 72px -28px rgba(2, 6, 23, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  padding: 1.35rem 1.5rem 1.3rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(244, 196, 36, 0.2) 0%, #f4c424 50%, rgba(244, 196, 36, 0.2) 100%);
+  pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-schp-card-head {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.o_mansmith_showcase_root .ms-schp-card-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-card-eyebrow {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-schp-card-heading {
+  margin: 0.16rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #f8fafc;
+}
+
+.o_mansmith_showcase_root .ms-schp-step-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.o_mansmith_showcase_root .ms-schp-steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.38rem 0.5rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.025);
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.o_mansmith_showcase_root .ms-schp-step:hover {
+  border-color: rgba(244, 196, 36, 0.34);
+  color: #e2e8f0;
+}
+
+.o_mansmith_showcase_root .ms-schp-step.is-active {
+  border-color: rgba(244, 196, 36, 0.68);
+  background-color: rgba(244, 196, 36, 0.12);
+  color: #fde68a;
+}
+
+.o_mansmith_showcase_root .ms-schp-step.is-done {
+  border-color: rgba(52, 211, 153, 0.4);
+  background-color: rgba(16, 185, 129, 0.08);
+  color: #a7f3d0;
+}
+
+.o_mansmith_showcase_root .ms-schp-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.09);
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.o_mansmith_showcase_root .ms-schp-step.is-active .ms-schp-step-num {
+  background-color: #f4c424;
+  color: #070b1e;
+}
+
+.o_mansmith_showcase_root .ms-schp-step.is-done .ms-schp-step-num {
+  background-color: #10b981;
+  color: #041f16;
+}
+
+.o_mansmith_showcase_root .ms-schp-progress-track {
+  height: 3px;
+  width: 100%;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.o_mansmith_showcase_root .ms-schp-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d99f12 0%, #f4c424 65%, #fde68a 100%);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_mansmith_showcase_root .ms-schp-card-body {
+  padding-top: 0.85rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-pane {
+  animation: ms-schp-pane-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.o_mansmith_showcase_root .ms-schp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-req-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-schp-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-label {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1.25;
+}
+
+.o_mansmith_showcase_root .ms-schp-opt {
+  font-weight: 400;
+  font-size: 0.71875rem;
+  color: #94a3b8;
+  margin-left: 0.2rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-req {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.o_mansmith_showcase_root .ms-schp-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.65rem;
+  padding: 0.45rem 0.82rem;
+  border-radius: 0.62rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #070b1e;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.875rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-schp-input::placeholder {
+  color: #64748b;
+  font-size: 0.8125rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-input:hover {
+  border-color: rgba(244, 196, 36, 0.4);
+}
+
+.o_mansmith_showcase_root .ms-schp-input:focus {
+  outline: none;
+  border-color: #f4c424;
+  box-shadow: 0 0 0 3px rgba(244, 196, 36, 0.18);
+}
+
+.o_mansmith_showcase_root .ms-schp-input.is-invalid {
+  border-color: #f87171;
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.18);
+}
+
+.o_mansmith_showcase_root .ms-schp-spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-course-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #f4c424;
+  text-decoration: none;
+}
+
+.o_mansmith_showcase_root .ms-schp-course-link:hover {
+  color: #fde68a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.o_mansmith_showcase_root .ms-schp-tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-track-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.58rem;
+  width: 100%;
+  padding: 0.65rem 0.72rem;
+  border-radius: 0.68rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.028);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-schp-track-card:hover {
+  border-color: rgba(244, 196, 36, 0.45);
+  background-color: rgba(244, 196, 36, 0.06);
+}
+
+.o_mansmith_showcase_root .ms-schp-track-card.is-selected {
+  border-color: #f4c424;
+  background-color: rgba(244, 196, 36, 0.14);
+  box-shadow: 0 0 0 1px rgba(244, 196, 36, 0.35);
+}
+
+.o_mansmith_showcase_root .ms-schp-track-radio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.1rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(148, 163, 184, 0.7);
+  flex-shrink: 0;
+}
+
+.o_mansmith_showcase_root .ms-schp-track-card.is-selected .ms-schp-track-radio {
+  border-color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-schp-track-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 999px;
+  background-color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-schp-track-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-schp-track-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f8fafc;
+}
+
+.o_mansmith_showcase_root .ms-schp-track-tag {
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-schp-privacy-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.62rem 0.75rem;
+  border-radius: 0.68rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(15, 23, 42, 0.55);
+}
+
+.o_mansmith_showcase_root .ms-schp-privacy-box p {
+  margin: 0;
+  font-size: 0.71875rem;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-schp-privacy-icon {
+  color: #f4c424;
+  flex-shrink: 0;
+  margin-top: 0.08rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-error {
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.52rem;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  font-size: 0.78125rem;
+  font-weight: 500;
+}
+
+.o_mansmith_showcase_root .ms-schp-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.o_mansmith_showcase_root .ms-schp-foot.is-split {
+  justify-content: space-between;
+}
+
+.o_mansmith_showcase_root .ms-schp-foot-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-clear-btn {
+  border: 0;
+  background: transparent;
+  padding: 0.3rem 0.25rem;
+  font-family: inherit;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-schp-clear-btn:hover {
+  color: #f4c424;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Confirmation */
+.o_mansmith_showcase_root .ms-schp-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 0.45rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-success-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.35rem;
+  height: 3.35rem;
+  border-radius: 999px;
+  background-color: rgba(244, 196, 36, 0.14);
+  border: 1.5px solid #f4c424;
+  color: #f4c424;
+  margin-bottom: 0.7rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-success-title {
+  margin: 0.15rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.o_mansmith_showcase_root .ms-schp-success-sub {
+  margin: 0.35rem 0 0.9rem;
+  max-width: 28rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-schp-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.58rem;
+  width: 100%;
+  padding: 0.85rem;
+  border-radius: 0.78rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.03);
+  text-align: left;
+  margin-bottom: 0.6rem;
+}
+
+.o_mansmith_showcase_root .ms-schp-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-schp-sum-k {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-schp-sum-v {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #f8fafc;
+  overflow-wrap: anywhere;
+}
+
+.o_mansmith_showcase_root .ms-schp-success .ms-schp-foot {
+  width: 100%;
+}
+
+/* Light Theme */
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-section {
+  background: radial-gradient(ellipse 80% 60% at 80% 10%, rgba(217, 159, 18, 0.1) 0%, transparent 60%),
+    linear-gradient(165deg, #fffdf6 0%, #f8fafc 55%, #f1f5f9 100%);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-topbar,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-card-head,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-foot {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-top-link,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-perks-kicker,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-card-eyebrow,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-course-link,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-privacy-icon {
+  color: #9a6b0c;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-brand-card {
+  background: linear-gradient(135deg, #0f1734 0%, #1a2654 100%);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-title,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-perk-text strong,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-card-heading,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-track-label,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-success-title,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-sum-v {
+  color: #0f172a;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-lead,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-label,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-success-sub {
+  color: #334155;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-perk-item {
+  border-color: rgba(15, 23, 42, 0.09);
+  background-color: #ffffff;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-card {
+  border-color: rgba(180, 83, 9, 0.25);
+  background: #ffffff;
+  box-shadow: 0 28px 65px -28px rgba(15, 23, 42, 0.18);
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-step {
+  border-color: rgba(15, 23, 42, 0.1);
+  background-color: #f8fafc;
+  color: #64748b;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-step.is-active {
+  border-color: rgba(217, 159, 18, 0.72);
+  background-color: #fef9e7;
+  color: #92400e;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-step.is-done {
+  border-color: rgba(16, 185, 129, 0.45);
+  background-color: #ecfdf5;
+  color: #065f46;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-progress-track {
+  background-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-input {
+  border-color: rgba(15, 23, 42, 0.18);
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-input:focus {
+  border-color: #d99f12;
+  box-shadow: 0 0 0 3px rgba(244, 196, 36, 0.28);
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-track-card {
+  border-color: rgba(15, 23, 42, 0.12);
+  background-color: #f8fafc;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-track-card.is-selected {
+  border-color: #d99f12;
+  background-color: #fffbeb;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-privacy-box,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-summary-grid {
+  border-color: rgba(15, 23, 42, 0.1);
+  background-color: #f8fafc;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-error {
+  border-color: rgba(220, 38, 38, 0.35);
+  background-color: #fef2f2;
+  color: #b91c1c;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-perk-text span,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-disclaimer,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-step-count,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-req-note,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-track-tag,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-privacy-box p,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-clear-btn,
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-schp-sum-k {
+  color: #475569;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .o_mansmith_showcase_root .ms-schp-section {
+    min-height: auto;
+    align-items: flex-start;
+    padding: 1.25rem 0 2.75rem;
+  }
+
+  .o_mansmith_showcase_root .ms-schp-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .o_mansmith_showcase_root .ms-schp-card {
+    padding: 1.1rem 1rem 1.05rem;
+  }
+
+  .o_mansmith_showcase_root .ms-schp-perks-list,
+  .o_mansmith_showcase_root .ms-schp-grid-2,
+  .o_mansmith_showcase_root .ms-schp-tracks-grid,
+  .o_mansmith_showcase_root .ms-schp-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .o_mansmith_showcase_root .ms-schp-step-label {
+    display: none;
+  }
+
+  .o_mansmith_showcase_root .ms-schp-brand-card {
+    width: 100%;
+  }
+}
+
+
+/* ==========================================================================
+   EVENT DETAIL PAGE (#event/<programId>) — Editorial Executive Prospectus
+   ========================================================================== */
+.o_mansmith_showcase_root .ms-evd-page {
+  --evd-bg: #060919;
+  --evd-surface: #0c1430;
+  --evd-surface-soft: rgba(14, 22, 52, 0.55);
+  --evd-ink: #f8fafc;
+  --evd-ink-2: rgba(226, 232, 240, 0.86);
+  --evd-muted: rgba(190, 204, 226, 0.68);
+  --evd-line: rgba(255, 255, 255, 0.11);
+  --evd-line-soft: rgba(255, 255, 255, 0.07);
+  --evd-gold: #f4c424;
+  --evd-gold-hover: #ffd13b;
+  --evd-gold-ink: #070b1a;
+  --evd-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
+  position: relative;
+  min-height: 80vh;
+  background-color: var(--evd-bg);
+  color: var(--evd-ink);
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-evd-page {
+  --evd-bg: #fafaf8;
+  --evd-surface: #ffffff;
+  --evd-surface-soft: #f3f2ee;
+  --evd-ink: #0b1433;
+  --evd-ink-2: #334155;
+  --evd-muted: #64748b;
+  --evd-line: rgba(11, 20, 51, 0.12);
+  --evd-line-soft: rgba(11, 20, 51, 0.08);
+  --evd-gold: #9a6e00;
+  --evd-gold-hover: #7d5900;
+  --evd-gold-ink: #0b1433;
+  --evd-shadow: 0 22px 52px rgba(11, 20, 51, 0.1);
+}
+
+.o_mansmith_showcase_root .ms-evd-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.75rem;
+}
+
+/* ---------- 1. Hero Band (Asymmetric 2-Column Editorial Split) ---------- */
+.o_mansmith_showcase_root .ms-evd-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 0 0;
+  background: linear-gradient(165deg, #0b1436 0%, #060919 64%, #080f28 100%);
+  border-bottom: 1px solid var(--evd-line);
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-evd-hero {
+  background: linear-gradient(165deg, #ffffff 0%, #fafaf8 62%, #f4f1e8 100%);
+}
+
+.o_mansmith_showcase_root .ms-evd-hero-glow {
+  position: absolute;
+  top: -140px;
+  right: 4%;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 196, 36, 0.13) 0%, rgba(244, 196, 36, 0) 68%);
+  pointer-events: none;
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-evd-hero-glow {
+  background: radial-gradient(circle, rgba(212, 162, 13, 0.14) 0%, rgba(212, 162, 13, 0) 68%);
+}
+
+/* Top Breadcrumb Bar */
+.o_mansmith_showcase_root .ms-evd-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--evd-line-soft);
+}
+
+.o_mansmith_showcase_root .ms-evd-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--evd-muted);
+  min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-crumb-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--evd-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-evd-crumb-link:hover {
+  color: var(--evd-gold);
+}
+
+.o_mansmith_showcase_root .ms-evd-crumb-sep {
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-crumb-current {
+  color: var(--evd-ink);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 480px;
+}
+
+.o_mansmith_showcase_root .ms-evd-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 0;
+  padding: 0.35rem 0;
+  background: transparent;
+  color: var(--evd-ink-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-evd-back-link:hover {
+  color: var(--evd-gold);
+  transform: translateX(-2px);
+}
+
+/* Split Grid: Left Typography + Right Framed Poster */
+.o_mansmith_showcase_root .ms-evd-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 3.5rem;
+  align-items: center;
+  padding-bottom: 2.75rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-hero-copy {
+  min-width: 0;
+}
+
+/* Quiet Unboxed Kicker (Zero Pills) */
+.o_mansmith_showcase_root .ms-evd-kicker {
+  margin: 0 0 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--evd-muted);
+}
+
+.o_mansmith_showcase_root .ms-evd-kicker.is-compact {
+  margin-bottom: 0.45rem;
+  color: var(--evd-gold);
+}
+
+.o_mansmith_showcase_root .ms-evd-kicker-accent {
+  color: var(--evd-gold);
+  font-weight: 700;
+}
+
+.o_mansmith_showcase_root .ms-evd-dot {
+  opacity: 0.42;
+}
+
+.o_mansmith_showcase_root .ms-evd-title {
+  margin: 0 0 1rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: clamp(2rem, 3.25vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--evd-ink);
+  text-wrap: balance;
+}
+
+.o_mansmith_showcase_root .ms-evd-subtitle {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.6;
+  color: var(--evd-ink-2);
+  max-width: 56ch;
+}
+
+.o_mansmith_showcase_root .ms-evd-presenter {
+  margin: 0 0 1.15rem;
+  font-size: 0.92rem;
+  color: var(--evd-muted);
+}
+
+.o_mansmith_showcase_root .ms-evd-presenter strong {
+  color: var(--evd-ink);
+  font-weight: 700;
+}
+
+/* Refined Offer Line (Inline Editorial Note, No Loud Sticker) */
+.o_mansmith_showcase_root .ms-evd-hero-offer {
+  margin: 0 0 1.85rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--evd-line-soft);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--evd-ink-2);
+  max-width: 100%;
+}
+
+.o_mansmith_showcase_root .ms-evd-offer-tag {
+  color: var(--evd-gold);
+  font-weight: 700;
+}
+
+/* Hero CTAs */
+.o_mansmith_showcase_root .ms-evd-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.7rem;
+  border: 0;
+  border-radius: 10px;
+  background-color: #f4c424;
+  color: #070b1a;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-evd-cta-primary:hover {
+  background-color: #ffd13b;
+  transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-evd-cta-primary:focus-visible {
+  outline: 2px solid #f4c424;
+  outline-offset: 3px;
+}
+
+.o_mansmith_showcase_root .ms-evd-cta-sep {
+  opacity: 0.45;
+  font-weight: 500;
+}
+
+.o_mansmith_showcase_root .ms-evd-cta-primary.is-full {
+  width: 100%;
+}
+
+.o_mansmith_showcase_root .ms-evd-cta-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.78rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid var(--evd-line);
+  background: transparent;
+  color: var(--evd-ink);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-evd-cta-outline:hover {
+  border-color: var(--evd-gold);
+  color: var(--evd-gold);
+}
+
+.o_mansmith_showcase_root .ms-evd-cta-outline.is-full {
+  width: 100%;
+}
+
+.o_mansmith_showcase_root .ms-evd-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  border: 0;
+  padding: 0.55rem 0;
+  background: transparent;
+  color: var(--evd-ink);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-evd-cta-ghost svg {
+  transition: transform 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-evd-cta-ghost:hover {
+  color: var(--evd-gold);
+}
+
+.o_mansmith_showcase_root .ms-evd-cta-ghost:hover svg {
+  transform: translateX(3px);
+}
+
+/* Right Framed Poster Showcase (Zero Text Overlap) */
+.o_mansmith_showcase_root .ms-evd-hero-visual {
+  margin: 0;
+  min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-poster-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #0b163c;
+  box-shadow: var(--evd-shadow);
+  border: 1px solid var(--evd-line);
+}
+
+.o_mansmith_showcase_root .ms-evd-poster-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 605 / 400;
+  overflow: hidden;
+  background-color: #0b163c;
+}
+
+.o_mansmith_showcase_root .ms-evd-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Exact poster crop from /mansmith_v2/static/src/img/event_consumer_behavior.png */
+.o_mansmith_showcase_root .ms-evd-poster-img.is-cropped-poster {
+  position: absolute;
+  width: 102.8099%;
+  height: 188%;
+  top: 0;
+  left: -1.3223%;
+  object-fit: fill;
+  max-width: none !important;
+  max-height: none !important;
+  display: block;
+}
+
+.o_mansmith_showcase_root .ms-evd-poster-fallback {
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, #101b44 0%, #09102b 100%);
+}
+
+.o_mansmith_showcase_root .ms-evd-fallback-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-evd-fallback-title {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+/* Full-Width Bottom Facts Ledger */
+.o_mansmith_showcase_root .ms-evd-facts-bar {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--evd-line);
+}
+
+.o_mansmith_showcase_root .ms-evd-fact-cell {
+  padding: 1.3rem 1.5rem 1.45rem 0;
+  border-right: 1px solid var(--evd-line-soft);
+}
+
+.o_mansmith_showcase_root .ms-evd-fact-cell + .ms-evd-fact-cell {
+  padding-left: 1.5rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-fact-cell:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-fact-cell dt {
+  margin: 0 0 0.28rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--evd-muted);
+}
+
+.o_mansmith_showcase_root .ms-evd-fact-cell dd {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--evd-ink);
+  line-height: 1.35;
+}
+
+/* ---------- 2. Quiet Section Jump Bar ---------- */
+.o_mansmith_showcase_root .ms-evd-subnav {
+  position: relative;
+  z-index: 2;
+  background: var(--evd-bg);
+  border-bottom: 1px solid var(--evd-line);
+}
+
+html[data-ms-theme=light] .o_mansmith_showcase_root .ms-evd-subnav {
+  background: var(--evd-bg);
+}
+
+.o_mansmith_showcase_root .ms-evd-subnav-inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.o_mansmith_showcase_root .ms-evd-subnav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.o_mansmith_showcase_root .ms-evd-subnav-btn {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 1rem 0;
+  color: var(--evd-muted);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-evd-subnav-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--evd-gold);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-evd-subnav-btn:hover,
+.o_mansmith_showcase_root .ms-evd-subnav-btn.is-active {
+  color: var(--evd-ink);
+}
+
+.o_mansmith_showcase_root .ms-evd-subnav-btn.is-active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* ---------- 3. Main Open Editorial Layout + Single Concierge Panel ---------- */
+.o_mansmith_showcase_root .ms-evd-main {
+  padding: 4rem 0 5rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 344px;
+  gap: 4.5rem;
+  align-items: start;
+}
+
+.o_mansmith_showcase_root .ms-evd-content {
+  min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-section {
+  padding: 3.1rem 0;
+  border-top: 1px solid var(--evd-line);
+}
+
+.o_mansmith_showcase_root .ms-evd-section.is-first {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  margin-bottom: 1.55rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-sec-index {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--evd-gold);
+  flex-shrink: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-sec-title {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: clamp(1.38rem, 2vw, 1.72rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--evd-ink);
+  text-wrap: balance;
+}
+
+/* Overview Prose */
+.o_mansmith_showcase_root .ms-evd-prose {
+  max-width: 68ch;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-lead {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.72;
+  font-weight: 500;
+  color: var(--evd-ink);
+}
+
+.o_mansmith_showcase_root .ms-evd-body-p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--evd-ink-2);
+}
+
+/* Benefits: Open 2-Column Split Separated by Center Hairline */
+.o_mansmith_showcase_root .ms-evd-benefits-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-benefit-col {
+  padding-right: 2.25rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-benefit-col.is-second {
+  padding-right: 0;
+  padding-left: 2.25rem;
+  border-left: 1px solid var(--evd-line);
+}
+
+.o_mansmith_showcase_root .ms-evd-col-title {
+  margin: 0 0 1.05rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--evd-gold);
+}
+
+.o_mansmith_showcase_root .ms-evd-check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--evd-ink-2);
+}
+
+.o_mansmith_showcase_root .ms-evd-check-list svg {
+  color: var(--evd-gold);
+  flex-shrink: 0;
+  margin-top: 0.3rem;
+}
+
+/* Syllabus Ledger (Clean Numbered Rows, Zero Card Boxes) */
+.o_mansmith_showcase_root .ms-evd-syllabus {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--evd-line-soft);
+}
+
+.o_mansmith_showcase_root .ms-evd-syllabus-row {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.45rem 0.5rem 1.45rem 0;
+  border-bottom: 1px solid var(--evd-line-soft);
+  transition: background-color 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-evd-syllabus-num {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--evd-gold);
+  opacity: 0.88;
+}
+
+.o_mansmith_showcase_root .ms-evd-syllabus-body {
+  min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-syllabus-title {
+  margin: 0 0 0.42rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--evd-ink);
+}
+
+.o_mansmith_showcase_root .ms-evd-syllabus-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--evd-ink-2);
+  max-width: 62ch;
+}
+
+/* Industries Ledger (3-Column Typographic Index, Zero Pills) */
+.o_mansmith_showcase_root .ms-evd-industry-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1.75rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-industry-item {
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--evd-line-soft);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--evd-ink-2);
+}
+
+/* 3-Column Program Format Trio */
+.o_mansmith_showcase_root .ms-evd-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-trio-col {
+  min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-trio-strong {
+  margin: 0 0 0.32rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--evd-ink);
+}
+
+.o_mansmith_showcase_root .ms-evd-trio-copy {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--evd-ink-2);
+}
+
+/* Speaker Spotlight (Tall Portrait + 2-Column Credentials) */
+.o_mansmith_showcase_root .ms-evd-speakers {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-speaker + .ms-evd-speaker {
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--evd-line-soft);
+}
+
+.o_mansmith_showcase_root .ms-evd-speaker-top {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.6rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-speaker-portrait {
+  width: 108px;
+  height: 128px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--evd-line);
+  background: var(--evd-surface);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.o_mansmith_showcase_root .ms-evd-speaker-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.o_mansmith_showcase_root .ms-evd-speaker-initials {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--evd-gold);
+}
+
+.o_mansmith_showcase_root .ms-evd-speaker-meta {
+  min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-speaker-name {
+  margin: 0 0 0.35rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--evd-ink);
+}
+
+.o_mansmith_showcase_root .ms-evd-speaker-role {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--evd-gold);
+}
+
+.o_mansmith_showcase_root .ms-evd-speaker-creds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 2.25rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-speaker-creds li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--evd-ink-2);
+}
+
+.o_mansmith_showcase_root .ms-evd-speaker-creds li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 5px;
+  height: 1px;
+  background-color: var(--evd-gold);
+}
+
+/* ---------- 4. Unified Sticky Concierge Sidebar (Single Elevation) ---------- */
+.o_mansmith_showcase_root .ms-evd-sidebar {
+  min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-concierge {
+  position: sticky;
+  top: 96px;
+  border-radius: 16px;
+  border: 1px solid var(--evd-line);
+  background-color: var(--evd-surface);
+  box-shadow: var(--evd-shadow);
+  overflow: hidden;
+}
+
+.o_mansmith_showcase_root .ms-evd-con-group {
+  padding: 1.5rem 1.6rem;
+  border-bottom: 1px solid var(--evd-line-soft);
+}
+
+.o_mansmith_showcase_root .ms-evd-con-group.is-last {
+  border-bottom: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-con-label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--evd-muted);
+}
+
+.o_mansmith_showcase_root .ms-evd-con-price {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 2.15rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--evd-ink);
+  margin-bottom: 0.4rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-con-note {
+  margin: 0 0 1.25rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--evd-muted);
+}
+
+.o_mansmith_showcase_root .ms-evd-con-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-con-date {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-con-day {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--evd-gold);
+  min-width: 2.9rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-con-date-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  font-size: 0.84rem;
+  color: var(--evd-ink-2);
+}
+
+.o_mansmith_showcase_root .ms-evd-con-date-copy strong {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--evd-ink);
+}
+
+.o_mansmith_showcase_root .ms-evd-con-venue {
+  color: var(--evd-muted);
+  font-size: 0.8rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-cal-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--evd-line-soft);
+}
+
+.o_mansmith_showcase_root .ms-evd-cal-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--evd-gold);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-evd-cal-link:hover {
+  opacity: 0.78;
+  text-decoration: underline;
+}
+
+.o_mansmith_showcase_root .ms-evd-cal-sep {
+  color: var(--evd-muted);
+  opacity: 0.5;
+}
+
+.o_mansmith_showcase_root .ms-evd-con-org {
+  margin: 0 0 0.25rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--evd-ink);
+}
+
+.o_mansmith_showcase_root .ms-evd-con-email {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--evd-gold);
+  text-decoration: none;
+}
+
+.o_mansmith_showcase_root .ms-evd-con-email:hover {
+  text-decoration: underline;
+}
+
+.o_mansmith_showcase_root .ms-evd-share-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-share-head .ms-evd-con-label {
+  margin-bottom: 0;
+}
+
+.o_mansmith_showcase_root .ms-evd-copy-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--evd-gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.o_mansmith_showcase_root .ms-evd-copy-link:hover {
+  text-decoration: underline;
+}
+
+.o_mansmith_showcase_root .ms-evd-share-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-share-btn {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--evd-ink-2);
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-evd-share-btn:hover {
+  color: var(--evd-gold);
+}
+
+/* ---------- 5. Related Events Strip ---------- */
+.o_mansmith_showcase_root .ms-evd-related {
+  padding: 4rem 0 4.75rem;
+  border-top: 1px solid var(--evd-line);
+  background-color: var(--evd-surface-soft);
+}
+
+.o_mansmith_showcase_root .ms-evd-related-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.1rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-related-title {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--evd-ink);
+  text-wrap: balance;
+}
+
+.o_mansmith_showcase_root .ms-evd-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.o_mansmith_showcase_root .ms-evd-rel-card {
+  border-radius: 14px;
+  border: 1px solid var(--evd-line);
+  background-color: var(--evd-surface);
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.o_mansmith_showcase_root .ms-evd-rel-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--evd-gold);
+}
+
+.o_mansmith_showcase_root .ms-evd-rel-trigger {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.o_mansmith_showcase_root .ms-evd-rel-poster {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 605 / 400;
+  overflow: hidden;
+  background-color: #0b163c;
+  border-bottom: 1px solid var(--evd-line-soft);
+}
+
+.o_mansmith_showcase_root .ms-evd-rel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.o_mansmith_showcase_root .ms-evd-rel-img.is-cropped-poster {
+  position: absolute;
+  width: 102.8099%;
+  height: 188%;
+  top: 0;
+  left: -1.3223%;
+  object-fit: fill;
+  max-width: none !important;
+  max-height: none !important;
+  display: block;
+}
+
+.o_mansmith_showcase_root .ms-evd-rel-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #f4c424;
+  background: linear-gradient(135deg, #101b44 0%, #09102b 100%);
+}
+
+.o_mansmith_showcase_root .ms-evd-rel-body {
+  padding: 1.2rem 1.3rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.o_mansmith_showcase_root .ms-evd-rel-meta {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--evd-gold);
+}
+
+.o_mansmith_showcase_root .ms-evd-rel-title {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--evd-ink);
+  text-wrap: balance;
+}
+
+.o_mansmith_showcase_root .ms-evd-rel-date {
+  margin: auto 0 0;
+  padding-top: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--evd-muted);
+}
+
+/* ---------- 6. Responsive Breakpoints ---------- */
+@media (max-width: 1080px) {
+  .o_mansmith_showcase_root .ms-evd-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .o_mansmith_showcase_root .ms-evd-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .o_mansmith_showcase_root .ms-evd-concierge {
+    position: static;
+  }
+
+  .o_mansmith_showcase_root .ms-evd-related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .o_mansmith_showcase_root .ms-evd-container {
+    padding: 0 1.25rem;
+  }
+
+  .o_mansmith_showcase_root .ms-evd-facts-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .o_mansmith_showcase_root .ms-evd-fact-cell {
+    padding: 1rem 1rem 1rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--evd-line-soft);
+  }
+
+  .o_mansmith_showcase_root .ms-evd-fact-cell + .ms-evd-fact-cell {
+    padding-left: 0;
+  }
+
+  .o_mansmith_showcase_root .ms-evd-fact-cell:nth-child(even) {
+    padding-left: 1rem;
+    border-left: 1px solid var(--evd-line-soft);
+  }
+
+  .o_mansmith_showcase_root .ms-evd-fact-cell:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+
+  .o_mansmith_showcase_root .ms-evd-benefits-split,
+  .o_mansmith_showcase_root .ms-evd-trio,
+  .o_mansmith_showcase_root .ms-evd-speaker-creds,
+  .o_mansmith_showcase_root .ms-evd-related-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .o_mansmith_showcase_root .ms-evd-benefit-col {
+    padding-right: 0;
+  }
+
+  .o_mansmith_showcase_root .ms-evd-benefit-col.is-second {
+    padding-left: 0;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-left: 0;
+    border-top: 1px solid var(--evd-line-soft);
+  }
+
+  .o_mansmith_showcase_root .ms-evd-industry-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .o_mansmith_showcase_root .ms-evd-speaker-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .o_mansmith_showcase_root .ms-evd-crumb-current {
+    max-width: 170px;
+  }
+}
+
+@media (max-width: 480px) {
+  .o_mansmith_showcase_root .ms-evd-industry-ledger {
+    grid-template-columns: 1fr;
+  }
+}

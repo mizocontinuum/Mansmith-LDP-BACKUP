@@ -1,0 +1,392 @@
+<template data-template="mansmith_v2.EventDetailPage">
+    <div class="ms-evd-page">
+        <!-- SECTION 1: ASYMMETRIC 2-COLUMN EDITORIAL HERO (NO OVERLAPPING POSTER TEXT) -->
+        <section id="event-detail-hero" aria-labelledby="ms-evd-title" class="ms-evd-hero">
+            <div aria-hidden="true" class="ms-evd-hero-glow"></div>
+            <div class="ms-container ms-evd-container">
+                <div class="ms-evd-topbar">
+                    <nav aria-label="Breadcrumb" class="ms-evd-breadcrumb">
+                        <button type="button" data-on-click="onBackHome" class="ms-evd-crumb-link">Home</button>
+                        <span aria-hidden="true" class="ms-evd-crumb-sep">/</span>
+                        <button type="button" data-on-click="onBackEvents" class="ms-evd-crumb-link">Events</button>
+                        <span aria-hidden="true" class="ms-evd-crumb-sep">/</span>
+                        <span aria-current="page" class="ms-evd-crumb-current" data-text="activeEvent.title"></span>
+                    </nav>
+                    <button type="button" data-on-click="onBackEvents" class="ms-evd-back-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+                        <span>All Events</span>
+                    </button>
+                </div>
+
+                <div class="ms-evd-hero-grid">
+                    <!-- Left: High-Contrast Editorial Headline & Actions -->
+                    <div class="ms-evd-hero-copy">
+                        <p class="ms-evd-kicker">
+                            <span class="ms-evd-kicker-accent" data-text="activeEvent.discipline"></span>
+                            <span aria-hidden="true" class="ms-evd-dot">·</span>
+                            <span data-text="activeEvent.formatLabel"></span>
+                            <span aria-hidden="true" class="ms-evd-dot">·</span>
+                            <span data-text="activeEvent.category"></span>
+                        </p>
+
+                        <h1 id="ms-evd-title" class="ms-evd-title" data-text="activeEvent.title"></h1>
+                        <p class="ms-evd-subtitle" data-text="activeEvent.subtitle"></p>
+
+                        <p class="ms-evd-presenter">
+                            <span>Presented by </span>
+                            <strong data-text="activeEvent.faculty"></strong>
+                        </p>
+
+                        <p data-if="activeEvent.promoBanner" class="ms-evd-hero-offer">
+                            <span class="ms-evd-offer-tag">Special Offer</span>
+                            <span aria-hidden="true" class="ms-evd-dot">·</span>
+                            <span data-text="activeEvent.promoBanner"></span>
+                        </p>
+
+                        <div class="ms-evd-hero-actions">
+                            <button type="button" data-on-click="onRegisterSeat" class="ms-evd-cta-primary">
+                                <span>Register Seat</span>
+                                <span aria-hidden="true" class="ms-evd-cta-sep">·</span>
+                                <span class="ms-tabular" data-text="formattedPrice"></span>
+                            </button>
+                            <button type="button" data-on-click="onInquireTeam" class="ms-evd-cta-ghost">
+                                <span>Inquire for Team</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Clean Framed Poster Showcase (Zero Text Overlap) -->
+                    <figure class="ms-evd-hero-visual">
+                        <div class="ms-evd-poster-card">
+                            <div data-attr-class="activeEvent.posterCrop ? 'ms-evd-poster-frame is-cropped' : 'ms-evd-poster-frame'">
+                                <img
+                                    data-if="activeEvent.imageUrl &amp;&amp; !posterFailed"
+                                    data-attr-src="activeEvent.imageUrl"
+                                    data-attr-alt="posterAlt"
+                                    data-attr-class="activeEvent.posterCrop ? 'ms-evd-poster-img is-cropped-poster' : 'ms-evd-poster-img'"
+                                    referrerpolicy="no-referrer"
+                                    draggable="false"
+                                    data-on-error="onPosterError" />
+                                <div data-else="" class="ms-evd-poster-fallback">
+                                    <span class="ms-evd-fallback-eyebrow" data-text="activeEvent.discipline"></span>
+                                    <span class="ms-evd-fallback-title" data-text="activeEvent.title"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </figure>
+                </div>
+
+                <!-- Full-Width Hairline Facts Ledger -->
+                <dl class="ms-evd-facts-bar">
+                    <div class="ms-evd-fact-cell">
+                        <dt>Date</dt>
+                        <dd class="ms-tabular" data-text="activeEvent.dateLabel"></dd>
+                    </div>
+                    <div class="ms-evd-fact-cell">
+                        <dt>Schedule</dt>
+                        <dd class="ms-tabular" data-text="activeEvent.timeLabel"></dd>
+                    </div>
+                    <div class="ms-evd-fact-cell">
+                        <dt>Venue / Format</dt>
+                        <dd data-text="activeEvent.venueLabel"></dd>
+                    </div>
+                    <div class="ms-evd-fact-cell">
+                        <dt>Registration Closes</dt>
+                        <dd class="ms-tabular" data-text="deadlineLabel"></dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- SECTION JUMP BAR (QUIET UNDERLINE NAVIGATION) -->
+        <nav aria-label="Event sections" class="ms-evd-subnav">
+            <div class="ms-container ms-evd-container ms-evd-subnav-inner">
+                <template data-each="sectionLinks" data-as="link" data-key="link.id">
+                    <button
+                        type="button"
+                        data-on-click="() =&gt; this.onJumpToSection(link.id)"
+                        data-attr-class="state.activeSection === link.id ? 'ms-evd-subnav-btn is-active' : 'ms-evd-subnav-btn'"
+                        data-text="link.label"></button>
+                </template>
+            </div>
+        </nav>
+
+        <!-- SECTION 2: OPEN EDITORIAL CONTENT + SINGLE UNIFIED CONCIERGE SIDEBAR -->
+        <section class="ms-evd-main">
+            <div class="ms-container ms-evd-container">
+                <div class="ms-evd-layout">
+                    <!-- LEFT COLUMN: OPEN EDITORIAL PROSE & LEDGERS -->
+                    <div class="ms-evd-content">
+                        <!-- 01. Program Overview -->
+                        <article id="evd-overview" class="ms-evd-section is-first">
+                            <header class="ms-evd-sec-head">
+                                <span class="ms-evd-sec-index ms-tabular">01</span>
+                                <h2 class="ms-evd-sec-title">Program Overview</h2>
+                            </header>
+                            <div class="ms-evd-prose">
+                                <template data-each="overviewItems" data-as="para" data-key="para.key">
+                                    <p data-attr-class="para.isLead ? 'ms-evd-lead' : 'ms-evd-body-p'" data-text="para.text"></p>
+                                </template>
+                            </div>
+                        </article>
+
+                        <!-- 02. Key Benefits (Open 2-Column Split with Center Hairline) -->
+                        <article id="evd-benefits" class="ms-evd-section">
+                            <header class="ms-evd-sec-head">
+                                <span class="ms-evd-sec-index ms-tabular">02</span>
+                                <h2 class="ms-evd-sec-title">Key Benefits</h2>
+                            </header>
+                            <div class="ms-evd-benefits-split">
+                                <div class="ms-evd-benefit-col">
+                                    <h3 class="ms-evd-col-title">For the Participant</h3>
+                                    <ul class="ms-evd-check-list">
+                                        <template data-each="participantBenefitItems" data-as="item" data-key="item.key">
+                                            <li>
+                                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                                </svg>
+                                                <span data-text="item.text"></span>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                                <div class="ms-evd-benefit-col is-second">
+                                    <h3 class="ms-evd-col-title">For the Company</h3>
+                                    <ul class="ms-evd-check-list">
+                                        <template data-each="companyBenefitItems" data-as="item" data-key="item.key">
+                                            <li>
+                                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                                </svg>
+                                                <span data-text="item.text"></span>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 03. Program Modules (Clean Syllabus Ledger) -->
+                        <article id="evd-modules" class="ms-evd-section">
+                            <header class="ms-evd-sec-head">
+                                <span class="ms-evd-sec-index ms-tabular">03</span>
+                                <h2 class="ms-evd-sec-title">Program Modules</h2>
+                            </header>
+                            <ol class="ms-evd-syllabus">
+                                <template data-each="moduleItems" data-as="mod" data-key="mod.code">
+                                    <li class="ms-evd-syllabus-row">
+                                        <span class="ms-evd-syllabus-num ms-tabular" data-text="mod.code"></span>
+                                        <div class="ms-evd-syllabus-body">
+                                            <h3 class="ms-evd-syllabus-title" data-text="mod.title"></h3>
+                                            <p class="ms-evd-syllabus-desc" data-text="mod.summary"></p>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ol>
+                        </article>
+
+                        <!-- 04. Industries Cited (Editorial Multi-Column Index — Zero Pills) -->
+                        <article id="evd-industries" data-if="industryItems.length &gt; 0" class="ms-evd-section">
+                            <header class="ms-evd-sec-head">
+                                <span class="ms-evd-sec-index ms-tabular">04</span>
+                                <h2 class="ms-evd-sec-title">Industries Cited &amp; Case Examples</h2>
+                            </header>
+                            <ul class="ms-evd-industry-ledger">
+                                <template data-each="industryItems" data-as="ind" data-key="ind.key">
+                                    <li class="ms-evd-industry-item" data-text="ind.text"></li>
+                                </template>
+                            </ul>
+                        </article>
+
+                        <!-- Program Format Trio (Open Hairline Columns) -->
+                        <article class="ms-evd-section">
+                            <div class="ms-evd-trio">
+                                <div class="ms-evd-trio-col">
+                                    <h3 class="ms-evd-col-title">Who Should Attend</h3>
+                                    <p class="ms-evd-trio-copy" data-text="activeEvent.whoShouldAttend"></p>
+                                </div>
+                                <div class="ms-evd-trio-col">
+                                    <h3 class="ms-evd-col-title">Schedule &amp; Location</h3>
+                                    <p class="ms-evd-trio-strong ms-tabular" data-text="activeEvent.dateLabel"></p>
+                                    <p class="ms-evd-trio-copy ms-tabular" data-text="activeEvent.timeLabel"></p>
+                                    <p class="ms-evd-trio-copy" data-text="activeEvent.venueLabel"></p>
+                                </div>
+                                <div class="ms-evd-trio-col">
+                                    <h3 class="ms-evd-col-title">Methodology</h3>
+                                    <p class="ms-evd-trio-copy" data-text="activeEvent.methodology"></p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 05. Speaker Spotlight (Editorial Portrait + 2-Col Bio Ledger) -->
+                        <article id="evd-speakers" data-if="speakerItems.length &gt; 0" class="ms-evd-section">
+                            <header class="ms-evd-sec-head">
+                                <span class="ms-evd-sec-index ms-tabular">05</span>
+                                <h2 class="ms-evd-sec-title" data-text="speakersSectionTitle"></h2>
+                            </header>
+                            <div class="ms-evd-speakers">
+                                <template data-each="speakerItems" data-as="sp" data-key="sp.id">
+                                    <div class="ms-evd-speaker">
+                                        <div class="ms-evd-speaker-top">
+                                            <div class="ms-evd-speaker-portrait">
+                                                <img
+                                                    data-if="sp.photoUrl &amp;&amp; !sp.photoFailed"
+                                                    data-attr-src="sp.photoUrl"
+                                                    data-attr-alt="sp.name"
+                                                    class="ms-evd-speaker-img"
+                                                    referrerpolicy="no-referrer"
+                                                    loading="lazy"
+                                                    draggable="false"
+                                                    data-on-error="() =&gt; this.onSpeakerImageError(sp.id)" />
+                                                <span data-else="" class="ms-evd-speaker-initials" data-text="sp.initials"></span>
+                                            </div>
+                                            <div class="ms-evd-speaker-meta">
+                                                <h3 class="ms-evd-speaker-name" data-text="sp.name"></h3>
+                                                <p class="ms-evd-speaker-role" data-text="sp.role"></p>
+                                            </div>
+                                        </div>
+                                        <ul class="ms-evd-speaker-creds">
+                                            <template data-each="sp.credentialItems" data-as="cred" data-key="cred.key">
+                                                <li data-text="cred.text"></li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </template>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- RIGHT COLUMN: SINGLE UNIFIED REGISTRATION CONCIERGE PANEL -->
+                    <aside aria-label="Event registration and details" class="ms-evd-sidebar">
+                        <div class="ms-evd-concierge">
+                            <!-- Investment & Primary Actions -->
+                            <div class="ms-evd-con-group">
+                                <span class="ms-evd-con-label">Program Investment</span>
+                                <div class="ms-evd-con-price ms-tabular" data-text="formattedPrice"></div>
+                                <p class="ms-evd-con-note" data-text="activeEvent.priceNote"></p>
+
+                                <div class="ms-evd-con-actions">
+                                    <button type="button" data-on-click="onRegisterSeat" class="ms-evd-cta-primary is-full">
+                                        <span>Register Seat</span>
+                                    </button>
+                                    <button type="button" data-on-click="onInquireTeam" class="ms-evd-cta-outline is-full">
+                                        <span>Inquire for Team / In-House</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Date & Calendar -->
+                            <div class="ms-evd-con-group">
+                                <span class="ms-evd-con-label">Schedule</span>
+                                <div class="ms-evd-con-date">
+                                    <span class="ms-evd-con-day ms-tabular" data-text="activeEvent.dayLabel"></span>
+                                    <div class="ms-evd-con-date-copy">
+                                        <strong data-text="activeEvent.monthFullLabel"></strong>
+                                        <span class="ms-tabular" data-text="activeEvent.timeLabel"></span>
+                                        <span class="ms-evd-con-venue" data-text="activeEvent.venueLabel"></span>
+                                    </div>
+                                </div>
+
+                                <div data-if="hasCalendarData" class="ms-evd-cal-bar">
+                                    <button type="button" data-on-click="onDownloadIcs" class="ms-evd-cal-link" aria-label="Download Apple Calendar (.ics)">
+                                        Apple
+                                    </button>
+                                    <span aria-hidden="true" class="ms-evd-cal-sep">·</span>
+                                    <button type="button" data-on-click="onDownloadIcs" class="ms-evd-cal-link" aria-label="Download Outlook Calendar (.ics)">
+                                        Outlook
+                                    </button>
+                                    <span aria-hidden="true" class="ms-evd-cal-sep">·</span>
+                                    <a data-attr-href="googleCalendarUrl" target="_blank" rel="noopener noreferrer" class="ms-evd-cal-link" aria-label="Add to Google Calendar">
+                                        Google
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Organizer -->
+                            <div class="ms-evd-con-group">
+                                <span class="ms-evd-con-label">Organizer</span>
+                                <p class="ms-evd-con-org">Mansmith and Fielders, Inc.</p>
+                                <a href="mailto:info@mansmith.net" class="ms-evd-con-email">info@mansmith.net</a>
+                            </div>
+
+                            <!-- Share -->
+                            <div class="ms-evd-con-group is-last">
+                                <div class="ms-evd-share-head">
+                                    <span class="ms-evd-con-label">Share</span>
+                                    <button type="button" data-on-click="onCopyLink" class="ms-evd-copy-link">
+                                        <span data-if="state.copied">Copied</span>
+                                        <span data-else="">Copy link</span>
+                                    </button>
+                                </div>
+                                <div class="ms-evd-share-links">
+                                    <a data-attr-href="shareUrls.facebook" target="_blank" rel="noopener noreferrer" class="ms-evd-share-btn" aria-label="Share on Facebook">Facebook</a>
+                                    <a data-attr-href="shareUrls.x" target="_blank" rel="noopener noreferrer" class="ms-evd-share-btn" aria-label="Share on X">X</a>
+                                    <a data-attr-href="shareUrls.linkedin" target="_blank" rel="noopener noreferrer" class="ms-evd-share-btn" aria-label="Share on LinkedIn">LinkedIn</a>
+                                    <a data-attr-href="shareUrls.email" class="ms-evd-share-btn" aria-label="Share via Email">Email</a>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: RELATED EVENTS -->
+        <section data-if="relatedEvents.length &gt; 0" aria-labelledby="ms-evd-related-heading" class="ms-evd-related">
+            <div class="ms-container ms-evd-container">
+                <div class="ms-evd-related-head">
+                    <div>
+                        <p class="ms-evd-kicker is-compact">Continue Exploring</p>
+                        <h2 id="ms-evd-related-heading" class="ms-evd-related-title">More Upcoming Programs</h2>
+                    </div>
+                    <button type="button" data-on-click="onBackEvents" class="ms-evd-cta-ghost">
+                        <span>View All Events</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="ms-evd-related-grid">
+                    <template data-each="relatedEvents" data-as="rel" data-key="rel.id">
+                        <article class="ms-evd-rel-card">
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.onOpenRelatedEvent(rel.id)"
+                                data-attr-aria-label="'View details for ' + rel.title"
+                                class="ms-evd-rel-trigger"
+                            >
+                                <div data-attr-class="rel.posterCrop ? 'ms-evd-rel-poster is-cropped' : 'ms-evd-rel-poster'">
+                                    <img
+                                        data-if="rel.imageUrl &amp;&amp; !rel.imageFailed"
+                                        data-attr-src="rel.imageUrl"
+                                        data-attr-alt="rel.title"
+                                        data-attr-class="rel.posterCrop ? 'ms-evd-rel-img is-cropped-poster' : 'ms-evd-rel-img'"
+                                        referrerpolicy="no-referrer"
+                                        loading="lazy"
+                                        draggable="false"
+                                        data-on-error="() =&gt; this.onRelatedImageError(rel.id)" />
+                                    <div data-else="" class="ms-evd-rel-fallback">
+                                        <span data-text="rel.discipline"></span>
+                                    </div>
+                                </div>
+                                <div class="ms-evd-rel-body">
+                                    <p class="ms-evd-rel-meta" data-text="rel.metaLine"></p>
+                                    <h3 class="ms-evd-rel-title" data-text="rel.title"></h3>
+                                    <p class="ms-evd-rel-date ms-tabular" data-text="rel.dateLabel"></p>
+                                </div>
+                            </button>
+                        </article>
+                    </template>
+                </div>
+            </div>
+        </section>
+    </div>
+</template>

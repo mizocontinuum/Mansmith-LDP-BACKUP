@@ -1,0 +1,436 @@
+<template data-template="mansmith_v2.ExecutiveScholarPage">
+        <div class="ms-schp-page-wrap">
+            <section
+                id="executive-scholar-page"
+                aria-labelledby="ms-schp-heading"
+                class="ms-schp-section"
+            >
+                <div aria-hidden="true" class="ms-grid-bg"></div>
+                <div aria-hidden="true" class="ms-schp-aura"></div>
+
+                <div class="ms-container ms-schp-container">
+                    <!-- Top Breadcrumb -->
+                    <div class="ms-schp-topbar">
+                        <nav aria-label="Breadcrumb" class="ms-about-breadcrumb">
+                            <button
+                                type="button"
+                                data-on-click="onBackHome"
+                                class="ms-about-crumb-link"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                                <span>Home</span>
+                            </button>
+                            <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                            <span aria-current="page" class="ms-about-crumb-current">Executive Scholar</span>
+                        </nav>
+                        <button
+                            type="button"
+                            data-on-click="onViewSeminars"
+                            class="ms-schp-top-link"
+                        >
+                            <span>View 2026 Seminars</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Two-Column Single-Screen Layout -->
+                    <div class="ms-schp-grid">
+                        <!-- Left Rail: Brand Banner + Executive Scholar Perks -->
+                        <aside class="ms-schp-info" aria-label="Program perks">
+                            <div class="ms-schp-brand-card">
+                                <img
+                                    src="/mansmith_v2/static/src/img/mansmith-logo.png"
+                                    alt="Mansmith and Fielders, Inc."
+                                    class="ms-schp-logo"
+                                />
+                                <div>
+                                    <p class="ms-schp-brand-name">MANSMITH AND FIELDERS, INC.</p>
+                                    <p class="ms-schp-brand-tagline">Helping your marketing and sales teams soar!</p>
+                                </div>
+                            </div>
+
+                            <h1 id="ms-schp-heading" class="ms-schp-title">
+                                Mansmith Executive Scholar
+                            </h1>
+                            <p class="ms-schp-lead">
+                                Continue your journey towards lifelong learning! Sign up now and get up to a
+                                <strong class="ms-gold-text">lifetime 20%* discount</strong> to Mansmith programs.
+                            </p>
+
+                            <p class="ms-schp-perks-kicker">What are the perks?</p>
+                            <ul class="ms-schp-perks-list">
+                                <template data-each="perks" data-as="perk" data-key="perk.id">
+                                    <li class="ms-schp-perk-item">
+                                        <span class="ms-schp-perk-check" aria-hidden="true">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                                <path d="M20 6 9 17l-5-5"></path>
+                                            </svg>
+                                        </span>
+                                        <span class="ms-schp-perk-text">
+                                            <strong data-text="perk.title"></strong>
+                                            <span data-text="perk.detail"></span>
+                                        </span>
+                                    </li>
+                                </template>
+                            </ul>
+
+                            <p class="ms-schp-disclaimer">
+                                *Discounts cannot be combined with other ongoing promotions, vouchers, or special offers.
+                            </p>
+                        </aside>
+
+                        <!-- Right Panel: Compact 3-Step Form Card (No Scroll) -->
+                        <div class="ms-schp-card">
+                            <div aria-hidden="true" class="ms-schp-card-accent"></div>
+
+                            <!-- Card Header + 3-Step Progress -->
+                            <div data-if="!state.submitted" class="ms-schp-card-head">
+                                <div class="ms-schp-card-title-row">
+                                    <div>
+                                        <p class="ms-schp-card-eyebrow">Scholar Application</p>
+                                        <h2 class="ms-schp-card-heading" data-text="activeStepMeta.heading"></h2>
+                                    </div>
+                                    <span class="ms-schp-step-count ms-tabular">
+                                        Step <template data-text="state.step"></template> of 3
+                                    </span>
+                                </div>
+
+                                <div class="ms-schp-steps-row" aria-label="Application steps">
+                                    <template data-each="steps" data-as="st" data-key="st.num">
+                                        <button
+                                            type="button"
+                                            data-on-click="() =&gt; this.onGoToStep(st.num)"
+                                            data-attr-class="getStepBtnClass(st.num)"
+                                            data-attr-aria-current="state.step === st.num ? 'step' : undefined"
+                                        >
+                                            <span class="ms-schp-step-num" aria-hidden="true">
+                                                <svg data-if="st.num &lt; state.step" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                                    <path d="M20 6 9 17l-5-5"></path>
+                                                </svg>
+                                                <template data-else="" data-text="st.num"></template>
+                                            </span>
+                                            <span class="ms-schp-step-label" data-text="st.label"></span>
+                                        </button>
+                                    </template>
+                                </div>
+
+                                <div class="ms-schp-progress-track" aria-hidden="true">
+                                    <div class="ms-schp-progress-fill" data-attr-style="progressStyle"></div>
+                                </div>
+                            </div>
+
+                            <!-- Form Body -->
+                            <div class="ms-schp-card-body">
+                                <!-- Confirmation View -->
+                                <div data-if="state.submitted" data-key="'schp-done'" class="ms-schp-pane ms-schp-success">
+                                    <div class="ms-schp-success-seal" aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                                            <path d="M20 6 9 17l-5-5"></path>
+                                        </svg>
+                                    </div>
+                                    <p class="ms-schp-card-eyebrow">Application Recorded</p>
+                                    <h2 class="ms-schp-success-title">
+                                        Thank you, <template data-text="state.form.firstName"></template>!
+                                    </h2>
+                                    <p class="ms-schp-success-sub">
+                                        Your Mansmith Executive Scholar application has been saved. Our team will reach out via your company email.
+                                    </p>
+
+                                    <div class="ms-schp-summary-grid">
+                                        <div class="ms-schp-summary-item">
+                                            <span class="ms-schp-sum-k">Reference ID</span>
+                                            <span class="ms-schp-sum-v ms-gold-text ms-tabular" data-text="state.reference"></span>
+                                        </div>
+                                        <div class="ms-schp-summary-item">
+                                            <span class="ms-schp-sum-k">Applicant</span>
+                                            <span class="ms-schp-sum-v" data-text="fullName"></span>
+                                        </div>
+                                        <div class="ms-schp-summary-item">
+                                            <span class="ms-schp-sum-k">Role &amp; Company</span>
+                                            <span class="ms-schp-sum-v" data-text="state.form.position + ' · ' + state.form.company"></span>
+                                        </div>
+                                        <div class="ms-schp-summary-item">
+                                            <span class="ms-schp-sum-k">Specialization</span>
+                                            <span class="ms-schp-sum-v" data-text="state.form.specialization"></span>
+                                        </div>
+                                        <div class="ms-schp-summary-item">
+                                            <span class="ms-schp-sum-k">Company Email</span>
+                                            <span class="ms-schp-sum-v" data-text="state.form.companyEmail"></span>
+                                        </div>
+                                        <div class="ms-schp-summary-item">
+                                            <span class="ms-schp-sum-k">Mobile</span>
+                                            <span class="ms-schp-sum-v ms-tabular" data-text="state.form.mobile"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="ms-schp-foot is-split">
+                                        <button type="button" data-on-click="onClearForm" class="ms-btn-outline is-sm">
+                                            Submit Another
+                                        </button>
+                                        <button type="button" data-on-click="onBackHome" class="ms-btn-gold is-sm">
+                                            Back to Home
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Step 1: Profile & Seminar History -->
+                                <form
+                                    data-elif="state.step === 1"
+                                    data-key="'schp-1'"
+                                    data-on-submit.prevent="onNextStep"
+                                    novalidate="novalidate"
+                                    class="ms-schp-pane ms-schp-form"
+                                >
+                                    <p class="ms-schp-req-note"><span class="ms-schp-req">*</span> Indicates required question</p>
+
+                                    <div class="ms-schp-field">
+                                        <label for="schp-last-seminar" class="ms-schp-label">
+                                            Last Mansmith Seminar Attended
+                                            <span class="ms-schp-opt">(optional)</span>
+                                        </label>
+                                        <input
+                                            id="schp-last-seminar"
+                                            type="text"
+                                            data-model="state.form.lastSeminar"
+                                            data-on-input="() =&gt; this.onFieldInput('lastSeminar')"
+                                            placeholder="Please put here if you have attended a Mansmith Seminar before"
+                                            class="ms-schp-input"
+                                        />
+                                    </div>
+
+                                    <div class="ms-schp-grid-2">
+                                        <div class="ms-schp-field">
+                                            <label for="schp-first-name" class="ms-schp-label">
+                                                First Name <span class="ms-schp-req">*</span>
+                                            </label>
+                                            <input
+                                                id="schp-first-name"
+                                                type="text"
+                                                autocomplete="given-name"
+                                                data-model="state.form.firstName"
+                                                data-on-input="() =&gt; this.onFieldInput('firstName')"
+                                                data-attr-aria-invalid="isFieldInvalid('firstName') ? 'true' : undefined"
+                                                placeholder="Juan"
+                                                data-attr-class="getInputClass('firstName')"
+                                            />
+                                        </div>
+
+                                        <div class="ms-schp-field">
+                                            <label for="schp-last-name" class="ms-schp-label">
+                                                Last Name <span class="ms-schp-req">*</span>
+                                            </label>
+                                            <input
+                                                id="schp-last-name"
+                                                type="text"
+                                                autocomplete="family-name"
+                                                data-model="state.form.lastName"
+                                                data-on-input="() =&gt; this.onFieldInput('lastName')"
+                                                data-attr-aria-invalid="isFieldInvalid('lastName') ? 'true' : undefined"
+                                                placeholder="Dela Cruz"
+                                                data-attr-class="getInputClass('lastName')"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div class="ms-schp-grid-2">
+                                        <div class="ms-schp-field">
+                                            <label for="schp-position" class="ms-schp-label">
+                                                Position <span class="ms-schp-req">*</span>
+                                            </label>
+                                            <input
+                                                id="schp-position"
+                                                type="text"
+                                                autocomplete="organization-title"
+                                                data-model="state.form.position"
+                                                data-on-input="() =&gt; this.onFieldInput('position')"
+                                                data-attr-aria-invalid="isFieldInvalid('position') ? 'true' : undefined"
+                                                placeholder="Marketing Manager"
+                                                data-attr-class="getInputClass('position')"
+                                            />
+                                        </div>
+
+                                        <div class="ms-schp-field">
+                                            <label for="schp-company" class="ms-schp-label">
+                                                Company <span class="ms-schp-req">*</span>
+                                            </label>
+                                            <input
+                                                id="schp-company"
+                                                type="text"
+                                                autocomplete="organization"
+                                                data-model="state.form.company"
+                                                data-on-input="() =&gt; this.onFieldInput('company')"
+                                                data-attr-aria-invalid="isFieldInvalid('company') ? 'true' : undefined"
+                                                placeholder="Your company name"
+                                                data-attr-class="getInputClass('company')"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <p data-if="state.error" role="alert" class="ms-schp-error" data-text="state.error"></p>
+
+                                    <div class="ms-schp-foot is-split">
+                                        <button type="button" data-on-click="onClearForm" class="ms-schp-clear-btn">
+                                            Clear form
+                                        </button>
+                                        <button type="submit" class="ms-btn-gold is-sm">
+                                            <span>Continue</span>
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <!-- Step 2: Contact Details -->
+                                <form
+                                    data-elif="state.step === 2"
+                                    data-key="'schp-2'"
+                                    data-on-submit.prevent="onNextStep"
+                                    novalidate="novalidate"
+                                    class="ms-schp-pane ms-schp-form"
+                                >
+                                    <p class="ms-schp-req-note">We’ll use your company email for official scholar updates.</p>
+
+                                    <div class="ms-schp-grid-2">
+                                        <div class="ms-schp-field">
+                                            <label for="schp-mobile" class="ms-schp-label">
+                                                Mobile <span class="ms-schp-req">*</span>
+                                            </label>
+                                            <input
+                                                id="schp-mobile"
+                                                type="tel"
+                                                autocomplete="tel"
+                                                data-model="state.form.mobile"
+                                                data-on-input="() =&gt; this.onFieldInput('mobile')"
+                                                data-attr-aria-invalid="isFieldInvalid('mobile') ? 'true' : undefined"
+                                                placeholder="0917 123 4567"
+                                                data-attr-class="getInputClass('mobile')"
+                                            />
+                                        </div>
+
+                                        <div class="ms-schp-field">
+                                            <label for="schp-company-email" class="ms-schp-label">
+                                                Company Email Address <span class="ms-schp-req">*</span>
+                                            </label>
+                                            <input
+                                                id="schp-company-email"
+                                                type="email"
+                                                autocomplete="email"
+                                                data-model="state.form.companyEmail"
+                                                data-on-input="() =&gt; this.onFieldInput('companyEmail')"
+                                                data-attr-aria-invalid="isFieldInvalid('companyEmail') ? 'true' : undefined"
+                                                placeholder="name@company.com"
+                                                data-attr-class="getInputClass('companyEmail')"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div class="ms-schp-field">
+                                        <label for="schp-alt-email" class="ms-schp-label">
+                                            Alternative Email Address
+                                            <span class="ms-schp-opt">(optional)</span>
+                                        </label>
+                                        <input
+                                            id="schp-alt-email"
+                                            type="email"
+                                            data-model="state.form.altEmail"
+                                            data-on-input="() =&gt; this.onFieldInput('altEmail')"
+                                            data-attr-aria-invalid="isFieldInvalid('altEmail') ? 'true' : undefined"
+                                            placeholder="personal@email.com"
+                                            data-attr-class="getInputClass('altEmail')"
+                                        />
+                                    </div>
+
+                                    <p data-if="state.error" role="alert" class="ms-schp-error" data-text="state.error"></p>
+
+                                    <div class="ms-schp-foot is-split">
+                                        <div class="ms-schp-foot-left">
+                                            <button type="button" data-on-click="onPrevStep" class="ms-btn-outline is-sm">Back</button>
+                                            <button type="button" data-on-click="onClearForm" class="ms-schp-clear-btn">Clear form</button>
+                                        </div>
+                                        <button type="submit" class="ms-btn-gold is-sm">
+                                            <span>Continue</span>
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <!-- Step 3: Field of Specialization & Data Privacy Consent -->
+                                <form
+                                    data-else=""
+                                    data-key="'schp-3'"
+                                    data-on-submit.prevent="onSubmit"
+                                    novalidate="novalidate"
+                                    class="ms-schp-pane ms-schp-form"
+                                >
+                                    <div class="ms-schp-spec-row">
+                                        <p class="ms-schp-label">
+                                            Field of specialization <span class="ms-schp-req">*</span>
+                                        </p>
+                                        <a
+                                            href="https://www.mansmith.net/courses"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="ms-schp-course-link"
+                                        >
+                                            <span>Check list of courses</span>
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                                <path d="M7 17 17 7"></path><path d="M7 7h10v10"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+
+                                    <div class="ms-schp-tracks-grid" role="radiogroup" aria-label="Field of specialization">
+                                        <template data-each="specializations" data-as="track" data-key="track.id">
+                                            <button
+                                                type="button"
+                                                role="radio"
+                                                data-attr-aria-checked="state.form.specialization === track.label ? 'true' : 'false'"
+                                                data-on-click="() =&gt; this.onSelectTrack(track.label)"
+                                                data-attr-class="getTrackClass(track.label)"
+                                            >
+                                                <span class="ms-schp-track-radio" aria-hidden="true">
+                                                    <span data-if="state.form.specialization === track.label" class="ms-schp-track-dot"></span>
+                                                </span>
+                                                <span class="ms-schp-track-copy">
+                                                    <span class="ms-schp-track-label" data-text="track.label"></span>
+                                                    <span class="ms-schp-track-tag" data-text="track.tag"></span>
+                                                </span>
+                                            </button>
+                                        </template>
+                                    </div>
+
+                                    <div class="ms-schp-privacy-box">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-schp-privacy-icon" aria-hidden="true">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        </svg>
+                                        <p>
+                                            By submitting this form, I am allowing Mansmith and Fielders, Inc. to process my data in accordance to the Data Privacy Act. I am allowing them to contact me regarding programs that can benefit my lifelong learning goal.
+                                        </p>
+                                    </div>
+
+                                    <p data-if="state.error" role="alert" class="ms-schp-error" data-text="state.error"></p>
+
+                                    <div class="ms-schp-foot is-split">
+                                        <div class="ms-schp-foot-left">
+                                            <button type="button" data-on-click="onPrevStep" class="ms-btn-outline is-sm">Back</button>
+                                            <button type="button" data-on-click="onClearForm" class="ms-schp-clear-btn">Clear form</button>
+                                        </div>
+                                        <button type="submit" data-attr-disabled="state.submitting" class="ms-btn-gold is-sm">
+                                            <template data-text="state.submitting ? 'Submitting...' : 'Submit Application'"></template>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>

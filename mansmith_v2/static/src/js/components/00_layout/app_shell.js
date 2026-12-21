@@ -21,6 +21,8 @@ import { EventsPage } from "../05_public_schedule/public_schedule.js";
 import { InHousePage } from "../06_in_house/in_house.js";
 import { BooksPage } from "../07_books/books.js";
 import { PrivacyPolicyPage } from "../08_privacy_policy/privacy_policy.js";
+import { ExecutiveScholarPage } from "../09_executive_scholar/executive_scholar.js";
+import { EventDetailPage } from "../10_event_detail/event_detail.js";
 
 export class MansmithShowcaseApp extends Component {
     static template = "mansmith_v2.ShowcaseApp";
@@ -32,6 +34,8 @@ export class MansmithShowcaseApp extends Component {
         BooksPage,
         ConferencesPage,
         EventsPage,
+        EventDetailPage,
+        ExecutiveScholarPage,
         InHousePage,
         PrivacyPolicyPage,
         WhoWeArePage,

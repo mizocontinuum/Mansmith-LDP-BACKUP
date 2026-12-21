@@ -101,7 +101,7 @@ export class EventsPage extends Component {
 
     onOpenEvent(programId) {
         if (programId) {
-            this.store.openOutline(programId);
+            this.store.openEventDetail(programId);
         }
     }
 
