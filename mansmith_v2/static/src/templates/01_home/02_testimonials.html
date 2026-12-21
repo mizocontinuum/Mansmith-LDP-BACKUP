@@ -1,0 +1,123 @@
+<template data-template="mansmith_v2.Testimonials3D">
+        <div
+            id="testimonials"
+            class="o_mansmith_showcase_root o_mansmith_testimonials_3d"
+        >
+            <div aria-hidden="true" class="ms-grid-bg"></div>
+            <div aria-hidden="true" class="ms-webgl-fallback"></div>
+            <div aria-hidden="true" class="ms-contrast-scrim"></div>
+
+            <div class="ms-stage-inner">
+                <div class="ms-stage-header">
+                    <div>
+                        <p class="ms-eyebrow">Proven Commercial Impact</p>
+                        <h2 class="ms-title">What Leaders Achieve with Mansmith</h2>
+                    </div>
+
+                    <div class="ms-controls-cluster">
+                        <span class="ms-counter ms-tabular" data-text="counterLabel"></span>
+
+                        <button type="button" data-on-click="onPrev" aria-label="Previous testimonial" class="ms-arrow-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m12 19-7-7 7-7"></path>
+                                <path d="M19 12H5"></path>
+                            </svg>
+                        </button>
+                        <button type="button" data-on-click="onNext" aria-label="Next testimonial" class="ms-arrow-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Smooth Horizontal Auto-Scrolling Testimonial Track -->
+                <div
+                    data-ref="viewport"
+                    role="region"
+                    aria-roledescription="testimonial carousel"
+                    aria-label="Client leadership impact stories"
+                    tabindex="0"
+                    data-on-mouseenter="onCarouselMouseEnter"
+                    data-on-mouseleave="onCarouselMouseLeave"
+                    data-on-focusin="onCarouselFocusIn"
+                    data-on-focusout="onCarouselFocusOut"
+                    data-on-keydown="onStageKeyDown"
+                    data-on-pointerdown="onPointerDown"
+                    data-on-pointermove="onPointerMove"
+                    data-on-pointerup="onPointerUp"
+                    data-on-pointercancel="onPointerCancel"
+                    data-on-wheel="onCarouselWheel"
+                    class="ms-carousel-perspective"
+                >
+                    <div data-ref="track" class="ms-carousel-track">
+                        <template data-each="trackItems" data-as="item" data-key="item.trackKey">
+                            <figure
+                                data-attr-aria-hidden="item.isClone ? 'true' : undefined"
+                                data-attr-class="item.sourceIndex === state.activeIndex ? 'ms-carousel-card-slot is-active' : 'ms-carousel-card-slot'"
+                                data-on-click="() =&gt; this.onSelectCard(item.sourceIndex)"
+                            >
+                                <div class="ms-card-tilt-housing">
+                                    <div aria-hidden="true" class="ms-card-chassis">
+                                        <div class="ms-card-rim-bar"></div>
+                                    </div>
+
+                                    <div class="ms-card-plane-top">
+                                        <div class="ms-card-metric-wrap">
+                                            <span aria-hidden="true" class="ms-quote-badge">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
+                                                    <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
+                                                </svg>
+                                            </span>
+                                            <div class="ms-card-metric-copy">
+                                                <p class="ms-metric-value ms-tabular" data-text="item.metricValue"></p>
+                                                <p class="ms-metric-label" data-text="item.outcome"></p>
+                                            </div>
+                                        </div>
+
+                                        <div class="ms-card-tag-wrap">
+                                            <span class="ms-tabular ms-gold-text ms-bold" data-text="item.index"></span>
+                                            <span aria-hidden="true" class="ms-muted-sep">·</span>
+                                            <span data-text="item.programTag"></span>
+                                        </div>
+                                    </div>
+
+                                    <blockquote class="ms-card-plane-quote">
+                                        &#8220;<template data-text="item.quote"></template>&#8221;
+                                    </blockquote>
+
+                                    <figcaption class="ms-card-plane-footer">
+                                        <div class="ms-card-author-lockup">
+                                            <span aria-hidden="true" class="ms-card-avatar" data-text="getInitials(item.author)"></span>
+                                            <div>
+                                                <span class="ms-card-author" data-text="item.author"></span>
+                                                <span class="ms-card-role" data-text="item.role"></span>
+                                            </div>
+                                        </div>
+                                    </figcaption>
+                                </div>
+                            </figure>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5-Pathway Quick-Explore Dock -->
+            <div data-if="showQuickDock" class="ms-quick-dock">
+                <p class="ms-quick-dock-kicker">Explore Programs</p>
+                <nav aria-label="Program quick navigation" class="ms-quick-dock-grid">
+                    <template data-each="quickPathways" data-as="link" data-key="link.label">
+                        <a
+                            data-attr-href="link.path"
+                            data-on-click.prevent="() =&gt; this.jumpTo(link)"
+                            class="ms-dock-link"
+                        >
+                            <span class="ms-dock-label" data-text="link.label"></span>
+                        </a>
+                    </template>
+                </nav>
+            </div>
+        </div>
+    </template>

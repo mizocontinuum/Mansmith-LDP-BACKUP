@@ -1,0 +1,106 @@
+<template data-template="mansmith_v2.PracticeEvents">
+        <section id="practice-events" aria-labelledby="practice-tracks-heading" class="o_mansmith_showcase_root ms-practice-section">
+            <div aria-hidden="true" class="ms-practice-glow"></div>
+
+            <div class="ms-container ms-section-pad">
+                <!-- Part 1: 6 Executive Practice Tracks -->
+                <div class="ms-section-split-head">
+                    <div>
+                        <p class="ms-eyebrow">Curriculum Disciplines</p>
+                        <h2 id="practice-tracks-heading" class="ms-title">Executive Practice Tracks</h2>
+                    </div>
+                    <p class="ms-lead-right">
+                        Select a core discipline to inspect flagship curriculum topics and
+                        2026 executive outlines.
+                    </p>
+                </div>
+
+                <div class="ms-practice-grid">
+                    <template data-each="tracks" data-as="track" data-key="track.id">
+                        <button
+                            type="button"
+                            data-attr-aria-pressed="state.selectedTrackId === track.id ? 'true' : 'false'"
+                            data-on-click="() =&gt; this.onToggleTrack(track.id)"
+                            data-attr-class="state.selectedTrackId === track.id ? 'ms-track-card is-selected' : 'ms-track-card'"
+                        >
+                            <div class="ms-track-thumb">
+                                <img
+                                    data-if="!state.failedImages[track.id]"
+                                    data-attr-src="track.image"
+                                    data-attr-alt="track.imageAlt"
+                                    data-on-error="() =&gt; this.onImageError(track.id)"
+                                    class="ms-track-thumb-img" />
+                                <div data-else="" class="ms-track-thumb-fallback">Tracks</div>
+                                <div aria-hidden="true" class="ms-track-thumb-fade"></div>
+                            </div>
+
+                            <div class="ms-track-body">
+                                <div class="ms-track-top">
+                                    <span class="ms-track-kicker ms-tabular">
+                                        <template data-text="track.index"></template> · <template data-text="track.courseCount"></template> Courses
+                                    </span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-track-arrow" aria-hidden="true">
+                                        <path d="M7 7h10v10"></path>
+                                        <path d="M7 17 17 7"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="ms-track-title" data-text="track.title"></h3>
+                                    <p class="ms-track-topic" data-text="track.keyTopics[0]"></p>
+                                </div>
+                            </div>
+                        </button>
+                    </template>
+                </div>
+
+                <!-- Selected Practice Track Disclosure Panel -->
+                <div data-if="selectedTrack" class="ms-track-disclosure">
+                    <div class="ms-track-disclosure-head">
+                        <div>
+                            <p class="ms-eyebrow ms-tabular">
+                                <template data-text="selectedTrack.index"></template> · <template data-text="selectedTrack.title"></template> Practice · <template data-text="selectedTrack.courseCount"></template> Executive Courses
+                            </p>
+                            <p class="ms-disclosure-summary" data-text="selectedTrack.summary"></p>
+                        </div>
+
+                        <div class="ms-disclosure-actions">
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.onViewOutline(selectedTrack.linkedProgramId)"
+                                class="ms-btn-outline"
+                            >
+                                <span>View <template data-text="selectedTrack.linkedProgramTitle"></template></span>
+                            </button>
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.onInquireTrack(selectedTrack.title)"
+                                class="ms-btn-gold"
+                            >
+                                <span>Request <template data-text="selectedTrack.title"></template> Syllabus</span>
+                            </button>
+                            <button
+                                type="button"
+                                data-on-click="onCloseTrack"
+                                aria-label="Close practice track details"
+                                class="ms-arrow-btn"
+                            >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M18 6 6 18"></path>
+                                    <path d="m6 6 12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ms-disclosure-topics">
+                        <template data-each="selectedTrack.keyTopics" data-as="topic" data-key="topic">
+                            <div class="ms-disclosure-topic-chip">
+                                <span class="ms-gold-text ms-bold ms-tabular" data-text="'0' + (topic_index + 1)"></span>
+                                <span data-text="topic"></span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>

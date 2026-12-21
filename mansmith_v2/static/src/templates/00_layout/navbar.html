@@ -1,0 +1,345 @@
+<template data-template="mansmith_v2.Navbar">
+        <div data-ref="navbarRoot" data-attr-class="isLightMode ? 'o_mansmith_showcase_root ms-navbar-shell is-light-mode' : 'o_mansmith_showcase_root ms-navbar-shell is-dark-mode'">
+            <!-- Top Utility & Brand Row (scrolls out on desktop; sticks on mobile) -->
+            <div data-if="state.isMobileStuck" class="ms-mobile-spacer" data-attr-style="mobileSpacerStyle"></div>
+            <div data-ref="topBandRef" data-attr-class="state.isMobileStuck ? 'ms-navbar-top-band is-mobile-stuck' : 'ms-navbar-top-band'">
+                <div class="ms-container">
+                    <div class="ms-navbar-top">
+                        <!-- Left: Social channels (Desktop) -->
+                        <div class="ms-navbar-social">
+                            <a
+                                href="https://www.facebook.com/MansmithAndFielders/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Facebook"
+                                class="ms-icon-btn"
+                            >
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4.5 1.8-4.5 4.3V8H7v3.5h2.5V22H14V11.5h2.8L17.2 8z"></path>
+                                </svg>
+                            </a>
+                            <a
+                                href="https://www.linkedin.com/company/mansmith-and-fielders"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="LinkedIn"
+                                class="ms-icon-btn"
+                            >
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M4 9h3.5v11H4zM5.7 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.5c.5-.9 1.7-1.8 3.5-1.8 3.5 0 4.2 2.3 4.2 5.3V20h-3.5v-5.2c0-1.3 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"></path>
+                                </svg>
+                            </a>
+                            <a
+                                href="https://www.instagram.com/mansmithandfielders/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Instagram"
+                                class="ms-icon-btn"
+                            >
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!-- Center: Brand Logo -->
+                        <div class="ms-navbar-brand">
+                            <a
+                                href="#home"
+                                data-on-click.prevent="() =&gt; this.navigateTo('home', 'top', '#home')"
+                                aria-label="Mansmith and Fielders, Inc. home"
+                            >
+                                <img
+                                    data-attr-src="logoUrl"
+                                    alt="Mansmith and Fielders, Inc."
+                                    width="550"
+                                    height="190"
+                                    class="ms-navbar-logo" />
+                            </a>
+                        </div>
+
+                        <!-- Right: Phone Numbers (Desktop) + Mobile Utilities -->
+                        <div class="ms-navbar-right">
+                            <div class="ms-navbar-phones">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                                <span class="ms-tabular">
+                                    <a href="tel:+639176271888">0917 627 1888 (Globe)</a>
+                                    <span class="ms-sep">/</span>
+                                    <a href="tel:+639188116888">0918 811 6888 (Smart)</a>
+                                </span>
+                            </div>
+
+                            <div class="ms-navbar-mobile-actions">
+                                <button
+                                    type="button"
+                                    data-on-click="onOpenSearch"
+                                    aria-label="Search seminars, conferences, and divisions"
+                                    class="ms-util-btn"
+                                >
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <path d="m21 21-4.3-4.3"></path>
+                                    </svg>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-on-click="onOpenCart"
+                                    data-attr-aria-label="'Order bag, ' + store.bagCount + ' items'"
+                                    class="ms-util-btn is-relative"
+                                >
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <circle cx="8" cy="21" r="1"></circle>
+                                        <circle cx="19" cy="21" r="1"></circle>
+                                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                                    </svg>
+                                    <span data-if="store.bagCount &gt; 0" class="ms-bag-badge ms-tabular" data-text="store.bagCount"></span>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-on-click="onOpenAccount"
+                                    class="ms-account-pill"
+                                    data-text="memberFirstName"></button>
+                                <button
+                                    type="button"
+                                    data-on-click="onToggleTheme"
+                                    data-attr-aria-label="themeToggleLabel"
+                                    data-attr-title="themeToggleLabel"
+                                    data-attr-aria-pressed="isLightMode ? 'true' : 'false'"
+                                    class="ms-util-btn ms-theme-btn"
+                                >
+                                    <svg data-if="isLightMode" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                                    </svg>
+                                    <svg data-else="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="4"></circle>
+                                        <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                                        <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                                        <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                                        <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+                                    </svg>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-on-click="onToggleMobileMenu"
+                                    data-attr-aria-label="state.mobileMenuOpen ? 'Close menu' : 'Open menu'"
+                                    data-attr-aria-expanded="state.mobileMenuOpen ? 'true' : 'false'"
+                                    class="ms-util-btn"
+                                >
+                                    <svg data-if="state.mobileMenuOpen" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M18 6 6 18"></path>
+                                        <path d="m6 6 12 12"></path>
+                                    </svg>
+                                    <svg data-else="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <line x1="4" x2="20" y1="12" y2="12"></line>
+                                        <line x1="4" x2="20" y1="6" y2="6"></line>
+                                        <line x1="4" x2="20" y1="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clean Hairline Rule (Desktop, initial unscrolled header) -->
+                    <div aria-hidden="true" class="ms-navbar-divider-wrap ms-divider-unscrolled">
+                        <span class="ms-navbar-divider-line"></span>
+                    </div>
+                </div>
+
+                <!-- Mobile Navigation Drawer -->
+                <div data-if="state.mobileMenuOpen" class="ms-mobile-drawer">
+                    <nav aria-label="Mobile navigation" class="ms-mobile-nav-grid">
+                        <template data-each="navItems" data-as="item" data-key="item.key">
+                            <a
+                                data-if="item.href"
+                                data-attr-href="item.href"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-on-click="onExternalNavClick"
+                                data-attr-class="getMobileNavItemClass(item)"
+                                data-text="item.label"></a>
+                            <a
+                                data-else=""
+                                data-attr-href="getNavHref(item)"
+                                data-on-click.prevent="() =&gt; this.onNavClick(item)"
+                                data-attr-class="getMobileNavItemClass(item)"
+                                data-text="item.label"></a>
+                        </template>
+                    </nav>
+                    <div class="ms-mobile-phones ms-tabular">
+                        <a href="tel:+639176271888">0917 627 1888 (Globe)</a>
+                        <a href="tel:+639188116888">0918 811 6888 (Smart)</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sticky Desktop Navigation Bar (compact bar with top hairline + gold caret when scrolled) -->
+            <div data-if="state.isScrolled" class="ms-navbar-spacer" data-attr-style="spacerStyle"></div>
+            <header data-ref="headerRoot" data-attr-class="state.isScrolled ? 'ms-navbar is-scrolled' : 'ms-navbar'">
+                <div class="ms-container">
+                    <!-- Hairline Rule with Centered Gold Triangle Pointer (Desktop, scrolled sticky state) -->
+                    <div aria-hidden="true" class="ms-navbar-divider-wrap ms-divider-scrolled">
+                        <span class="ms-navbar-divider-line"></span>
+                        <span class="ms-navbar-divider-caret"></span>
+                    </div>
+
+                    <div class="ms-navbar-nav-row">
+                        <nav aria-label="Main navigation" class="ms-nav-links">
+                            <template data-each="navItems" data-as="item" data-key="item.key">
+                                <a
+                                    data-if="item.href"
+                                    data-attr-href="item.href"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    data-on-click="onExternalNavClick"
+                                    data-attr-class="getNavItemClass(item)"
+                                    data-text="item.label"></a>
+                                <a
+                                    data-else=""
+                                    data-attr-href="getNavHref(item)"
+                                    data-on-click.prevent="() =&gt; this.onNavClick(item)"
+                                    data-attr-aria-current="isNavItemActive(item) ? 'page' : undefined"
+                                    data-attr-class="getNavItemClass(item)"
+                                    data-text="item.label"></a>
+                            </template>
+
+                            <button
+                                type="button"
+                                data-on-click="onOpenSearch"
+                                aria-label="Search seminars, conferences, books, and divisions"
+                                title="Global search"
+                                class="ms-search-trigger"
+                            >
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.3-4.3"></path>
+                                </svg>
+                                <span class="ms-search-trigger-text">Search</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                data-on-click="onOpenCart"
+                                data-attr-aria-label="'Order bag, ' + store.bagCount + ' items'"
+                                class="ms-cart-trigger"
+                            >
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.17 14.75l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25z"></path>
+                                </svg>
+                                <span data-if="store.bagCount &gt; 0" class="ms-bag-badge ms-tabular" data-text="store.bagCount"></span>
+                            </button>
+
+                            <button
+                                type="button"
+                                data-on-click="onOpenAccount"
+                                class="ms-account-btn"
+                                data-text="memberFirstName"></button>
+
+                            <button
+                                type="button"
+                                data-on-click="onToggleTheme"
+                                data-attr-aria-label="themeToggleLabel"
+                                data-attr-title="themeToggleLabel"
+                                data-attr-aria-pressed="isLightMode ? 'true' : 'false'"
+                                class="ms-theme-toggle-btn"
+                            >
+                                <svg data-if="isLightMode" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                                </svg>
+                                <svg data-else="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                                    <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                                    <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                                    <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+                                </svg>
+                                <span data-text="isLightMode ? 'Dark' : 'Light'"></span>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Event Spotlight Banner (Single Backend-Configured Event) -->
+            <div
+                data-if="activeBanner.enabled !== false"
+                role="region"
+                aria-label="Featured Upcoming Seminar Banner"
+                data-attr-class="isBannerOpen ? 'ms-announcement-bar is-open' : 'ms-announcement-bar is-collapsed'"
+            >
+                <div data-if="isBannerOpen" class="ms-announcement-inner">
+                    <div class="ms-announcement-lead">
+                        <span class="ms-announcement-badge" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 2v4"></path>
+                                <path d="M16 2v4"></path>
+                                <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                                <path d="M3 10h18"></path>
+                            </svg>
+                        </span>
+                        <div class="ms-announcement-title-group">
+                            <span class="ms-announcement-kicker">
+                                <span data-text="activeBanner.badgeLabel"></span>
+                                <template data-if="activeBanner.formatLabel">
+                                    <span aria-hidden="true" class="ms-kicker-sep">·</span>
+                                    <span data-text="activeBanner.formatLabel"></span>
+                                </template>
+                            </span>
+                            <span class="ms-announcement-text" data-text="activeBanner.title"></span>
+                        </div>
+                    </div>
+
+                    <div class="ms-announcement-schedule" role="group" aria-label="Event date, time, and registration deadline">
+                        <div class="ms-announcement-slot is-when">
+                            <span class="ms-announcement-slot-label">When</span>
+                            <span class="ms-announcement-slot-val ms-tabular" data-text="bannerWhenLabel"></span>
+                        </div>
+                        <div class="ms-announcement-slot is-deadline">
+                            <span class="ms-announcement-slot-label" data-text="activeBanner.deadlineCaption"></span>
+                            <span class="ms-announcement-slot-val ms-tabular" data-text="activeBanner.deadlineLabel"></span>
+                        </div>
+                    </div>
+
+                    <div class="ms-announcement-actions">
+                        <button
+                            type="button"
+                            data-on-click="onToggleBanner"
+                            aria-expanded="true"
+                            aria-label="Hide featured event banner"
+                            title="Hide banner"
+                            class="ms-announcement-close"
+                        >
+                            <span class="ms-announcement-toggle-label">Hide</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m18 15-6-6-6 6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button
+                    data-else=""
+                    type="button"
+                    data-on-click="onToggleBanner"
+                    aria-expanded="false"
+                    aria-label="Show featured event banner"
+                    title="Show event banner"
+                    class="ms-announcement-close is-restore"
+                >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ms-restore-icon" aria-hidden="true">
+                        <path d="M8 2v4"></path>
+                        <path d="M16 2v4"></path>
+                        <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                        <path d="M3 10h18"></path>
+                    </svg>
+                    <span class="ms-announcement-toggle-label" data-text="activeBanner.title"></span>
+                    <span class="ms-announcement-restore-action">Show</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </template>

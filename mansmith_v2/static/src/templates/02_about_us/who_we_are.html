@@ -1,0 +1,762 @@
+<template data-template="mansmith_v2.WhoWeArePage">
+        <div class="ms-wwa-page-wrap">
+            <!-- Hero & Editorial Institutional Profile Header -->
+            <section id="who-we-are-top" aria-labelledby="ms-wwa-heading" class="ms-wwa-hero">
+                <div class="ms-container">
+                    <div class="ms-about-topbar">
+                        <nav aria-label="Breadcrumb" class="ms-about-breadcrumb">
+                            <button type="button" data-on-click="onBackHome" class="ms-about-crumb-link">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                                <span>Home</span>
+                            </button>
+                            <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                            <button type="button" data-on-click="onBackToAbout" class="ms-about-crumb-link">
+                                <span>About Us</span>
+                            </button>
+                            <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                            <span aria-current="page" class="ms-about-crumb-current">Who We Are</span>
+                        </nav>
+                        <span class="ms-about-established ms-tabular">www.mansmith.net · Est. 1990 · 35-Slide Institutional Deck</span>
+                    </div>
+
+                    <div class="ms-wwa-hero-grid">
+                        <div class="ms-wwa-hero-body">
+                            <span class="ms-eyebrow">Mansmith and Fielders Inc.</span>
+                            <h1 id="ms-wwa-heading" class="ms-wwa-title">Who We Are</h1>
+                            <div aria-hidden="true" class="ms-about-rule"></div>
+                            <p class="ms-wwa-lead">
+                                Complete corporate profile covering Mansmith&apos;s LEADS Core Values,
+                                all 12 institutional advocacies across innovation, awards, summits, SME digital learning,
+                                youth development, philanthropic books, government mentoring, SME surveys,
+                                Key Facilitating Partners, and the complete 35-slide deck.
+                            </p>
+
+                            <dl class="ms-wwa-metrics-bar">
+                                <template data-each="heroMetrics" data-as="metric" data-key="metric.label">
+                                    <div class="ms-wwa-metric-cell">
+                                        <dt class="ms-wwa-metric-value ms-tabular" data-text="metric.value"></dt>
+                                        <dd class="ms-wwa-metric-label" data-text="metric.label"></dd>
+                                    </div>
+                                </template>
+                            </dl>
+
+                            <div class="ms-wwa-hero-actions">
+                                <button
+                                    type="button"
+                                    data-on-click="() =&gt; this.onOpenLightboxBySlide(1)"
+                                    class="ms-btn-gold ms-btn-sheen"
+                                >
+                                    <span>Browse All 35 Slides</span>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M5 12h14"></path>
+                                        <path d="m12 5 7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-on-click="onTogglePdfPreview"
+                                    data-attr-aria-expanded="state.showPdfPreview ? 'true' : 'false'"
+                                    aria-controls="ms-wwa-pdf-drawer"
+                                    class="ms-btn-outline"
+                                >
+                                    <span data-if="!state.showPdfPreview">Preview PDF Deck</span>
+                                    <span data-else="">Hide PDF Preview</span>
+                                </button>
+                            </div>
+
+                            <div class="ms-wwa-doc-bar">
+                                <span class="ms-wwa-doc-label ms-tabular">Original Institutional Deck (PDF)</span>
+                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                                <button
+                                    type="button"
+                                    data-on-click="() =&gt; this.onScrollToSection('wwa-deck')"
+                                    class="ms-wwa-doc-link ms-wwa-doc-btn"
+                                >
+                                    View Slide Carousel ↓
+                                </button>
+                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                                <a
+                                    data-attr-href="whoWeArePdfUrl"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="ms-wwa-doc-link"
+                                >
+                                    Open in New Tab
+                                </a>
+                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                                <a
+                                    data-attr-href="whoWeArePdfUrl"
+                                    download="Mansmith - Who We Are.pdf"
+                                    class="ms-wwa-doc-link"
+                                >
+                                    Download PDF
+                                </a>
+                            </div>
+                        </div>
+
+                        <figure class="ms-wwa-hero-visual">
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.onOpenLightboxById('hero-workshop')"
+                                aria-label="Open Mansmith Who We Are 35-slide visual presentation"
+                                class="ms-wwa-hero-photo-btn"
+                            >
+                                <div class="ms-wwa-hero-photo-frame">
+                                    <img
+                                        data-if="!state.imageErrors['hero-workshop']"
+                                        data-attr-src="heroWorkshopPhoto"
+                                        alt="Mansmith and Fielders facilitators and participants collaborating in an executive learning seminar"
+                                        referrerpolicy="no-referrer"
+                                        data-on-error="() =&gt; this.onImageError('hero-workshop')"
+                                        class="ms-wwa-hero-img" />
+                                    <div data-else="" class="ms-wwa-img-fallback">
+                                        <span>Mansmith &amp; Fielders Institutional Showcase</span>
+                                    </div>
+                                </div>
+                                <div aria-hidden="true" class="ms-wwa-hero-scrim"></div>
+                                <div class="ms-wwa-hero-caption">
+                                    <span class="ms-wwa-hero-fig ms-tabular">Fig. 00 · Complete 35-Page Deck</span>
+                                    <span class="ms-wwa-hero-cap-title">Facilitators-Practitioners in Action</span>
+                                    <span class="ms-wwa-hero-cap-sub">Inspect all 35 official slides (Slide 01 – Slide 35)</span>
+                                </div>
+                            </button>
+                        </figure>
+                    </div>
+
+                    <!-- Optional Embedded Local PDF Preview Panel -->
+                    <div data-if="state.showPdfPreview" id="ms-wwa-pdf-drawer" class="ms-about-learn-panel ms-wwa-drive-drawer">
+                        <div class="ms-drive-bar">
+                            <div class="ms-drive-auth-row">
+                                <div class="ms-drive-auth-copy">
+                                    <h2 class="ms-about-learn-title">Institutional Profile PDF</h2>
+                                    <p class="ms-about-learn-sub">
+                                        Browse the bundled 35-page &quot;Mansmith - Who We Are.pdf&quot; deck directly below or download a local copy.
+                                    </p>
+                                </div>
+                                <a
+                                    data-attr-href="whoWeArePdfUrl"
+                                    download="Mansmith - Who We Are.pdf"
+                                    class="ms-btn-gold ms-drive-save-btn"
+                                >
+                                    Download PDF
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="ms-about-pdf-frame-wrap">
+                            <object
+                                data-attr-data="whoWeArePdfUrl + '#view=FitH'"
+                                type="application/pdf"
+                                aria-label="Mansmith - Who We Are.pdf"
+                                class="ms-about-pdf-frame"
+                            >
+                                <div class="ms-about-pdf-fallback">
+                                    <p>Inline PDF preview is not available in this browser.</p>
+                                    <a
+                                        data-attr-href="whoWeArePdfUrl"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="ms-btn-gold"
+                                    >
+                                        Open Mansmith - Who We Are.pdf
+                                    </a>
+                                </div>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 01 · Complete 35-Slide Institutional Deck Gallery (Spatial Carousel Stage right below Hero) -->
+            <section id="wwa-deck" aria-labelledby="ms-wwa-deck-title" class="ms-wwa-section ms-wwa-deck-stage">
+                <div aria-hidden="true" class="ms-grid-bg"></div>
+                <div aria-hidden="true" class="ms-webgl-fallback"></div>
+                <div aria-hidden="true" class="ms-contrast-scrim"></div>
+
+                <div class="ms-stage-inner">
+                    <div class="ms-stage-header">
+                        <div class="ms-wwa-deck-head-copy">
+                            <span class="ms-eyebrow">01 · Complete 35-Page Deck</span>
+                            <h2 id="ms-wwa-deck-title" class="ms-wwa-sec-title">
+                                Every Page of Mansmith — Who We Are
+                            </h2>
+                            <p class="ms-wwa-sec-sub ms-tabular">
+                                Showing <template data-text="filteredDeckSlides.length"></template> of <template data-text="lightboxDeck.length"></template> official presentation pages · Drag, use arrows, or click the active slide to inspect
+                            </p>
+                        </div>
+
+                        <div class="ms-controls-cluster">
+                            <span class="ms-counter ms-tabular" data-text="deckCounterLabel"></span>
+
+                            <button type="button" data-on-click="onDeckPrev" aria-label="Previous presentation slide" class="ms-arrow-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m12 19-7-7 7-7"></path>
+                                    <path d="M19 12H5"></path>
+                                </svg>
+                            </button>
+                            <button type="button" data-on-click="onDeckNext" aria-label="Next presentation slide" class="ms-arrow-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.onOpenLightboxBySlide(activeDeckSlide.slideNum)"
+                                class="ms-wwa-deck-open-btn"
+                            >
+                                <span>Full Viewer</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M15 3h6v6"></path>
+                                    <path d="M9 21H3v-6"></path>
+                                    <path d="M21 3l-7 7"></path>
+                                    <path d="M3 21l7-7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ms-wwa-deck-toolbar">
+                        <div role="tablist" aria-label="Filter presentation slides by chapter" class="ms-wwa-filter-tabs">
+                            <template data-each="deckChapterFilters" data-as="ch" data-key="ch.key">
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    data-attr-id="'ms-wwa-deck-tab-' + ch.key"
+                                    aria-controls="ms-wwa-deck-panel"
+                                    data-attr-aria-selected="state.activeDeckChapter === ch.key ? 'true' : 'false'"
+                                    data-attr-tabindex="state.activeDeckChapter === ch.key ? '0' : '-1'"
+                                    data-on-click="() =&gt; this.onSelectDeckChapter(ch.key)"
+                                    data-on-keydown="(ev) =&gt; this.onDeckChapterKeyDown(ev, ch_index)"
+                                    data-attr-class="state.activeDeckChapter === ch.key ? 'ms-wwa-filter-tab is-active' : 'ms-wwa-filter-tab'"
+                                >
+                                    <span data-text="ch.label"></span>
+                                    <span class="ms-wwa-filter-count ms-tabular" data-text="ch.count"></span>
+                                </button>
+                            </template>
+                        </div>
+
+                        <div class="ms-wwa-deck-active-meta ms-tabular">
+                            <span class="ms-wwa-deck-active-num" data-text="'Page ' + activeDeckSlide.num"></span>
+                            <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                            <span class="ms-wwa-deck-active-chapter" data-text="activeDeckSlide.chapterLabel"></span>
+                            <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                            <a
+                                data-attr-href="whoWeArePdfUrl + '#page=' + activeDeckSlide.slideNum"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="ms-wwa-deck-pdf-link"
+                            >
+                                PDF p.<template data-text="activeDeckSlide.slideNum"></template> ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <div
+                        id="ms-wwa-deck-panel"
+                        role="tabpanel"
+                        data-attr-aria-labelledby="'ms-wwa-deck-tab-' + state.activeDeckChapter"
+                    >
+                        <div
+                            data-ref="deckViewport"
+                            role="region"
+                            aria-roledescription="presentation slide carousel"
+                            aria-label="Mansmith 35-slide institutional deck"
+                            tabindex="0"
+                            data-on-mouseenter="onDeckMouseEnter"
+                            data-on-mouseleave="onDeckMouseLeave"
+                            data-on-focusin="onDeckFocusIn"
+                            data-on-focusout="onDeckFocusOut"
+                            data-on-keydown="onDeckStageKeyDown"
+                            data-on-pointerdown="onDeckPointerDown"
+                            data-on-pointermove="onDeckPointerMove"
+                            data-on-pointerup="onDeckPointerUp"
+                            data-on-pointercancel="onDeckPointerCancel"
+                            data-on-wheel="onDeckWheel"
+                            class="ms-carousel-perspective ms-wwa-deck-viewport"
+                        >
+                            <div data-ref="deckTrack" class="ms-carousel-track">
+                                <template data-each="deckTrackItems" data-as="slide" data-key="slide.trackKey">
+                                    <figure
+                                        data-attr-aria-hidden="slide.isClone ? 'true' : undefined"
+                                        data-attr-class="slide.sourceIndex === state.activeDeckIndex ? 'ms-carousel-card-slot ms-wwa-deck-slot is-active' : 'ms-carousel-card-slot ms-wwa-deck-slot'"
+                                        data-on-click="() =&gt; this.onSelectDeckSlideCard(slide.sourceIndex, slide.slideNum)"
+                                    >
+                                        <div class="ms-card-tilt-housing ms-wwa-deck-housing">
+                                            <div aria-hidden="true" class="ms-card-chassis">
+                                                <div class="ms-card-rim-bar"></div>
+                                            </div>
+
+                                            <div class="ms-card-plane-top ms-wwa-deck-card-top">
+                                                <div class="ms-card-metric-wrap">
+                                                    <span aria-hidden="true" class="ms-quote-badge ms-wwa-deck-badge ms-tabular" data-text="slide.num"></span>
+                                                    <div class="ms-card-metric-copy">
+                                                        <p class="ms-metric-value ms-tabular" data-text="'Slide ' + slide.num + ' of 35'"></p>
+                                                        <p class="ms-metric-label" data-text="slide.chapterLabel"></p>
+                                                    </div>
+                                                </div>
+
+                                                <button
+                                                    type="button"
+                                                    data-on-click.stop="() =&gt; this.onOpenLightboxBySlide(slide.slideNum)"
+                                                    data-attr-aria-label="'Inspect Slide ' + slide.num + ' of 35: ' + slide.title"
+                                                    class="ms-wwa-deck-inspect-btn"
+                                                >
+                                                    <span>Inspect</span>
+                                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <circle cx="11" cy="11" r="8"></circle>
+                                                        <path d="m21 21-4.3-4.3"></path>
+                                                        <path d="M11 8v6"></path>
+                                                        <path d="M8 11h6"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+
+                                            <div class="ms-wwa-deck-slide-frame">
+                                                <img
+                                                    data-if="!state.imageErrors['deck-' + slide.num]"
+                                                    data-attr-src="slide.imageUrl"
+                                                    data-attr-alt="'Slide ' + slide.num + ': ' + slide.title"
+                                                    loading="lazy"
+                                                    referrerpolicy="no-referrer"
+                                                    draggable="false"
+                                                    data-on-error="() =&gt; this.onImageError('deck-' + slide.num)"
+                                                    class="ms-wwa-deck-img" />
+                                                <div data-else="" class="ms-wwa-img-fallback">
+                                                    <span data-text="slide.title"></span>
+                                                </div>
+                                            </div>
+
+                                            <figcaption class="ms-card-plane-footer ms-wwa-deck-card-footer">
+                                                <div class="ms-wwa-deck-caption-copy">
+                                                    <span class="ms-card-author ms-wwa-deck-card-title" data-text="slide.title"></span>
+                                                    <span class="ms-wwa-deck-card-sub" data-text="slide.subtitle"></span>
+                                                </div>
+                                                <span aria-hidden="true" class="ms-wwa-deck-card-cue">Open →</span>
+                                            </figcaption>
+                                        </div>
+                                    </figure>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide Index Quick-Jump Dock -->
+                <div class="ms-wwa-deck-dock">
+                    <div class="ms-wwa-deck-dock-inner">
+                        <div class="ms-wwa-deck-dock-head">
+                            <p class="ms-quick-dock-kicker ms-wwa-deck-dock-kicker">Jump Directly to Slide</p>
+                            <p class="ms-wwa-deck-dock-current ms-tabular">
+                                <span class="ms-wwa-deck-dock-num" data-text="'Slide ' + activeDeckSlide.num"></span>
+                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                                <span data-text="activeDeckSlide.title"></span>
+                            </p>
+                        </div>
+                        <nav data-ref="deckScrubber" aria-label="Jump to presentation slide index" class="ms-wwa-deck-scrubber">
+                            <template data-each="filteredDeckSlides" data-as="idxSlide" data-key="idxSlide.id">
+                                <button
+                                    type="button"
+                                    data-on-click="() =&gt; this.onJumpToDeckIndex(idxSlide_index)"
+                                    data-attr-aria-label="'Jump to Slide ' + idxSlide.num + ': ' + idxSlide.title"
+                                    data-attr-title="'Slide ' + idxSlide.num + ': ' + idxSlide.title"
+                                    data-attr-aria-current="state.activeDeckIndex === idxSlide_index ? 'true' : undefined"
+                                    data-attr-class="state.activeDeckIndex === idxSlide_index ? 'ms-wwa-deck-index-btn is-active ms-tabular' : 'ms-wwa-deck-index-btn ms-tabular'"
+                                    data-text="idxSlide.num"></button>
+                            </template>
+                        </nav>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Our Core Values (LEADS) -->
+            <section id="wwa-leads" aria-labelledby="ms-wwa-leads-title" class="ms-wwa-section">
+                <div class="ms-container">
+                    <div class="ms-wwa-section-head">
+                        <span class="ms-eyebrow">02 · Institutional Ethos</span>
+                        <h2 id="ms-wwa-leads-title" class="ms-wwa-sec-title">Our Core Values (LEADS)</h2>
+                        <p class="ms-wwa-sec-sub">
+                            Five enduring principles guiding Mansmith&apos;s leadership, curriculum quality, client confidentiality, and public stewardship.
+                        </p>
+                    </div>
+                    <div class="ms-wwa-leads-grid">
+                        <template data-each="coreValues" data-as="val" data-key="val.index">
+                            <article class="ms-wwa-leads-card">
+                                <div class="ms-wwa-leads-top">
+                                    <span class="ms-wwa-leads-letter" data-text="val.letter"></span>
+                                    <span class="ms-wwa-card-idx ms-tabular" data-text="val.index"></span>
+                                </div>
+                                <h3 class="ms-wwa-card-title" data-text="val.title"></h3>
+                                <p class="ms-wwa-card-copy" data-text="val.description"></p>
+                            </article>
+                        </template>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slides 4-33: Advocacies 1 through 12 with Real Visual Exhibits -->
+            <section id="wwa-advocacies" aria-labelledby="ms-wwa-adv-title" class="ms-wwa-section ms-wwa-alt-band">
+                <div class="ms-container">
+                    <div class="ms-wwa-adv-header-row">
+                        <div class="ms-wwa-section-head">
+                            <span class="ms-eyebrow">03 · 12 Institutional Pillars</span>
+                            <h2 id="ms-wwa-adv-title" class="ms-wwa-sec-title">Mansmith Advocacies 1 – 12</h2>
+                            <p class="ms-wwa-sec-sub ms-tabular">
+                                Showing <template data-text="filteredAdvocacies.length"></template> of <template data-text="advocacies.length"></template> national advocacies · Click any exhibit to inspect full presentation visual
+                            </p>
+                        </div>
+
+                        <div class="ms-wwa-adv-controls">
+                            <div role="tablist" aria-label="Filter advocacies by category" class="ms-wwa-filter-tabs">
+                                <template data-each="advocacyFilters" data-as="flt" data-key="flt.key">
+                                    <button
+                                        type="button"
+                                        role="tab"
+                                        data-attr-id="'ms-wwa-adv-tab-' + flt.key"
+                                        aria-controls="ms-wwa-adv-panel"
+                                        data-attr-aria-selected="state.activeAdvFilter === flt.key ? 'true' : 'false'"
+                                        data-attr-tabindex="state.activeAdvFilter === flt.key ? '0' : '-1'"
+                                        data-on-click="() =&gt; this.onSelectAdvFilter(flt.key)"
+                                        data-on-keydown="(ev) =&gt; this.onAdvFilterKeyDown(ev, flt_index)"
+                                        data-attr-class="state.activeAdvFilter === flt.key ? 'ms-wwa-filter-tab is-active' : 'ms-wwa-filter-tab'"
+                                    >
+                                        <span data-text="flt.label"></span>
+                                        <span class="ms-wwa-filter-count ms-tabular" data-text="flt.count"></span>
+                                    </button>
+                                </template>
+                            </div>
+
+                            <div class="ms-wwa-adv-subtools">
+                                <button
+                                    data-if="hasAnyExpandableVisibleAdvs"
+                                    type="button"
+                                    data-on-click="onToggleExpandAllVisibleAdvs"
+                                    class="ms-wwa-adv-utility-btn"
+                                >
+                                    <span data-text="areAllVisibleAdvsExpanded ? 'Collapse Full Details' : 'Expand All Details'"></span>
+                                </button>
+                                <button
+                                    data-if="state.activeAdvFilter !== 'all'"
+                                    type="button"
+                                    data-on-click="() =&gt; this.onSelectAdvFilter('all')"
+                                    class="ms-wwa-adv-utility-btn is-reset"
+                                >
+                                    Show All 12
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        id="ms-wwa-adv-panel"
+                        role="tabpanel"
+                        data-attr-aria-labelledby="'ms-wwa-adv-tab-' + state.activeAdvFilter"
+                        class="ms-wwa-adv-grid"
+                    >
+                        <template data-each="filteredAdvocacies" data-as="adv" data-key="adv.number">
+                            <template data-set="activeSlide" data-value="getActiveAdvSlide(adv)"></template>
+                            <article data-attr-class="isAdvExpanded(adv.number) ? 'ms-wwa-adv-card is-expanded' : 'ms-wwa-adv-card'">
+                                <figure class="ms-wwa-adv-figure">
+                                    <button
+                                        type="button"
+                                        data-on-click="() =&gt; this.onOpenLightboxBySlide(activeSlide.slideNum)"
+                                        data-attr-aria-label="'Inspect ' + activeSlide.label + ' for Advocacy ' + adv.number + ': ' + adv.title"
+                                        data-attr-class="adv.imageFit === 'cover' ? 'ms-wwa-adv-media is-cover' : 'ms-wwa-adv-media is-contain'"
+                                    >
+                                        <img
+                                            data-if="!state.imageErrors['adv-' + adv.number + '-' + activeSlide.slideNum]"
+                                            data-attr-src="activeSlide.imageUrl"
+                                            data-attr-alt="adv.title + ' — ' + activeSlide.label"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            data-on-error="() =&gt; this.onImageError('adv-' + adv.number + '-' + activeSlide.slideNum)"
+                                            class="ms-wwa-adv-img" />
+                                        <div data-else="" class="ms-wwa-img-fallback">
+                                            <span data-text="adv.title"></span>
+                                        </div>
+                                        <span class="ms-wwa-adv-zoom-hint">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <circle cx="11" cy="11" r="8"></circle>
+                                                <path d="m21 21-4.3-4.3"></path>
+                                                <path d="M11 8v6"></path>
+                                                <path d="M8 11h6"></path>
+                                            </svg>
+                                            <span>Inspect Slide <template data-text="activeSlide.num"></template></span>
+                                        </span>
+                                    </button>
+                                    <figcaption class="ms-wwa-adv-figcap ms-tabular">
+                                        <span class="ms-wwa-adv-figlabel" data-text="activeSlide.label || adv.slideLabel"></span>
+                                        <span class="ms-wwa-adv-figidx" data-text="'Pillar ' + adv.number"></span>
+                                    </figcaption>
+                                    <div data-if="adv.slides &amp;&amp; adv.slides.length &gt; 1" class="ms-wwa-adv-slide-tabs" role="group" data-attr-aria-label="'Slides for Advocacy ' + adv.number">
+                                        <template data-each="adv.slides" data-as="sl" data-key="sl.slideNum">
+                                            <button
+                                                type="button"
+                                                data-on-click="() =&gt; this.onSelectAdvSlide(adv.number, sl.slideNum)"
+                                                data-attr-aria-pressed="activeSlide.slideNum === sl.slideNum ? 'true' : 'false'"
+                                                data-attr-title="sl.label"
+                                                data-attr-class="activeSlide.slideNum === sl.slideNum ? 'ms-wwa-adv-slide-tab is-active ms-tabular' : 'ms-wwa-adv-slide-tab ms-tabular'"
+                                            >
+                                                <template data-text="sl.shortLabel"></template>
+                                            </button>
+                                        </template>
+                                    </div>
+                                </figure>
+
+                                <div class="ms-wwa-adv-body">
+                                    <div class="ms-wwa-adv-head">
+                                        <span class="ms-wwa-adv-num ms-tabular" data-text="'Advocacy ' + adv.number"></span>
+                                        <span class="ms-wwa-adv-cat-inline" data-text="adv.category"></span>
+                                    </div>
+                                    <h3 class="ms-wwa-adv-title" data-text="adv.title"></h3>
+                                    <p class="ms-wwa-adv-sub" data-text="adv.subtitle"></p>
+                                    <p class="ms-wwa-adv-meta ms-tabular" data-text="adv.meta"></p>
+                                    <p class="ms-wwa-card-copy" data-text="adv.summary"></p>
+
+                                    <ul class="ms-wwa-adv-list ms-wwa-adv-details-list">
+                                        <template data-each="getVisibleHighlights(adv)" data-as="line" data-key="line_index">
+                                            <li>
+                                                <span aria-hidden="true" class="ms-diamond"></span>
+                                                <div class="ms-wwa-adv-detail-content">
+                                                    <strong class="ms-wwa-adv-detail-label" data-text="line.label"></strong>
+                                                    <span class="ms-wwa-adv-detail-text" data-text="line.text"></span>
+                                                </div>
+                                            </li>
+                                        </template>
+                                    </ul>
+
+                                    <div class="ms-wwa-adv-footer">
+                                        <button
+                                            data-if="hasOverflowHighlights(adv)"
+                                            type="button"
+                                            data-attr-aria-expanded="isAdvExpanded(adv.number) ? 'true' : 'false'"
+                                            data-on-click="() =&gt; this.onToggleAdvExpand(adv.number)"
+                                            class="ms-wwa-adv-toggle-btn"
+                                        >
+                                            <span data-if="isAdvExpanded(adv.number)">Show fewer details</span>
+                                            <span data-else="">+<template data-text="getHiddenHighlightCount(adv)"></template> more detail<template data-if="getHiddenHighlightCount(adv) &gt; 1">s</template></span>
+                                            <svg
+                                                width="13"
+                                                height="13"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                aria-hidden="true"
+                                                data-attr-class="isAdvExpanded(adv.number) ? 'ms-wwa-chevron is-open' : 'ms-wwa-chevron'"
+                                            >
+                                                <path d="m6 9 6 6 6-6"></path>
+                                            </svg>
+                                        </button>
+                                        <span data-else="" class="ms-wwa-adv-count-note ms-tabular">
+                                            <template data-text="adv.highlights.length"></template> key points
+                                        </span>
+
+                                        <button
+                                            type="button"
+                                            data-on-click="() =&gt; this.onOpenLightboxBySlide(activeSlide.slideNum)"
+                                            class="ms-wwa-adv-slide-link"
+                                        >
+                                            <span>Full Slide</span>
+                                            <span aria-hidden="true">→</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                        </template>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 34: Key Facilitating Partners with Portraits -->
+            <section id="wwa-partners" aria-labelledby="ms-wwa-partners-title" class="ms-wwa-section">
+                <div class="ms-container">
+                    <div class="ms-wwa-partners-head">
+                        <div class="ms-wwa-section-head">
+                            <span class="ms-eyebrow">04 · Faculty Leadership</span>
+                            <h2 id="ms-wwa-partners-title" class="ms-wwa-sec-title">Key Facilitating Partners</h2>
+                            <p class="ms-wwa-sec-sub">
+                                Principal practitioners combining boardroom track records with advanced executive education.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            data-on-click="() =&gt; this.onOpenLightboxById('partners-slide')"
+                            class="ms-btn-outline"
+                        >
+                            View Original Slide 34
+                        </button>
+                    </div>
+
+                    <div class="ms-wwa-partners-grid">
+                        <template data-each="keyPartners" data-as="partner" data-key="partner.index">
+                            <article class="ms-wwa-partner-card">
+                                <div class="ms-wwa-partner-top">
+                                    <div class="ms-wwa-partner-portrait-frame">
+                                        <img
+                                            data-if="!state.imageErrors['partner-' + partner.index]"
+                                            data-attr-src="partner.photoUrl"
+                                            data-attr-alt="partner.name + ' — ' + partner.role"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            data-on-error="() =&gt; this.onImageError('partner-' + partner.index)"
+                                            class="ms-wwa-partner-portrait" />
+                                        <div data-else="" class="ms-wwa-partner-initials">
+                                            <span data-text="partner.initials"></span>
+                                        </div>
+                                    </div>
+                                    <div class="ms-wwa-partner-ident">
+                                        <span class="ms-wwa-card-idx ms-tabular" data-text="partner.index"></span>
+                                        <h3 class="ms-wwa-card-title" data-text="partner.name"></h3>
+                                        <p class="ms-wwa-partner-role" data-text="partner.role"></p>
+                                    </div>
+                                </div>
+                                <ul class="ms-wwa-adv-list">
+                                    <template data-each="partner.credentials" data-as="cred" data-key="cred_index">
+                                        <li>
+                                            <span aria-hidden="true" class="ms-diamond"></span>
+                                            <span data-text="cred"></span>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </article>
+                        </template>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 35: Intellectual Property Notice -->
+            <section id="wwa-ip-notice" aria-labelledby="ms-wwa-ip-title" class="ms-wwa-section ms-wwa-alt-band ms-wwa-ip-section">
+                <div class="ms-container">
+                    <div class="ms-wwa-ip-box">
+                        <div class="ms-wwa-ip-content">
+                            <span class="ms-eyebrow">05 · Rights &amp; Permissions</span>
+                            <h2 id="ms-wwa-ip-title" class="ms-wwa-sec-title">Intellectual Property Notice</h2>
+                            <ul class="ms-wwa-adv-list">
+                                <li>
+                                    <span aria-hidden="true" class="ms-diamond"></span>
+                                    <span>All rights reserved.</span>
+                                </li>
+                                <li>
+                                    <span aria-hidden="true" class="ms-diamond"></span>
+                                    <span>
+                                        No part of this seminar may be reproduced or utilized in any form or by any means,
+                                        electronic or mechanical, including photocopying, recording, or by any information
+                                        storage or retrieval system, without the written permission of Mansmith and Fielders Inc.
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="ms-wwa-ip-actions">
+                            <button type="button" data-on-click="onInquire" class="ms-btn-gold ms-btn-sheen">
+                                Request Institutional Inquiry
+                            </button>
+                            <button type="button" data-on-click="() =&gt; this.onOpenLightboxBySlide(35)" class="ms-btn-outline">
+                                View Slide 35
+                            </button>
+                            <button type="button" data-on-click="onBackToAbout" class="ms-btn-outline">
+                                Back to About Us
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Presentation Slide Lightbox Modal -->
+            <div
+                data-if="activeLightboxItem"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="ms-wwa-lightbox-title"
+                class="ms-wwa-lightbox-backdrop"
+                data-on-click="onCloseLightbox"
+            >
+                <div class="ms-wwa-lightbox-dialog" data-on-click.stop="">
+                    <header class="ms-wwa-lightbox-head">
+                        <div class="ms-wwa-lightbox-meta">
+                            <span class="ms-wwa-adv-num ms-tabular" data-text="activeLightboxItem.meta"></span>
+                            <h2 id="ms-wwa-lightbox-title" class="ms-wwa-lightbox-title" data-text="activeLightboxItem.title"></h2>
+                            <p class="ms-wwa-lightbox-sub" data-text="activeLightboxItem.subtitle"></p>
+                        </div>
+                        <div class="ms-wwa-lightbox-controls">
+                            <span class="ms-wwa-lightbox-counter ms-tabular">
+                                <template data-text="state.lightboxIndex + 1"></template> / <template data-text="lightboxDeck.length"></template>
+                            </span>
+                            <a
+                                data-attr-href="whoWeArePdfUrl + '#page=' + activeLightboxItem.slideNum"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="ms-wwa-lightbox-btn"
+                            >
+                                PDF p.<template data-text="activeLightboxItem.slideNum"></template>
+                            </a>
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.onStepLightbox(-1)"
+                                aria-label="Previous visual"
+                                class="ms-wwa-lightbox-btn"
+                            >
+                                Prev
+                            </button>
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.onStepLightbox(1)"
+                                aria-label="Next visual"
+                                class="ms-wwa-lightbox-btn"
+                            >
+                                Next
+                            </button>
+                            <button
+                                type="button"
+                                data-on-click="onCloseLightbox"
+                                aria-label="Close slide viewer"
+                                class="ms-wwa-lightbox-btn is-close"
+                            >
+                                Close
+                            </button>
+                        </div>
+                    </header>
+
+                    <div class="ms-wwa-lightbox-stage">
+                        <img
+                            data-if="!state.imageErrors['lightbox-' + activeLightboxItem.id]"
+                            data-key="activeLightboxItem.id"
+                            data-attr-src="activeLightboxItem.imageUrl"
+                            data-attr-alt="activeLightboxItem.title"
+                            decoding="async"
+                            referrerpolicy="no-referrer"
+                            data-on-error="() =&gt; this.onImageError('lightbox-' + activeLightboxItem.id)"
+                            class="ms-wwa-lightbox-img" />
+                        <div data-else="" class="ms-wwa-img-fallback">
+                            <span data-text="activeLightboxItem.title"></span>
+                        </div>
+                    </div>
+
+                    <nav data-ref="lightboxStrip" aria-label="Jump to presentation slide" class="ms-wwa-lightbox-strip">
+                        <template data-each="lightboxDeck" data-as="item" data-key="item.id">
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.onSelectLightboxIndex(item_index)"
+                                data-attr-title="'Slide ' + item.num + ': ' + item.title"
+                                data-attr-aria-label="'Slide ' + item.num + ': ' + item.title"
+                                data-attr-aria-current="state.lightboxIndex === item_index ? 'true' : undefined"
+                                data-attr-class="state.lightboxIndex === item_index ? 'ms-wwa-lightbox-pill is-active' : 'ms-wwa-lightbox-pill'"
+                            >
+                                <img
+                                    data-attr-src="item.imageUrl"
+                                    data-attr-alt="''"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer"
+                                    class="ms-wwa-lightbox-thumb" />
+                                <span class="ms-wwa-lightbox-pill-num ms-tabular" data-text="item.num"></span>
+                            </button>
+                        </template>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </template>

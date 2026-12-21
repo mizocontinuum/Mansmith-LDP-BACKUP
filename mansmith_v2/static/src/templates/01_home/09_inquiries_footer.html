@@ -1,0 +1,169 @@
+<template data-template="mansmith_v2.InquiriesFooter">
+        <div class="o_mansmith_showcase_root">
+            <section
+                id="inquiries"
+                aria-labelledby="inquiries-heading"
+                class="ms-inquiries-section"
+            >
+                <div class="ms-container ms-section-pad">
+                    <div class="ms-inquiries-grid">
+                        <!-- Left Contact & About Column -->
+                        <div class="ms-inquiries-info">
+                            <p class="ms-eyebrow">Corporate Advisory &amp; Registrations</p>
+                            <h2 id="inquiries-heading" class="ms-title">Speak with the Mansmith Desk</h2>
+                            <p class="ms-lead">
+                                Coordinate group enrollments for the 2026 Prosperity Forum,
+                                design a private in-house leadership sprint, or explore custom
+                                corporate training cohorts for your organization.
+                            </p>
+
+                            <div class="ms-contact-list">
+                                <template data-each="contactChannels" data-as="ch" data-key="ch.label">
+                                    <a data-attr-href="ch.href" class="ms-contact-card">
+                                        <span class="ms-contact-left">
+                                            <svg data-if="ch.kind === 'phone'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text" aria-hidden="true">
+                                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                            </svg>
+                                            <svg data-else="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text" aria-hidden="true">
+                                                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                            </svg>
+                                            <span class="ms-contact-value ms-tabular" data-text="ch.label"></span>
+                                        </span>
+                                        <span class="ms-contact-right">
+                                            <span class="ms-contact-tag" data-text="ch.tag"></span>
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-contact-arrow" aria-hidden="true">
+                                                <path d="M7 17 17 7"></path>
+                                                <path d="M7 7h10v10"></path>
+                                            </svg>
+                                        </span>
+                                    </a>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Right Validated Inquiry Form -->
+                        <div class="ms-inquiries-card">
+                            <template data-if="state.submitted">
+                                <div class="ms-inquiry-success">
+                                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <path d="m9 12 2 2 4-4"></path>
+                                    </svg>
+                                    <h3 class="ms-inquiry-success-title">Inquiry Recorded</h3>
+                                    <p class="ms-inquiry-success-copy">
+                                        Thank you, <strong data-text="state.name"></strong>.
+                                        Our program coordination desk has prepared your inquiry regarding
+                                        <span class="ms-gold-text ms-bold" data-text="state.topic"></span> and will respond via
+                                        <strong data-text="state.email"></strong>.
+                                    </p>
+                                    <button type="button" data-on-click="onResetInquiry" class="ms-btn-outline">
+                                        Send another inquiry
+                                    </button>
+                                </div>
+                            </template>
+
+                            <form data-else="" data-on-submit.prevent="onSubmit" novalidate="novalidate" class="ms-inquiry-form">
+                                <div class="ms-form-row-2">
+                                    <div>
+                                        <label for="inq-name" class="ms-field-label">Full Name</label>
+                                        <input
+                                            id="inq-name"
+                                            type="text"
+                                            required="required"
+                                            data-model="state.name"
+                                            data-on-input="() =&gt; this.onFieldInput('name')"
+                                            data-attr-aria-invalid="state.invalidField === 'name' ? 'true' : undefined"
+                                            placeholder="Maria Santos"
+                                            data-attr-class="state.invalidField === 'name' ? 'ms-input is-invalid' : 'ms-input'" />
+                                    </div>
+                                    <div>
+                                        <label for="inq-org" class="ms-field-label">Company / Organization</label>
+                                        <input
+                                            id="inq-org"
+                                            type="text"
+                                            data-model="state.organization"
+                                            placeholder="Acme Holdings Inc."
+                                            class="ms-input" />
+                                    </div>
+                                </div>
+
+                                <div class="ms-form-row-2">
+                                    <div>
+                                        <label for="inq-email" class="ms-field-label">Work Email</label>
+                                        <input
+                                            id="inq-email"
+                                            type="email"
+                                            required="required"
+                                            data-model="state.email"
+                                            data-on-input="() =&gt; this.onFieldInput('email')"
+                                            data-attr-aria-invalid="state.invalidField === 'email' ? 'true' : undefined"
+                                            placeholder="maria@company.ph"
+                                            data-attr-class="state.invalidField === 'email' ? 'ms-input is-invalid' : 'ms-input'" />
+                                    </div>
+                                    <div>
+                                        <label for="inq-phone" class="ms-field-label">Mobile Number (Optional)</label>
+                                        <input
+                                            id="inq-phone"
+                                            type="tel"
+                                            data-model="state.phone"
+                                            data-on-input="() =&gt; this.onFieldInput('phone')"
+                                            data-attr-aria-invalid="state.invalidField === 'phone' ? 'true' : undefined"
+                                            placeholder="0917 000 0000"
+                                            data-attr-class="state.invalidField === 'phone' ? 'ms-input is-invalid' : 'ms-input'" />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="inq-topic" class="ms-field-label">Program or Inquiry Subject</label>
+                                    <div role="group" aria-label="Quick topic presets" class="ms-preset-row">
+                                        <template data-each="topicPresets" data-as="preset" data-key="preset">
+                                            <button
+                                                type="button"
+                                                data-on-click="() =&gt; this.onSelectPreset(preset)"
+                                                data-attr-class="state.topic === preset ? 'ms-preset-chip is-selected' : 'ms-preset-chip'"
+                                                data-text="preset"></button>
+                                        </template>
+                                    </div>
+                                    <input
+                                        id="inq-topic"
+                                        type="text"
+                                        data-model="state.topic"
+                                        class="ms-input is-spaced" />
+                                </div>
+
+                                <div>
+                                    <label for="inq-msg" class="ms-field-label">Team Size &amp; Objectives</label>
+                                    <textarea
+                                        id="inq-msg"
+                                        rows="4"
+                                        required="required"
+                                        data-model="state.message"
+                                        data-on-input="() =&gt; this.onFieldInput('message')"
+                                        data-attr-aria-invalid="state.invalidField === 'message' ? 'true' : undefined"
+                                        placeholder="Share preferred dates, number of participants, or team goals..."
+                                        data-attr-class="state.invalidField === 'message' ? 'ms-input ms-textarea is-invalid' : 'ms-input ms-textarea'"></textarea>
+                                </div>
+
+                                <p data-if="state.error" role="alert" class="ms-form-error" data-text="state.error"></p>
+
+                                <div class="ms-form-footer">
+                                    <span class="ms-form-hint">Direct desk response during business hours (Mon–Fri).</span>
+                                    <button
+                                        type="submit"
+                                        data-attr-disabled="state.submitting"
+                                        class="ms-btn-gold"
+                                    >
+                                        <template data-text="state.submitting ? 'Submitting...' : 'Submit Program Inquiry'"></template>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cinematic Dark Footer -->
+            <template data-component="FooterCinema"></template>
+        </div>
+    </template>

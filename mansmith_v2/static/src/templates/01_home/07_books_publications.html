@@ -1,0 +1,115 @@
+<template data-template="mansmith_v2.PublicationsShowcase">
+        <section
+            id="publications"
+            aria-labelledby="publications-heading"
+            data-on-mousemove="onMouseMove"
+            data-on-mouseleave="onMouseLeave"
+            class="o_mansmith_showcase_root o_mansmith_publications"
+        >
+            <div aria-hidden="true" class="ms-grid-bg"></div>
+            <div aria-hidden="true" class="ms-pub-aura" data-attr-style="auraStyle"></div>
+
+            <div class="ms-pub-shell">
+                <div aria-hidden="true" class="ms-gold-rim-top"></div>
+
+                <div class="ms-pub-grid">
+                    <!-- Left Column: Square Cropped Official Mansmith Books & Tote Gallery Print -->
+                    <div class="ms-pub-media-col">
+                        <div class="ms-pub-perspective">
+                            <div data-ref="galleryFrame" class="ms-pub-gallery-frame" data-attr-style="galleryFrameStyle">
+                                <template data-if="!state.imageFailed">
+                                    <div class="ms-pub-crop-box">
+                                        <div class="ms-pub-crop-zoom">
+                                            <img
+                                                data-attr-src="booksImageUrl"
+                                                alt="3D commercial product shot of stacked Mansmith and Fielders mentor books on a matte white geometric podium"
+                                                referrerpolicy="no-referrer"
+                                                data-on-error="onImageError"
+                                                class="ms-pub-crop-img" />
+                                        </div>
+                                        <div aria-hidden="true" class="ms-pub-crop-vignette"></div>
+                                    </div>
+                                </template>
+                                <template data-else="">
+                                    <div class="ms-pub-fallback">
+                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="ms-gold-text" aria-hidden="true">
+                                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                                        </svg>
+                                        <p class="ms-pub-fallback-title">Mansmith Mentor Books</p>
+                                        <p class="ms-pub-fallback-sub">
+                                            Official practitioner editions available online via Shopee.
+                                        </p>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="ms-pub-caption">
+                            <span class="ms-pub-caption-kicker">Featured Collection</span>
+                            <span class="ms-pub-caption-meta">11 Mansmith &amp; Fielders Mentor Volumes</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Clean, Simple Copy & Actions -->
+                    <div class="ms-pub-copy-col">
+                        <div class="ms-pub-copy-top">
+                            <p class="ms-eyebrow">Mansmith Mentor Editions</p>
+                            <h2 id="publications-heading" class="ms-title">
+                                Favorite Books by Mansmith Mentors, Now Available Online
+                            </h2>
+                            <p class="ms-lead ms-pub-lead-simple">
+                                Order printed copies of bestselling Mansmith books on marketing, sales,
+                                innovation, and entrepreneurship via our official Shopee store.
+                            </p>
+
+                            <ul class="ms-pub-simple-list" aria-label="Featured book categories">
+                                <template data-each="collectionHighlights" data-as="item" data-key="item.label">
+                                    <li class="ms-pub-simple-item">
+                                        <span class="ms-pub-simple-label" data-text="item.label"></span>
+                                        <span class="ms-pub-simple-titles" data-text="item.titles"></span>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+
+                        <div class="ms-pub-actions-bar">
+                            <div class="ms-btn-cluster">
+                                <button type="button" data-on-click="onOpenBookStore" class="ms-btn-gold ms-btn-sheen">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+                                        <path d="M12 12l8-4.5"></path>
+                                        <path d="M12 12v9"></path>
+                                        <path d="M12 12L4 7.5"></path>
+                                    </svg>
+                                    <span>Open 3D Book Store</span>
+                                </button>
+
+                                <a
+                                    data-attr-href="shopeeStoreUrl"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="ms-btn-outline"
+                                >
+                                    <span>Buy on Shopee</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M15 3h6v6"></path>
+                                        <path d="M10 14 21 3"></path>
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    </svg>
+                                </a>
+
+                                <button type="button" data-on-click="onBulkOrdersClick" class="ms-btn-outline">
+                                    <span>Bulk Team Orders</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text" aria-hidden="true">
+                                        <path d="M5 12h14"></path>
+                                        <path d="m12 5 7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>

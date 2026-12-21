@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 1000" width="650" height="1000">
+  <defs>
+    <linearGradient id="darkBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171923"/>
+      <stop offset="60%" stop-color="#0b0d12"/>
+      <stop offset="100%" stop-color="#050609"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b8871d"/>
+      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#b8871d"/>
+    </linearGradient>
+  </defs>
+  <rect width="650" height="1000" fill="url(#darkBg)"/>
+  <rect x="0" y="0" width="20" height="1000" fill="url(#amber)"/>
+  <text x="64" y="106" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3.2" fill="#eab308">COLLECTOR'S CASE EDITION</text>
+  <text x="64" y="210" font-family="'Helvetica Neue', Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="1" fill="#f8fafc">MARKETING</text>
+  <text x="64" y="276" font-family="'Helvetica Neue', Arial, sans-serif" font-size="48" font-weight="900" letter-spacing="0.5" fill="url(#amber)">BREAKTHROUGHS</text>
+  <text x="64" y="330" font-family="'Georgia', serif" font-size="28" font-style="italic" fill="#cbd5e1">From Trials to Triumphs</text>
+  <!-- Ascending breakthrough curve -->
+  <g transform="translate(64 400)">
+    <rect x="0" y="0" width="522" height="270" rx="12" fill="#131722" stroke="#b8871d" stroke-opacity="0.4" stroke-width="2"/>
+    <line x1="40" y1="210" x2="482" y2="210" stroke="#334155" stroke-width="2"/>
+    <line x1="40" y1="145" x2="482" y2="145" stroke="#334155" stroke-width="1" stroke-dasharray="6 6"/>
+    <line x1="40" y1="80" x2="482" y2="80" stroke="#334155" stroke-width="1" stroke-dasharray="6 6"/>
+    <path d="M40 190 C130 220, 190 195, 250 155 C315 110, 385 60, 476 42" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="250" cy="155" r="8" fill="#b8871d"/>
+    <circle cx="476" cy="42" r="10" fill="#fde047"/>
+  </g>
+  <text x="64" y="752" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="500" fill="#e2e8f0">Turnaround Case Studies by</text>
+  <text x="64" y="786" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="500" fill="#e2e8f0">Philippine Brand Leaders</text>
+  <line x1="64" y1="844" x2="586" y2="844" stroke="#b8871d" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="64" y="886" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#eab308">EDITED BY</text>
+  <text x="64" y="920" font-family="'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">Chiqui Escareal-Go &amp; Ned Roberto, Ph.D.</text>
+</svg>

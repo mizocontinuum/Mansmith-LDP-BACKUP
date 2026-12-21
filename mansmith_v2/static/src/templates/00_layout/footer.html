@@ -1,0 +1,164 @@
+<template data-template="mansmith_v2.FooterCinema">
+        <footer class="ms-footer ms-footer-cinema">
+            <!-- Full-bleed dark hills backdrop with 60% black overlay -->
+            <div aria-hidden="true" class="ms-footer-cinema-bg ms-footer-cinema-overlay"></div>
+
+            <div class="ms-footer-cinema-content">
+                <div class="ms-footer-cinema-top">
+                    <!-- Left Block: Logo, Description & Social Tiles -->
+                    <div class="ms-footer-cinema-left">
+                        <div class="ms-footer-cinema-logo-row">
+                            <img
+                                data-attr-src="logoUrl"
+                                alt="Mansmith and Fielders, Inc."
+                                referrerpolicy="no-referrer"
+                                width="550"
+                                height="190"
+                                class="ms-footer-cinema-logo" />
+                        </div>
+
+                        <p class="ms-footer-cinema-desc">
+                            Established in 1990, Mansmith and Fielders, Inc is the leading training and consultancy
+                            company in the Philippines offering the widest range of marketing and sales, strategy and
+                            innovation courses in Asia.
+                        </p>
+
+                        <div class="ms-footer-cinema-social">
+                            <span class="ms-footer-cinema-follow">FOLLOW US:</span>
+                            <div class="ms-footer-cinema-social-row">
+                                <template data-each="socialItems" data-as="item" data-key="item.id">
+                                    <a
+                                        data-if="item.href"
+                                        data-attr-href="item.href"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        data-attr-aria-label="item.label"
+                                        data-attr-title="item.handle"
+                                        class="ms-footer-cinema-tile"
+                                    >
+                                        <svg data-if="item.id === 'facebook'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4.5 1.8-4.5 4.3V8H7v3.5h2.5V22H14V11.5h2.8L17.2 8z"></path>
+        </svg>
+        <svg data-elif="item.id === 'linkedin'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+        </svg>
+        <svg data-elif="item.id === 'youtube'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" class="ms-yt-cutout" fill="#050816"></polygon>
+        </svg>
+        <svg data-else="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="5"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+                                    </a>
+                                    <button
+                                        data-else=""
+                                        type="button"
+                                        data-attr-aria-label="item.label"
+                                        data-attr-title="item.handle"
+                                        data-on-click="() =&gt; this.onSocialClick(item)"
+                                        class="ms-footer-cinema-tile"
+                                    >
+                                        <svg data-if="item.id === 'facebook'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4.5 1.8-4.5 4.3V8H7v3.5h2.5V22H14V11.5h2.8L17.2 8z"></path>
+        </svg>
+        <svg data-elif="item.id === 'linkedin'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+        </svg>
+        <svg data-elif="item.id === 'youtube'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" class="ms-yt-cutout" fill="#050816"></polygon>
+        </svg>
+        <svg data-else="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="5"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+                                    </button>
+                                </template>
+                            </div>
+                            <p data-if="state.copiedLabel" role="status" class="ms-footer-cinema-copied">
+                                Handle copied: <template data-text="state.copiedLabel"></template>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Block: Three Editorial Navigation Columns -->
+                    <nav aria-label="Footer navigation" class="ms-footer-cinema-right">
+                        <div class="ms-footer-cinema-col">
+                            <h4 class="ms-footer-cinema-col-head">Quick Links</h4>
+                            <ul class="ms-footer-cinema-list">
+                                <template data-each="quickLinks" data-as="lnk" data-key="lnk.label">
+                                    <li>
+                                        <a
+                                            data-attr-href="'#' + lnk.targetId"
+                                            data-on-click.prevent="() =&gt; this.onNavLinkClick(lnk.targetId)"
+                                            class="ms-footer-cinema-link"
+                                            data-text="lnk.label"></a>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+
+                        <div class="ms-footer-cinema-col">
+                            <h4 class="ms-footer-cinema-col-head">Company</h4>
+                            <ul class="ms-footer-cinema-list">
+                                <template data-each="companyLinks" data-as="lnk" data-key="lnk.label">
+                                    <li>
+                                        <a
+                                            data-attr-href="'#' + lnk.targetId"
+                                            data-on-click.prevent="() =&gt; this.onNavLinkClick(lnk)"
+                                            class="ms-footer-cinema-link"
+                                            data-text="lnk.label"></a>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+
+                        <div class="ms-footer-cinema-col">
+                            <h4 class="ms-footer-cinema-col-head">Policies</h4>
+                            <ul class="ms-footer-cinema-list">
+                                <li>
+                                    <a
+                                        href="#books"
+                                        data-on-click.prevent="() =&gt; this.onNavLinkClick({ page: 'books' })"
+                                        class="ms-footer-cinema-link"
+                                    >
+                                        Books &amp; Publications
+                                    </a>
+                                </li>
+                                <li>
+                                    <button
+                                        type="button"
+                                        data-on-click="onOpenPrivacy"
+                                        class="ms-footer-cinema-link"
+                                    >
+                                        Terms &amp; Conditions
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        type="button"
+                                        data-on-click="onOpenPrivacyPage"
+                                        class="ms-footer-cinema-link"
+                                    >
+                                        Privacy Policy
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+
+                <div class="ms-footer-cinema-bottom">
+                    <span>&#169; Mansmith and Fielders, Inc. All rights reserved.</span>
+                    <span class="ms-footer-cinema-bottom-meta">Executive Seminars · Forums · In-House Training</span>
+                </div>
+            </div>
+        </footer>
+    </template>

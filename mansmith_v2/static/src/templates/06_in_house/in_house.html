@@ -1,0 +1,314 @@
+<template data-template="mansmith_v2.InHousePage">
+        <div class="ms-conf-page-wrap ms-ih-page-wrap">
+            <!-- BAND 1: DARK NAVY IN-HOUSE INTRO HEADER -->
+            <section id="in-house-page" aria-labelledby="ms-ih-heading" class="ms-ih-hero-band">
+                <div class="ms-container ms-ih-hero-inner">
+                    <!-- Minimal Breadcrumb Bar -->
+                    <div class="ms-ih-topbar">
+                        <nav aria-label="Breadcrumb" class="ms-about-breadcrumb">
+                            <button
+                                type="button"
+                                data-on-click="onBackHome"
+                                class="ms-about-crumb-link ms-ih-crumb-link"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                                <span>Home</span>
+                            </button>
+                            <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                            <span aria-current="page" class="ms-about-crumb-current">In-House</span>
+                        </nav>
+                    </div>
+
+                    <header class="ms-ih-band-header">
+                        <h1 id="ms-ih-heading" class="ms-ih-band-title" data-text="intro.title"></h1>
+                        <div aria-hidden="true" class="ms-ih-band-rule"></div>
+                        <p class="ms-ih-band-lead">
+                            <template data-text="intro.leadPrefix"></template>
+                            <a data-attr-href="mailtoHref" class="ms-ih-email-link" data-text="intro.email"></a>
+                            <template data-text="intro.leadSuffix"></template>
+                        </p>
+                    </header>
+                </div>
+            </section>
+
+            <!-- BAND 2: CLEAN 3-COLUMN CURRICULUM PILLARS -->
+            <section id="in-house-modules" aria-label="In-House Training Focus Areas" class="ms-ih-pillars-band">
+                <div class="ms-container">
+                    <div class="ms-ih-pillars-grid">
+                        <template data-each="modules" data-as="mod" data-key="mod.id">
+                            <article class="ms-ih-pillar-col">
+                                <div class="ms-ih-icon-tile" aria-hidden="true">
+                                    <!-- Generating Market Intelligence: Crossed Arrows / Shuffle -->
+                                    <template data-if="mod.iconKey === 'market-intelligence'">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="16 3 21 3 21 8"></polyline>
+                                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                                            <polyline points="21 16 21 21 16 21"></polyline>
+                                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                                        </svg>
+                                    </template>
+                                    <!-- Structured Selling Process: Team / People Group -->
+                                    <template data-elif="mod.iconKey === 'selling-process'">
+                                        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+                                            <circle cx="12" cy="7.5" r="2.6"></circle>
+                                            <path d="M7.5 16.5c0-2.3 2-3.8 4.5-3.8s4.5 1.5 4.5 3.8v1.2h-9v-1.2z"></path>
+                                            <circle cx="6.2" cy="9.2" r="2"></circle>
+                                            <path d="M2.8 16.8c0-1.7 1.4-2.9 3.4-3-.5.7-.8 1.6-.8 2.7v1.2H2.8v-.9z"></path>
+                                            <circle cx="17.8" cy="9.2" r="2"></circle>
+                                            <path d="M21.2 16.8c0-1.7-1.4-2.9-3.4-3 .5.7.8 1.6.8 2.7v1.2h2.6v-.9z"></path>
+                                        </svg>
+                                    </template>
+                                    <!-- Time Management Approaches: Clock -->
+                                    <template data-else="">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="9"></circle>
+                                            <polyline points="12 7 12 12 15.5 14"></polyline>
+                                        </svg>
+                                    </template>
+                                </div>
+
+                                <h2 class="ms-ih-pillar-title" data-text="mod.name"></h2>
+
+                                <ul class="ms-ih-pillar-bullets">
+                                    <template data-each="mod.bullets" data-as="point" data-key="point_index">
+                                        <li class="ms-ih-pillar-bullet-item" data-text="point"></li>
+                                    </template>
+                                </ul>
+                            </article>
+                        </template>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAND 3: ENGAGEMENT CADENCE & CONSULTATION -->
+            <section id="in-house-process" aria-labelledby="ms-ih-process-heading" class="ms-ih-process-section">
+                <div class="ms-container ms-ih-process-inner">
+                    <header class="ms-ih-process-header">
+                        <span class="ms-eyebrow">How Programs Are Customized</span>
+                        <h2 id="ms-ih-process-heading" class="ms-ih-process-title">Tailored to your industry cycle and commercial goals</h2>
+                    </header>
+
+                    <div class="ms-ih-process-strip">
+                        <template data-each="engagementSteps" data-as="step" data-key="step.index">
+                            <div class="ms-ih-process-col">
+                                <span class="ms-value-num ms-tabular" data-text="step.index"></span>
+                                <h3 class="ms-ih-process-step-title" data-text="step.title"></h3>
+                                <p class="ms-ih-process-step-copy" data-text="step.detail"></p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAND 4: CUSTOMIZED TRAINING / COACHING CONSULTATION FORM -->
+            <section id="in-house-consultation" aria-labelledby="ms-ih-consult-heading" class="ms-ih-consult-section">
+                <div class="ms-ih-consult-banner">
+                    <div class="ms-container">
+                        <h2 id="ms-ih-consult-heading" class="ms-ih-consult-title">
+                            BUILD YOUR CUSTOMIZED TRAINING/COACHING PROGRAM WITH US!
+                        </h2>
+                        <p class="ms-ih-consult-subtitle">
+                            Schedule a meeting with one of our client advisers.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ms-ih-consult-body">
+                    <div class="ms-container">
+                        <div class="ms-ih-consult-card">
+                            <template data-if="form.submitted">
+                                <div class="ms-ih-consult-success" role="status" aria-live="polite">
+                                    <div class="ms-ih-consult-success-icon" aria-hidden="true">
+                                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <path d="m9 12 2 2 4-4"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="ms-ih-consult-success-title">Consultation Request Received</h3>
+                                    <p class="ms-ih-consult-success-copy">
+                                        Thank you, <strong data-text="form.name"></strong>. A Mansmith client adviser will review your request for
+                                        <strong data-text="form.engagementType"></strong> and reach out to
+                                        <strong data-text="form.email"></strong> within one business day.
+                                    </p>
+                                    <button type="button" data-on-click="onResetConsultation" class="ms-ih-consult-reset-btn">
+                                        Submit Another Inquiry
+                                    </button>
+                                </div>
+                            </template>
+
+                            <form data-else="" data-on-submit.prevent="onSubmitConsultation" novalidate="novalidate" class="ms-ih-consult-form">
+                                <!-- Name * -->
+                                <div class="ms-ih-form-row">
+                                    <label for="ih-consult-name" class="ms-ih-form-label">
+                                        <span>Name</span>
+                                        <span class="ms-ih-req" aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="ms-ih-form-control">
+                                        <input
+                                            id="ih-consult-name"
+                                            type="text"
+                                            autocomplete="name"
+                                            aria-required="true"
+                                            data-attr-aria-invalid="form.errors.name ? 'true' : 'false'"
+                                            data-model="form.name"
+                                            data-on-input="() =&gt; this.clearFieldError('name')"
+                                            placeholder="Full name"
+                                            data-attr-class="form.errors.name ? 'ms-ih-input is-invalid' : 'ms-ih-input'" />
+                                        <p data-if="form.errors.name" class="ms-ih-field-error" data-text="form.errors.name"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Position * -->
+                                <div class="ms-ih-form-row">
+                                    <label for="ih-consult-position" class="ms-ih-form-label">
+                                        <span>Position</span>
+                                        <span class="ms-ih-req" aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="ms-ih-form-control">
+                                        <input
+                                            id="ih-consult-position"
+                                            type="text"
+                                            autocomplete="organization-title"
+                                            aria-required="true"
+                                            data-attr-aria-invalid="form.errors.position ? 'true' : 'false'"
+                                            data-model="form.position"
+                                            data-on-input="() =&gt; this.clearFieldError('position')"
+                                            placeholder="e.g. VP Sales, HR Director, Business Unit Head"
+                                            data-attr-class="form.errors.position ? 'ms-ih-input is-invalid' : 'ms-ih-input'" />
+                                        <p data-if="form.errors.position" class="ms-ih-field-error" data-text="form.errors.position"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Company * -->
+                                <div class="ms-ih-form-row">
+                                    <label for="ih-consult-company" class="ms-ih-form-label">
+                                        <span>Company</span>
+                                        <span class="ms-ih-req" aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="ms-ih-form-control">
+                                        <input
+                                            id="ih-consult-company"
+                                            type="text"
+                                            autocomplete="organization"
+                                            aria-required="true"
+                                            data-attr-aria-invalid="form.errors.company ? 'true' : 'false'"
+                                            data-model="form.company"
+                                            data-on-input="() =&gt; this.clearFieldError('company')"
+                                            placeholder="Organization or company name"
+                                            data-attr-class="form.errors.company ? 'ms-ih-input is-invalid' : 'ms-ih-input'" />
+                                        <p data-if="form.errors.company" class="ms-ih-field-error" data-text="form.errors.company"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Mobile Number -->
+                                <div class="ms-ih-form-row">
+                                    <label for="ih-consult-mobile" class="ms-ih-form-label">
+                                        <span>Mobile Number</span>
+                                    </label>
+                                    <div class="ms-ih-form-control">
+                                        <input
+                                            id="ih-consult-mobile"
+                                            type="tel"
+                                            autocomplete="tel"
+                                            data-model="form.mobile"
+                                            placeholder="+63 917 000 0000"
+                                            class="ms-ih-input ms-tabular" />
+                                    </div>
+                                </div>
+
+                                <!-- Corporate Email * -->
+                                <div class="ms-ih-form-row">
+                                    <label for="ih-consult-email" class="ms-ih-form-label">
+                                        <span>Corporate Email</span>
+                                        <span class="ms-ih-req" aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="ms-ih-form-control">
+                                        <input
+                                            id="ih-consult-email"
+                                            type="email"
+                                            autocomplete="email"
+                                            aria-required="true"
+                                            data-attr-aria-invalid="form.errors.email ? 'true' : 'false'"
+                                            data-model="form.email"
+                                            data-on-input="() =&gt; this.clearFieldError('email')"
+                                            placeholder="name@company.com"
+                                            data-attr-class="form.errors.email ? 'ms-ih-input is-invalid' : 'ms-ih-input'" />
+                                        <p data-if="form.errors.email" class="ms-ih-field-error" data-text="form.errors.email"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Type of Engagement * -->
+                                <div class="ms-ih-form-row">
+                                    <label for="ih-consult-engagement" class="ms-ih-form-label">
+                                        <span>Type of Engagement</span>
+                                        <span class="ms-ih-req" aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="ms-ih-form-control">
+                                        <div class="ms-ih-select-wrap">
+                                            <select
+                                                id="ih-consult-engagement"
+                                                aria-required="true"
+                                                data-attr-aria-invalid="form.errors.engagementType ? 'true' : 'false'"
+                                                data-model="form.engagementType"
+                                                data-on-change="() =&gt; this.clearFieldError('engagementType')"
+                                                data-attr-class="form.errors.engagementType ? 'ms-ih-input ms-ih-select is-invalid' : 'ms-ih-input ms-ih-select'"
+                                            >
+                                                <option value="">Select type of engagement</option>
+                                                <template data-each="engagementOptions" data-as="opt" data-key="opt">
+                                                    <option data-attr-value="opt" data-text="opt"></option>
+                                                </template>
+                                            </select>
+                                            <svg class="ms-ih-select-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="m6 9 6 6 6-6"></path>
+                                            </svg>
+                                        </div>
+                                        <p data-if="form.errors.engagementType" class="ms-ih-field-error" data-text="form.errors.engagementType"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Inquiry/Message * -->
+                                <div class="ms-ih-form-row is-top-align">
+                                    <label for="ih-consult-message" class="ms-ih-form-label">
+                                        <span>Inquiry/Message</span>
+                                        <span class="ms-ih-req" aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="ms-ih-form-control">
+                                        <textarea
+                                            id="ih-consult-message"
+                                            rows="4"
+                                            aria-required="true"
+                                            data-attr-aria-invalid="form.errors.message ? 'true' : 'false'"
+                                            data-model="form.message"
+                                            data-on-input="() =&gt; this.clearFieldError('message')"
+                                            placeholder="Tell us about your team size, preferred schedule, and training goals..."
+                                            data-attr-class="form.errors.message ? 'ms-ih-input ms-ih-textarea is-invalid' : 'ms-ih-input ms-ih-textarea'"></textarea>
+                                        <p data-if="form.errors.message" class="ms-ih-field-error" data-text="form.errors.message"></p>
+                                    </div>
+                                </div>
+
+                                <p data-if="form.formError" role="alert" class="ms-ih-form-global-error" data-text="form.formError"></p>
+
+                                <!-- Submit Row -->
+                                <div class="ms-ih-form-row is-submit-row">
+                                    <div class="ms-ih-form-spacer" aria-hidden="true"></div>
+                                    <div class="ms-ih-form-submit-wrap">
+                                        <button
+                                            type="submit"
+                                            data-attr-disabled="form.submitting"
+                                            class="ms-ih-consult-submit-btn"
+                                        >
+                                            <template data-text="form.submitting ? 'Submitting...' : 'Submit'"></template>
+                                        </button>
+                                        <span class="ms-ih-consult-hint">Fields marked * are required · Mon–Fri adviser response</span>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>

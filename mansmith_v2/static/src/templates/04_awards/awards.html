@@ -1,0 +1,251 @@
+<template data-template="mansmith_v2.AwardsPage">
+        <div class="ms-conf-page-wrap">
+            <section id="awards-page" aria-labelledby="ms-aw-heading" class="ms-conf-hero-section">
+                <div aria-hidden="true" class="ms-vision-aura"></div>
+                <div class="ms-container ms-conf-inner">
+                    <!-- Editorial Breadcrumb Bar -->
+                    <div class="ms-about-topbar">
+                        <nav aria-label="Breadcrumb" class="ms-about-breadcrumb">
+                            <button
+                                type="button"
+                                data-on-click="onBackHome"
+                                class="ms-about-crumb-link"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                                <span>Home</span>
+                            </button>
+                            <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                            <span aria-current="page" class="ms-about-crumb-current">Awards</span>
+                        </nav>
+                        <span class="ms-about-established ms-tabular">Prestigious Honors · 5 National Awards</span>
+                    </div>
+
+                    <!-- Centered Editorial Header & Opening Overview -->
+                    <header class="ms-conf-editorial-header">
+                        <span class="ms-eyebrow">National &amp; Industry Recognition</span>
+                        <h1 id="ms-aw-heading" class="ms-conf-main-title">Awards</h1>
+                        <div aria-hidden="true" class="ms-conf-title-rule"></div>
+                        <p class="ms-conf-intro-lead">
+                            Mansmith hosts prestigious awards honoring exceptional achievement across innovation,
+                            emerging leadership, senior mentorship, purposeful entrepreneurship, and ethical sales.
+                        </p>
+
+                        <!-- Interactive Category Filter Tabs -->
+                        <div role="tablist" aria-label="Filter awards by recognition track" class="ms-filter-tabs ms-conf-tabs">
+                            <template data-each="tracks" data-as="trk" data-key="trk.id">
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    data-attr-aria-selected="state.activeTrack === trk.id ? 'true' : 'false'"
+                                    data-on-click="() =&gt; this.onSetTrack(trk.id)"
+                                    data-attr-class="state.activeTrack === trk.id ? 'ms-filter-tab is-active' : 'ms-filter-tab'"
+                                    data-text="trk.label"></button>
+                            </template>
+                        </div>
+                    </header>
+
+                    <!-- Symmetrical 2-Column Editorial Awards Grid -->
+                    <div class="ms-conf-bento">
+                        <template data-each="filteredAwards" data-as="award" data-key="award.id">
+                            <article data-attr-class="award.cardClass">
+                                <div class="ms-conf-card-meta-row">
+                                    <span class="ms-value-num ms-tabular" data-text="award.index"></span>
+                                    <span aria-hidden="true" class="ms-value-rule"></span>
+                                    <span class="ms-conf-card-kicker" data-text="award.kicker"></span>
+                                </div>
+
+                                <div class="ms-conf-card-head">
+                                    <div class="ms-conf-emblem" aria-hidden="true">
+                                        <template data-if="award.logoKey === 'innovation'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_8a82f493.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img" />
+                                        </template>
+                                        <template data-elif="award.logoKey === 'ymma'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_9cc3a1fa.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img" />
+                                        </template>
+                                        <template data-elif="award.logoKey === 'mmma'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_8094a241.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img" />
+                                        </template>
+                                        <template data-elif="award.logoKey === 'we-awards'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_107fc98b.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img" />
+                                        </template>
+                                        <template data-else="">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_17a26352.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img" />
+                                        </template>
+                                    </div>
+
+                                    <div class="ms-conf-card-titles">
+                                        <h2 class="ms-conf-card-title" data-text="award.title"></h2>
+                                        <p class="ms-conf-card-audience" data-text="award.audience"></p>
+                                    </div>
+                                </div>
+
+                                <p class="ms-conf-card-detail" data-text="award.detail"></p>
+                            </article>
+                        </template>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: SYMMETRIC COVERFLOW AWARDS SHOWCASE -->
+            <section
+                id="awards-showcase"
+                aria-labelledby="ms-aw-showcase-heading"
+                class="ms-conf-summits-section"
+            >
+                <div aria-hidden="true" class="ms-cf-stage-aura"></div>
+
+                <div class="ms-cf-container">
+                    <header class="ms-cf-header">
+                        <span class="ms-eyebrow">Hall of Distinction</span>
+                        <h2 id="ms-aw-showcase-heading" class="ms-cf-heading">Award Programs</h2>
+                    </header>
+                </div>
+
+                <!-- Full-Width 3D Coverflow Carousel Block -->
+                <div
+                    data-on-pointerdown="onCarouselPointerDown"
+                    data-on-pointermove="onCarouselPointerMove"
+                    data-on-pointerup="onCarouselPointerUp"
+                    data-on-pointercancel="onCarouselPointerCancel"
+                    data-on-mouseleave="onCarouselPointerCancel"
+                    data-on-wheel="onCarouselWheel"
+                    data-on-keydown="onCarouselKeyDown"
+                    role="region"
+                    aria-roledescription="carousel"
+                    aria-label="Mansmith Awards Coverflow"
+                    data-attr-class="state.isDragging ? 'ms-cf-carousel is-dragging' : 'ms-cf-carousel'"
+                >
+                    <div aria-hidden="true" class="ms-cf-edge-fade is-left"></div>
+                    <div aria-hidden="true" class="ms-cf-edge-fade is-right"></div>
+
+                    <!-- Fixed-Order 5-Card 3D Coverflow Stage -->
+                    <div data-ref="cfStage" class="ms-cf-stage">
+                        <template data-each="coverflowCards" data-as="slot" data-key="slot.card.id">
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.onSelectAwardSlot(slot)"
+                                data-attr-aria-label="slot.isCenter ? 'Open ' + slot.card.title + ' details' : 'Focus ' + slot.card.title"
+                                data-attr-aria-pressed="slot.isCenter ? 'true' : 'false'"
+                                data-attr-class="slot.cardClass"
+                            >
+                                <div aria-hidden="true" class="ms-cf-card-rim"></div>
+
+                                <div class="ms-cf-card-plaque">
+                                    <div class="ms-cf-artwork">
+                                        <div class="ms-aw-cf-logo-box">
+                                            <template data-if="!slot.imageFailed">
+                                                <img
+                                                    data-attr-src="awardsSheetUrl"
+                                                    data-attr-alt="slot.card.logoAlt"
+                                                    data-attr-class="slot.imgClass"
+                                                    loading="lazy"
+                                                    draggable="false"
+                                                    referrerpolicy="no-referrer"
+                                                    data-on-error="() =&gt; this.onAwardLogoError(slot.card.id)" />
+                                            </template>
+                                            <div data-else="" class="ms-aw-logo-fallback">
+                                                <span data-text="slot.card.acronym"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Signature Diagonal Wedge + Architectural Index Base -->
+                                <div aria-hidden="true" class="ms-cf-card-footband">
+                                    <svg viewBox="0 0 400 28" preserveAspectRatio="none" class="ms-cf-card-wedge">
+                                        <polygon points="0,28 400,0 400,28" fill="#0d132b"></polygon>
+                                    </svg>
+                                    <div class="ms-cf-card-base">
+                                        <span class="ms-cf-card-idx ms-tabular" data-text="slot.card.indexLabel"></span>
+                                        <span class="ms-cf-card-base-rule"></span>
+                                    </div>
+                                </div>
+
+                                <div aria-hidden="true" class="ms-cf-scrim"></div>
+                            </button>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Active Award Details Cross-Fading Below -->
+                <div class="ms-cf-container">
+                    <div class="ms-cf-details" aria-live="polite">
+                        <template data-each="[state.swapTick]" data-as="tick" data-key="tick">
+                            <div data-attr-class="activeDetailsClass">
+                                <span class="ms-cf-active-num ms-tabular" data-text="activeAwardStepLabel"></span>
+                                <h3 class="ms-cf-active-title" data-text="activeAwardCard.title"></h3>
+                                <p class="ms-cf-active-caption" data-text="activeAwardCard.caption"></p>
+                                <div class="ms-cf-active-actions">
+                                    <button
+                                        type="button"
+                                        data-on-click="() =&gt; this.onLearnMore(activeAwardCard.catalogId)"
+                                        class="ms-btn-gold ms-btn-sheen"
+                                    >
+                                        <span>Learn More</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M5 12h14"></path>
+                                            <path d="m12 5 7 7-7 7"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Bottom Navigation Bar: Compact Stepper + Pagination Dots -->
+                        <div class="ms-cf-controls">
+                            <button
+                                type="button"
+                                data-on-click="onPrevAward"
+                                aria-label="Previous award"
+                                class="ms-cf-mini-nav"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                            </button>
+
+                            <div class="ms-cf-dots" role="tablist" aria-label="Select award">
+                                <template data-each="awardCards" data-as="dot" data-key="dot.id">
+                                    <button
+                                        type="button"
+                                        role="tab"
+                                        data-attr-aria-selected="dot_index === state.activeAwardIndex ? 'true' : 'false'"
+                                        data-attr-aria-label="dot.title"
+                                        data-on-click="() =&gt; this.onJumpAward(dot_index)"
+                                        data-attr-class="dot_index === state.activeAwardIndex ? 'ms-cf-dot is-active' : 'ms-cf-dot'"></button>
+                                </template>
+                            </div>
+
+                            <button
+                                type="button"
+                                data-on-click="onNextAward"
+                                aria-label="Next award"
+                                class="ms-cf-mini-nav"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>

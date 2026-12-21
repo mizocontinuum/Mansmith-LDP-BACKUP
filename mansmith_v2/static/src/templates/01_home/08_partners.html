@@ -1,0 +1,188 @@
+<template data-template="mansmith_v2.PartnersShowcase">
+        <section
+            id="partners"
+            aria-labelledby="partners-heading"
+            class="o_mansmith_showcase_root ms-partners-section"
+        >
+            <div aria-hidden="true" class="ms-grid-bg"></div>
+            <div aria-hidden="true" class="ms-partners-aura"></div>
+
+            <div class="ms-container ms-section-pad">
+                <!-- Editorial Header + Tier Filter Segmented Tabs -->
+                <div class="ms-ca-header">
+                    <div>
+                        <p class="ms-eyebrow">Strategic Alliances · Official Ecosystem</p>
+                        <h2 id="partners-heading" class="ms-title ms-partners-title">
+                            Yearlong, Institutional &amp; Media Partners
+                        </h2>
+                        <p class="ms-lead">
+                            Trusted Philippine enterprises, commercial institutions, and national
+                            newsrooms collaborating with Mansmith to advance marketing and leadership
+                            excellence.
+                        </p>
+                    </div>
+
+                    <div role="tablist" aria-label="Filter official Mansmith partners by tier" class="ms-filter-tabs">
+                        <template data-each="filterOptions" data-as="option" data-key="option.id">
+                            <button
+                                type="button"
+                                role="tab"
+                                data-attr-aria-selected="state.activeTier === option.id ? 'true' : 'false'"
+                                data-on-click="() =&gt; this.onSelectFilter(option.id)"
+                                data-attr-class="state.activeTier === option.id ? 'ms-filter-tab is-active' : 'ms-filter-tab'"
+                                data-text="getFilterLabel(option)"></button>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- All Tiers Structured Gallery -->
+                <template data-if="showAllTiers">
+                    <!-- Tier 1: Yearlong Platinum Partners (2 rows x 4 columns on desktop) -->
+                    <div class="ms-partners-tier-block">
+                        <div class="ms-partners-tier-head">
+                            <h3 class="ms-partners-tier-title">Yearlong Platinum Partners</h3>
+                        </div>
+
+                        <div class="ms-partners-grid is-cols-4">
+                            <template data-each="platinumPartners" data-as="partner" data-key="partner.id">
+                                <article class="ms-partner-card is-platinum">
+                                    <div aria-hidden="true" class="ms-partner-card-rim"></div>
+                                    <div class="ms-partner-plinth">
+                                        <template data-if="!state.imageFailed">
+                                            <div class="ms-partner-crop" data-attr-style="getCropFrameStyle(partner)">
+                                                <img
+                                                    data-attr-src="partnersImageUrl"
+                                                    data-attr-alt="partner.name"
+                                                    referrerpolicy="no-referrer"
+                                                    data-on-error="onImageError"
+                                                    class="ms-partner-sprite"
+                                                    data-attr-style="getSpriteImgStyle(partner)" />
+                                            </div>
+                                        </template>
+                                        <template data-else="">
+                                            <span class="ms-partner-fallback-name" data-text="partner.name"></span>
+                                        </template>
+                                    </div>
+                                    <div class="ms-partner-meta">
+                                        <span class="ms-partner-name" data-text="partner.name"></span>
+                                        <span class="ms-partner-sector" data-text="partner.sector"></span>
+                                    </div>
+                                </article>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Tier 2 + Tier 3 Balanced Dual Split -->
+                    <div class="ms-partners-dual-split">
+                        <!-- Institutional Partners -->
+                        <div class="ms-partners-subpanel">
+                            <div class="ms-partners-tier-head is-compact">
+                                <h3 class="ms-partners-tier-title">Institutional Partners</h3>
+                            </div>
+
+                            <div class="ms-partners-grid is-cols-2">
+                                <template data-each="institutionalPartners" data-as="partner" data-key="partner.id">
+                                    <article class="ms-partner-card">
+                                        <div aria-hidden="true" class="ms-partner-card-rim"></div>
+                                        <div class="ms-partner-plinth">
+                                            <template data-if="!state.imageFailed">
+                                                <div class="ms-partner-crop" data-attr-style="getCropFrameStyle(partner)">
+                                                    <img
+                                                        data-attr-src="partnersImageUrl"
+                                                        data-attr-alt="partner.name"
+                                                        referrerpolicy="no-referrer"
+                                                        data-on-error="onImageError"
+                                                        class="ms-partner-sprite"
+                                                        data-attr-style="getSpriteImgStyle(partner)" />
+                                                </div>
+                                            </template>
+                                            <template data-else="">
+                                                <span class="ms-partner-fallback-name" data-text="partner.name"></span>
+                                            </template>
+                                        </div>
+                                        <div class="ms-partner-meta">
+                                            <span class="ms-partner-name" data-text="partner.name"></span>
+                                            <span class="ms-partner-sector" data-text="partner.sector"></span>
+                                        </div>
+                                    </article>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Print Media Partner -->
+                        <div class="ms-partners-subpanel">
+                            <div class="ms-partners-tier-head is-compact">
+                                <h3 class="ms-partners-tier-title">Print Media Partner</h3>
+                            </div>
+
+                            <div class="ms-partners-grid is-cols-2">
+                                <template data-each="mediaPartners" data-as="partner" data-key="partner.id">
+                                    <article class="ms-partner-card">
+                                        <div aria-hidden="true" class="ms-partner-card-rim"></div>
+                                        <div class="ms-partner-plinth">
+                                            <template data-if="!state.imageFailed">
+                                                <div class="ms-partner-crop" data-attr-style="getCropFrameStyle(partner)">
+                                                    <img
+                                                        data-attr-src="partnersImageUrl"
+                                                        data-attr-alt="partner.name"
+                                                        referrerpolicy="no-referrer"
+                                                        data-on-error="onImageError"
+                                                        class="ms-partner-sprite"
+                                                        data-attr-style="getSpriteImgStyle(partner)" />
+                                                </div>
+                                            </template>
+                                            <template data-else="">
+                                                <span class="ms-partner-fallback-name" data-text="partner.name"></span>
+                                            </template>
+                                        </div>
+                                        <div class="ms-partner-meta">
+                                            <span class="ms-partner-name" data-text="partner.name"></span>
+                                            <span class="ms-partner-sector" data-text="partner.sector"></span>
+                                        </div>
+                                    </article>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Single Filtered Tier Focus View -->
+                <template data-else="">
+                    <div class="ms-partners-tier-block">
+                        <div class="ms-partners-tier-head is-single">
+                            <h3 class="ms-partners-tier-title" data-text="singleTierMeta.label"></h3>
+                            <p class="ms-partners-tier-desc" data-text="singleTierMeta.description"></p>
+                        </div>
+
+                        <div data-attr-class="singleTierPartners.length &gt; 2 ? 'ms-partners-grid is-cols-4' : 'ms-partners-grid is-cols-2'">
+                            <template data-each="singleTierPartners" data-as="partner" data-key="partner.id">
+                                <article class="ms-partner-card">
+                                    <div aria-hidden="true" class="ms-partner-card-rim"></div>
+                                    <div class="ms-partner-plinth">
+                                        <template data-if="!state.imageFailed">
+                                            <div class="ms-partner-crop" data-attr-style="getCropFrameStyle(partner)">
+                                                <img
+                                                    data-attr-src="partnersImageUrl"
+                                                    data-attr-alt="partner.name"
+                                                    referrerpolicy="no-referrer"
+                                                    data-on-error="onImageError"
+                                                    class="ms-partner-sprite"
+                                                    data-attr-style="getSpriteImgStyle(partner)" />
+                                            </div>
+                                        </template>
+                                        <template data-else="">
+                                            <span class="ms-partner-fallback-name" data-text="partner.name"></span>
+                                        </template>
+                                    </div>
+                                    <div class="ms-partner-meta">
+                                        <span class="ms-partner-name" data-text="partner.name"></span>
+                                        <span class="ms-partner-sector" data-text="partner.sector"></span>
+                                    </div>
+                                </article>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </section>
+    </template>

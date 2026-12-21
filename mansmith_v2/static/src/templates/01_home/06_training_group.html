@@ -1,0 +1,110 @@
+<template data-template="mansmith_v2.TrainingGroup">
+        <section
+            id="training-group"
+            aria-labelledby="training-group-heading"
+            class="o_mansmith_showcase_root ms-tg-section"
+        >
+            <div aria-hidden="true" class="ms-grid-bg"></div>
+            <div aria-hidden="true" class="ms-tg-aura"></div>
+
+            <div class="ms-container ms-section-pad">
+                <div class="ms-ca-header">
+                    <div>
+                        <p class="ms-eyebrow">Mansmith Learning Ecosystem</p>
+                        <h2 id="training-group-heading" class="ms-title">Mansmith Training Group</h2>
+                        <p class="ms-lead">
+                            Five specialized training institutions serving enterprise teams,
+                            innovation hubs, growing SMEs, and next-generation leaders.
+                        </p>
+                    </div>
+
+                    <div role="tablist" aria-label="Filter Mansmith Training Group divisions" class="ms-filter-tabs">
+                        <template data-each="tracks" data-as="track" data-key="track">
+                            <button
+                                type="button"
+                                role="tab"
+                                data-attr-aria-selected="state.activeTrack === track ? 'true' : 'false'"
+                                data-on-click="() =&gt; this.onSelectTrack(track)"
+                                data-attr-class="state.activeTrack === track ? 'ms-filter-tab is-active' : 'ms-filter-tab'"
+                                data-text="getTrackLabel(track)"></button>
+                        </template>
+                    </div>
+                </div>
+
+                <div data-attr-class="gridClass">
+                    <template data-each="filteredDivisions" data-as="division" data-key="division.id">
+                        <article
+                            data-on-click="() =&gt; this.onSelectDivision(division)"
+                            class="ms-tg-card"
+                        >
+                            <div aria-hidden="true" class="ms-tg-hairline" data-attr-style="getAccentStyle(division)"></div>
+
+                            <div class="ms-plinth-stage is-tg">
+                                <div aria-hidden="true" class="ms-tg-plinth-glow" data-attr-style="getGlowStyle(division)"></div>
+                                <div class="ms-plinth-white is-tg">
+                                    <template data-if="division.logoKey === 'in-house'">
+                                        <img
+                                            src="/mansmith_v2/static/src/img/media/image_c9c7fa94.png"
+                                            alt="In-house Seminar"
+                                            class="ms-tg-inhouse-logo" />
+                                    </template>
+                                    <template data-elif="division.logoKey === 'continuum'">
+                                        <img
+                                            src="/mansmith_v2/static/src/img/media/image_16d25633.png"
+                                            alt="Continuum Academy Inc."
+                                            class="ms-tg-continuum-logo" />
+                                    </template>
+                                    <template data-elif="division.logoKey === 'day8'">
+                                        <img
+                                            src="/mansmith_v2/static/src/img/media/image_67c34016.png"
+                                            alt="Day 8 Business Academy"
+                                            class="ms-tg-day8-logo" />
+                                    </template>
+                                    <template data-elif="division.logoKey === 'sensei'">
+                                        <img
+                                            src="/mansmith_v2/static/src/img/media/image_1e90e55b.png"
+                                            alt="Sensei Academy"
+                                            class="ms-tg-sensei-logo" />
+                                    </template>
+                                    <template data-else="">
+                                        <img
+                                            src="/mansmith_v2/static/src/img/media/image_27403a09.png"
+                                            alt="Coach Institute — Corporate Achievers Institute"
+                                            class="ms-tg-coach-logo" />
+                                    </template>
+                                </div>
+
+                                <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge">
+                                    <polygon points="0,36 400,0 400,36" fill="#0d132b"></polygon>
+                                </svg>
+                            </div>
+
+                            <div class="ms-plinth-body">
+                                <div>
+                                    <p class="ms-plinth-kicker ms-tabular">
+                                        <template data-text="division.index"></template> · <template data-text="division.shortLabel"></template>
+                                    </p>
+                                    <h3 class="ms-plinth-title" data-text="division.name"></h3>
+                                    <p class="ms-plinth-desc" data-text="division.tagline"></p>
+                                </div>
+
+                                <div class="ms-plinth-footer">
+                                    <button
+                                        type="button"
+                                        data-on-click.stop="() =&gt; this.onSelectDivision(division)"
+                                        class="ms-btn-gold-ghost is-full"
+                                    >
+                                        <span>Learn More</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M5 12h14"></path>
+                                            <path d="m12 5 7 7-7 7"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    </template>
+                </div>
+            </div>
+        </section>
+    </template>

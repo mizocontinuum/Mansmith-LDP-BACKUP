@@ -1,0 +1,172 @@
+<template data-template="mansmith_v2.EventsPage">
+        <div class="ms-conf-page-wrap">
+            <!-- SECTION 1: EVENTS FILTER TOOLBAR & EDITORIAL DIRECTORY -->
+            <section id="events-page" aria-labelledby="ms-ev-heading" class="ms-conf-hero-section">
+                <div aria-hidden="true" class="ms-vision-aura"></div>
+                <div class="ms-container ms-conf-inner">
+                    <!-- Editorial Breadcrumb Bar -->
+                    <div class="ms-about-topbar">
+                        <nav aria-label="Breadcrumb" class="ms-about-breadcrumb">
+                            <button
+                                type="button"
+                                data-on-click="onBackHome"
+                                class="ms-about-crumb-link"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                                <span>Home</span>
+                            </button>
+                            <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                            <span aria-current="page" class="ms-about-crumb-current">Events</span>
+                        </nav>
+                        <span class="ms-about-established ms-tabular">Public Seminars &amp; Forums · 2026 Schedule</span>
+                    </div>
+
+                    <!-- Centered Editorial Header -->
+                    <header class="ms-conf-editorial-header">
+                        <span class="ms-eyebrow">Executive Seminars &amp; Public Schedule</span>
+                        <h1 id="ms-ev-heading" class="ms-conf-main-title">Events</h1>
+                        <div aria-hidden="true" class="ms-conf-title-rule"></div>
+                    </header>
+
+                    <!-- Discipline Filter Tabs + Schedule Select & Search Toolbar -->
+                    <div class="ms-ev-toolbar">
+                        <div
+                            role="tablist"
+                            aria-label="Filter events by discipline"
+                            class="ms-ev-discipline-tabs"
+                        >
+                            <template data-each="disciplines" data-as="disc" data-key="disc.id">
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    data-attr-aria-selected="state.activeDiscipline === disc.id ? 'true' : 'false'"
+                                    data-on-click="() =&gt; this.onSetDiscipline(disc.id)"
+                                    data-attr-class="state.activeDiscipline === disc.id ? 'ms-ev-disc-btn is-active' : 'ms-ev-disc-btn'"
+                                    data-text="disc.label"></button>
+                            </template>
+                        </div>
+
+                        <div class="ms-ev-utility-row">
+                            <span class="ms-ev-result-count ms-tabular" data-text="resultsSummary"></span>
+
+                            <div class="ms-ev-utility-controls">
+                                <div class="ms-ev-select-wrap">
+                                    <label for="ms-ev-schedule-select" class="ms-sr-only">Filter by schedule availability</label>
+                                    <select
+                                        id="ms-ev-schedule-select"
+                                        data-model="state.scheduleStatus"
+                                        class="ms-ev-select"
+                                    >
+                                        <option value="scheduled">Scheduled Events</option>
+                                        <option value="all">All Events</option>
+                                        <option value="custom">Custom Cohort</option>
+                                    </select>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ms-ev-select-caret" aria-hidden="true">
+                                        <path d="m6 9 6 6 6-6"></path>
+                                    </svg>
+                                </div>
+
+                                <div class="ms-ev-search-wrap">
+                                    <label for="ms-ev-search-input" class="ms-sr-only">Search an event</label>
+                                    <input
+                                        id="ms-ev-search-input"
+                                        type="search"
+                                        data-model="state.searchQuery"
+                                        placeholder="Search an event.."
+                                        class="ms-ev-search-input" />
+                                    <button
+                                        data-if="state.searchQuery"
+                                        type="button"
+                                        data-on-click="onClearSearch"
+                                        aria-label="Clear search query"
+                                        class="ms-ev-search-action"
+                                    >
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M18 6 6 18"></path>
+                                            <path d="m6 6 12 12"></path>
+                                        </svg>
+                                    </button>
+                                    <span data-else="" class="ms-ev-search-icon" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <path d="m21 21-4.3-4.3"></path>
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Cards Grid -->
+                    <div data-if="filteredEvents.length &gt; 0" class="ms-ev-grid">
+                        <template data-each="filteredEvents" data-as="ev" data-key="ev.id">
+                            <article class="ms-ev-card">
+                                <button
+                                    type="button"
+                                    data-on-click="() =&gt; this.onOpenEvent(ev.id)"
+                                    data-attr-aria-label="'Inspect ' + ev.title + ' details and reserve seats'"
+                                    class="ms-ev-card-trigger"
+                                >
+                                    <div data-attr-class="ev.posterCrop ? 'ms-ev-poster-box is-cropped' : 'ms-ev-poster-box'">
+                                        <img
+                                            data-if="ev.imageUrl &amp;&amp; !ev.imageFailed"
+                                            data-attr-src="ev.imageUrl"
+                                            data-attr-alt="ev.posterAlt"
+                                            data-attr-class="ev.posterCrop ? 'ms-ev-poster-img is-cropped-poster' : 'ms-ev-poster-img'"
+                                            loading="lazy"
+                                            draggable="false"
+                                            data-on-error="() =&gt; this.onEventImageError(ev.id)" />
+                                        <div data-else="" class="ms-ev-poster-fallback">
+                                            <span data-text="ev.discipline"></span>
+                                        </div>
+
+                                        <div data-if="!ev.posterCrop" class="ms-ev-date-stamp" aria-hidden="true">
+                                            <span class="ms-ev-date-mon" data-text="ev.monthLabel"></span>
+                                            <span class="ms-ev-date-day ms-tabular" data-text="ev.dayLabel"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="ms-ev-card-body">
+                                        <p class="ms-ev-meta-line" data-text="ev.metaLine"></p>
+                                        <h2 class="ms-ev-card-title" data-text="ev.title"></h2>
+                                        <p class="ms-ev-card-author">
+                                            <span>by </span>
+                                            <span data-text="ev.faculty"></span>
+                                        </p>
+
+                                        <div class="ms-ev-card-foot">
+                                            <span class="ms-ev-card-date ms-tabular" data-text="ev.dateLabel"></span>
+                                            <span class="ms-ev-card-cta">
+                                                <span>Learn More</span>
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                    <path d="M5 12h14"></path>
+                                                    <path d="m12 5 7 7-7 7"></path>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </button>
+                            </article>
+                        </template>
+                    </div>
+
+                    <div data-else="" class="ms-ev-empty-state">
+                        <p class="ms-ev-empty-title">No matching events found</p>
+                        <p class="ms-ev-empty-copy">
+                            Try selecting another discipline, switching schedule visibility, or clearing your search query.
+                        </p>
+                        <button
+                            data-if="hasActiveFilters"
+                            type="button"
+                            data-on-click="onResetFilters"
+                            class="ms-btn-gold"
+                        >
+                            Show All Events
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>

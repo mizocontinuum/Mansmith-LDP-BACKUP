@@ -1,0 +1,86 @@
+<template data-template="mansmith_v2.Courses3D">
+        <section
+            id="courses"
+            aria-labelledby="courses-heading"
+            data-on-pointermove="onMouseMove"
+            data-on-pointerleave="onMouseLeave"
+            class="o_mansmith_showcase_root ms-courses-section"
+        >
+            <div aria-hidden="true" class="ms-grid-bg"></div>
+            <div aria-hidden="true" class="ms-courses-aura" data-attr-style="auraStyle"></div>
+            <div aria-hidden="true" class="ms-courses-beam"></div>
+
+            <template data-if="state.webglAvailable">
+                <div data-ref="prismStage" aria-hidden="true" class="ms-courses-webgl"></div>
+            </template>
+            <template data-else="">
+                <div aria-hidden="true" class="ms-courses-svg-fallback">
+                    <svg viewBox="0 0 420 260" width="420" height="260">
+                        <defs>
+                            <linearGradient id="prism-gold-bright" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#F6E3A0"></stop>
+                                <stop offset="55%" stop-color="#E8C74E"></stop>
+                                <stop offset="100%" stop-color="#C49322"></stop>
+                            </linearGradient>
+                        </defs>
+                        <polygon points="160,260 203,195 246,260" fill="url(#prism-gold-bright)"></polygon>
+                        <polygon points="246,260 289,195 332,260" class="ms-prism-ivory" fill="#F8FAFC"></polygon>
+                        <polygon points="332,260 375,195 420,260" fill="url(#prism-gold-bright)"></polygon>
+                        <polygon points="246,130 332,130 289,195" fill="url(#prism-gold-bright)"></polygon>
+                        <polygon points="332,130 418,130 375,195" class="ms-prism-ivory" fill="#F8FAFC"></polygon>
+                        <polygon points="332,130 375,65 418,130" fill="url(#prism-gold-bright)"></polygon>
+                    </svg>
+                </div>
+            </template>
+
+            <div aria-hidden="true" class="ms-courses-scrim"></div>
+
+            <div class="ms-container ms-courses-inner">
+                <div class="ms-courses-row">
+                    <div class="ms-courses-copy">
+                        <p class="ms-eyebrow">Asia-Pacific Executive Curriculum</p>
+                        <h2 id="courses-heading" class="ms-title">Courses Offered</h2>
+                        <p class="ms-courses-sub">
+                            Executive Education in Marketing, Sales, Strategy &amp; Innovation
+                        </p>
+                        <p class="ms-courses-desc">
+                            <span class="ms-tabular ms-gold-text ms-bold">
+                                Over <template data-text="totalCatalogCourses &gt; 70 ? '70' : totalCatalogCourses"></template> courses offered
+                            </span>
+                            <span aria-hidden="true" class="ms-gold-sep"> — </span>
+                            the largest marketing offering in Asia-Pacific.
+                        </p>
+                    </div>
+
+                    <div class="ms-courses-cta-col">
+                        <button
+                            type="button"
+                            data-on-click="onOpenScholarModal"
+                            class="ms-btn-gold ms-btn-sheen"
+                        >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path>
+                                <path d="M22 10v6"></path>
+                                <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+                            </svg>
+                            <span>Be a Mansmith Executive Scholar</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </button>
+
+                        <a href="#public-schedule" data-on-click.prevent="onViewEvents" class="ms-inline-link">
+                            <span>View 2026 upcoming events</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div aria-hidden="true" class="ms-horizon-trim"></div>
+        </section>
+    </template>

@@ -1,0 +1,57 @@
+<template data-template="mansmith_v2.ShowcaseApp">
+        <div data-attr-class="shellClass">
+            <a href="#main-content" class="ms-skip-link">Skip to main content</a>
+
+            <template data-component="MansmithNavbar"></template>
+
+            <main id="main-content" tabindex="-1">
+                <div data-key="store.activePage" class="ms-page-stage">
+                    <template data-if="store.activePage === 'about'">
+                        <template data-component="AboutPage"></template>
+                        <template data-component="FooterCinema"></template>
+                    </template>
+                    <template data-elif="store.activePage === 'who-we-are'">
+                        <template data-component="WhoWeArePage"></template>
+                        <template data-component="FooterCinema"></template>
+                    </template>
+                    <template data-elif="store.activePage === 'conferences'">
+                        <template data-component="ConferencesPage"></template>
+                        <template data-component="FooterCinema"></template>
+                    </template>
+                    <template data-elif="store.activePage === 'awards'">
+                        <template data-component="AwardsPage"></template>
+                        <template data-component="FooterCinema"></template>
+                    </template>
+                    <template data-elif="store.activePage === 'events'">
+                        <template data-component="EventsPage"></template>
+                        <template data-component="FooterCinema"></template>
+                    </template>
+                    <template data-elif="store.activePage === 'in-house'">
+                        <template data-component="InHousePage"></template>
+                        <template data-component="FooterCinema"></template>
+                    </template>
+                    <template data-elif="store.activePage === 'books'">
+                        <template data-component="BooksPage"></template>
+                        <template data-component="FooterCinema"></template>
+                    </template>
+                    <template data-elif="store.activePage === 'privacy'">
+                        <template data-component="PrivacyPolicyPage"></template>
+                        <template data-component="FooterCinema"></template>
+                    </template>
+                    <template data-else="">
+                        <template data-component="FeaturedEvents"></template>
+                        <template data-component="Testimonials3D" showQuickDock="true"></template>
+                        <template data-component="ConferencesAwards"></template>
+                        <template data-component="Courses3D"></template>
+                        <template data-component="PracticeEvents"></template>
+                        <template data-component="TrainingGroup"></template>
+                        <template data-component="PublicationsShowcase"></template>
+                        <template data-component="PartnersShowcase"></template>
+                        <template data-component="InquiriesFooter"></template>
+                    </template>
+                </div>
+            </main>
+
+            <template data-component="DrawersAndModals"></template>
+        </div>
+    </template>

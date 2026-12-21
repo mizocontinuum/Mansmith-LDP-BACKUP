@@ -1,0 +1,406 @@
+<template data-template="mansmith_v2.ConferencesAwards">
+        <div class="o_mansmith_showcase_root ms-ca-backdrop">
+            <!-- Sweeping Obsidian & Amber Curve SVG Backdrop -->
+            <svg viewBox="0 0 1440 1100" preserveAspectRatio="none" aria-hidden="true" class="ms-ca-wave-svg">
+                <defs>
+                    <linearGradient id="mansmith-showcase-wave" x1="0" y1="0" x2="0.85" y2="1">
+                        <stop offset="0%" class="ms-ca-wave-stop-1" stop-color="#090E22"></stop>
+                        <stop offset="55%" class="ms-ca-wave-stop-2" stop-color="#0D1430"></stop>
+                        <stop offset="100%" class="ms-ca-wave-stop-3" stop-color="#121B3D"></stop>
+                    </linearGradient>
+                </defs>
+                <path d="M 1440,0 L 1440,1100 L 0,1100 L 0,515 C 340,565 760,435 1030,190 C 1175,60 1310,12 1440,0 Z" fill="url(#mansmith-showcase-wave)"></path>
+                <path d="M 1440,260 L 1440,1100 L 0,1100 L 0,740 C 390,820 880,680 1440,260 Z" class="ms-ca-wave-tint" fill="#F4C424" opacity="0.045"></path>
+                <path d="M 0,515 C 340,565 760,435 1030,190 C 1175,60 1310,12 1440,0" class="ms-ca-wave-line" fill="none" stroke="#F4C424" stroke-opacity="0.16" stroke-width="1.5"></path>
+            </svg>
+
+            <!-- SECTION 3: CONFERENCES -->
+            <section id="conferences" aria-labelledby="conferences-heading" class="ms-ca-section">
+                <div class="ms-container ms-ca-container">
+                    <div class="ms-ca-header">
+                        <div>
+                            <p class="ms-eyebrow">Flagship Annual Summits</p>
+                            <h2 id="conferences-heading" class="ms-title">Conferences</h2>
+                            <p class="ms-lead">
+                                Eight specialized annual summits connecting C-suite executives,
+                                commercial teams, MSME founders, and future marketing leaders.
+                            </p>
+                        </div>
+
+                        <div role="tablist" aria-label="Filter conferences by audience track" class="ms-filter-tabs">
+                            <template data-each="confTracks" data-as="track" data-key="track">
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    data-attr-aria-selected="state.confTrack === track ? 'true' : 'false'"
+                                    data-on-click="() =&gt; this.setConfTrack(track)"
+                                    data-attr-class="state.confTrack === track ? 'ms-filter-tab is-active' : 'ms-filter-tab'"
+                                    data-text="track === 'All' ? 'All (' + allConferences.length + ')' : track"></button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="ms-track-controls">
+                        <p class="ms-focus-label ms-tabular">
+                            <template data-text="confFocusLabel"></template>
+                            <span class="ms-hide-sm"> · Scroll or drag right</span>
+                        </p>
+                        <div class="ms-stepper-bar">
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.scrollConf(-1)"
+                                data-attr-disabled="!state.confCanLeft"
+                                aria-label="Scroll conferences left"
+                                class="ms-arrow-btn"
+                            >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="m12 19-7-7 7-7"></path>
+                                    <path d="M19 12H5"></path>
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.scrollConf(1)"
+                                data-attr-disabled="!state.confCanRight"
+                                aria-label="Scroll conferences right"
+                                class="ms-more-btn"
+                            >
+                                <span>More</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ms-carousel-wrap">
+                        <button
+                            data-if="state.confCanLeft"
+                            type="button"
+                            data-on-click="() =&gt; this.scrollConf(-1)"
+                            aria-label="Scroll conferences left"
+                            class="ms-edge-btn is-left"
+                        >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="m15 18-6-6 6-6"></path>
+                            </svg>
+                        </button>
+                        <button
+                            data-if="state.confCanRight"
+                            type="button"
+                            data-on-click="() =&gt; this.scrollConf(1)"
+                            aria-label="Scroll right to more conferences"
+                            class="ms-edge-btn is-right"
+                        >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="m9 18 6-6-6-6"></path>
+                            </svg>
+                        </button>
+
+                        <div
+                            data-ref="confTrack"
+                            data-on-scroll="syncConfMetrics"
+                            data-on-pointerdown="onConfPointerDown"
+                            data-on-pointermove="onConfPointerMove"
+                            data-on-pointerup="onConfPointerUp"
+                            data-on-pointercancel="onConfPointerCancel"
+                            data-on-mouseleave="onConfPointerCancel"
+                            role="region"
+                            aria-roledescription="carousel"
+                            aria-label="Mansmith Conferences horizontal track"
+                            data-attr-class="state.confDragging ? 'ms-h-track is-dragging' : 'ms-h-track'"
+                        >
+                            <template data-each="filteredConferences" data-as="conf" data-key="conf.id">
+                                <article class="ms-plinth-card">
+                                    <div aria-hidden="true" class="ms-plinth-rim"></div>
+                                    <div class="ms-plinth-stage">
+                                        <div class="ms-plinth-white">
+                                            <template data-if="conf.logoKey === 'market-masters'">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_77ed017a.png"
+                                                    alt="Mansmith Market Masters Conference"
+                                                    class="ms-ca-conf-logo" />
+                                            </template>
+                                            <template data-elif="conf.logoKey === 'innovation'">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_8a82f493.png"
+                                                    alt="Mansmith Innovation"
+                                                    class="ms-ca-conf-logo" />
+                                            </template>
+                                            <template data-elif="conf.logoKey === 'brand-summit'">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_317af662.png"
+                                                    alt="Brand Summit"
+                                                    class="ms-ca-conf-logo" />
+                                            </template>
+                                            <template data-elif="conf.logoKey === 'sales-summit'">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_76dff5c0.png"
+                                                    alt="Sales Summit"
+                                                    class="ms-ca-conf-logo" />
+                                            </template>
+                                            <template data-elif="conf.logoKey === 'b2b-summit'">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_97315bf1.png"
+                                                    alt="Mansmith B2B Summit"
+                                                    class="ms-ca-conf-logo" />
+                                            </template>
+                                            <template data-elif="conf.logoKey === 'ymma-summit'">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_8c89add5.png"
+                                                    alt="Young Market Masters Summit"
+                                                    class="ms-ca-conf-logo" />
+                                            </template>
+                                            <template data-elif="conf.logoKey === 'day8-msme'">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_84a6e667.png"
+                                                    alt="Day 8 Business Academy MSME Summit"
+                                                    class="ms-ca-conf-logo" />
+                                            </template>
+                                            <template data-else="">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_148c5bc8.png"
+                                                    alt="Senseitional — Sensei Student Summit"
+                                                    class="ms-ca-conf-logo" />
+                                            </template>
+                                        </div>
+                                        <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge">
+                                            <polygon points="0,36 400,0 400,36" fill="#0d132b"></polygon>
+                                        </svg>
+                                    </div>
+
+                                    <div class="ms-plinth-body">
+                                        <div>
+                                            <p class="ms-plinth-kicker" data-text="conf.categoryLabel"></p>
+                                            <h3 class="ms-plinth-title" data-text="conf.title"></h3>
+                                            <p class="ms-plinth-desc" data-text="conf.tagline"></p>
+                                        </div>
+                                        <div class="ms-plinth-footer">
+                                            <button
+                                                type="button"
+                                                data-on-click="() =&gt; this.onSelectConference(conf)"
+                                                class="ms-btn-gold is-full"
+                                            >
+                                                <span>Learn More</span>
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                    <path d="M5 12h14"></path>
+                                                    <path d="m12 5 7 7-7 7"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="ms-scrubber-wrap">
+                        <div
+                            role="slider"
+                            tabindex="0"
+                            aria-label="Conferences scroll progress"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            data-attr-aria-valuenow="Math.round(state.confScrollProgress * 100)"
+                            data-on-click="onConfScrubClick"
+                            data-on-pointerdown="onConfScrubPointerDown"
+                            data-on-pointermove="onConfScrubPointerMove"
+                            data-on-pointerup="onConfScrubPointerUp"
+                            data-on-pointercancel="onConfScrubPointerUp"
+                            class="ms-scrubber"
+                        >
+                            <div class="ms-scrubber-thumb" data-attr-style="confThumbStyle"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: AWARDS -->
+            <section id="awards" aria-labelledby="awards-heading" class="ms-ca-section is-awards">
+                <div class="ms-container ms-ca-container">
+                    <div class="ms-ca-header">
+                        <div>
+                            <p class="ms-eyebrow">Industry Recognition</p>
+                            <h2 id="awards-heading" class="ms-title">Awards</h2>
+                            <p class="ms-lead">
+                                Five flagship Mansmith honors celebrating Filipino innovators,
+                                young market masters, senior mentors, purposeful founders, and
+                                high-integrity sales professionals.
+                            </p>
+                        </div>
+
+                        <div role="tablist" aria-label="Filter awards by recognition track" class="ms-filter-tabs">
+                            <template data-each="awardTracks" data-as="track" data-key="track">
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    data-attr-aria-selected="state.awardTrack === track ? 'true' : 'false'"
+                                    data-on-click="() =&gt; this.setAwardTrack(track)"
+                                    data-attr-class="state.awardTrack === track ? 'ms-filter-tab is-active' : 'ms-filter-tab'"
+                                    data-text="track === 'All' ? 'All (' + allAwards.length + ')' : track"></button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="ms-track-controls">
+                        <p class="ms-focus-label ms-tabular">
+                            <template data-text="awardFocusLabel"></template>
+                            <span class="ms-hide-sm"> · Scroll or drag right</span>
+                        </p>
+                        <div class="ms-stepper-bar">
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.scrollAward(-1)"
+                                data-attr-disabled="!state.awardCanLeft"
+                                aria-label="Scroll awards left"
+                                class="ms-arrow-btn"
+                            >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="m12 19-7-7 7-7"></path>
+                                    <path d="M19 12H5"></path>
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.scrollAward(1)"
+                                data-attr-disabled="!state.awardCanRight"
+                                aria-label="Scroll awards right"
+                                class="ms-more-btn"
+                            >
+                                <span>More</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ms-carousel-wrap">
+                        <button
+                            data-if="state.awardCanLeft"
+                            type="button"
+                            data-on-click="() =&gt; this.scrollAward(-1)"
+                            aria-label="Scroll awards left"
+                            class="ms-edge-btn is-left"
+                        >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="m15 18-6-6 6-6"></path>
+                            </svg>
+                        </button>
+                        <button
+                            data-if="state.awardCanRight"
+                            type="button"
+                            data-on-click="() =&gt; this.scrollAward(1)"
+                            aria-label="Scroll right to more awards"
+                            class="ms-edge-btn is-right"
+                        >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="m9 18 6-6-6-6"></path>
+                            </svg>
+                        </button>
+
+                        <div
+                            data-ref="awardTrack"
+                            data-on-scroll="syncAwardMetrics"
+                            data-on-pointerdown="onAwardPointerDown"
+                            data-on-pointermove="onAwardPointerMove"
+                            data-on-pointerup="onAwardPointerUp"
+                            data-on-pointercancel="onAwardPointerCancel"
+                            data-on-mouseleave="onAwardPointerCancel"
+                            role="region"
+                            aria-roledescription="carousel"
+                            aria-label="Mansmith Awards horizontal track"
+                            data-attr-class="state.awardDragging ? 'ms-h-track is-dragging' : 'ms-h-track'"
+                        >
+                            <template data-each="filteredAwards" data-as="award" data-key="award.id">
+                                <article class="ms-plinth-card">
+                                    <div aria-hidden="true" class="ms-plinth-rim"></div>
+                                    <div class="ms-plinth-stage">
+                                        <div class="ms-plinth-white">
+                                            <template data-if="award.logoKey === 'innovation'">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_8a82f493.png"
+                                                    alt="Mansmith Innovation Awards"
+                                                    class="ms-ca-award-logo" />
+                                            </template>
+                                            <template data-elif="award.logoKey === 'ymma'">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_9cc3a1fa.png"
+                                                    alt="Young Market Masters Awards (YMMA)"
+                                                    class="ms-ca-award-logo" />
+                                            </template>
+                                            <template data-elif="award.logoKey === 'mmma'">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_8094a241.png"
+                                                    alt="Mansmith Market Masters Awards (MMMA)"
+                                                    class="ms-ca-award-logo" />
+                                            </template>
+                                            <template data-elif="award.logoKey === 'we-awards'">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_107fc98b.png"
+                                                    alt="The WE Awards for Purposeful Entrepreneurship"
+                                                    class="ms-ca-award-logo" />
+                                            </template>
+                                            <template data-else="">
+                                                <img
+                                                    src="/mansmith_v2/static/src/img/media/image_17a26352.png"
+                                                    alt="Mansmith Sales Masters Awards"
+                                                    class="ms-ca-award-logo" />
+                                            </template>
+                                        </div>
+                                        <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge">
+                                            <polygon points="0,36 400,0 400,36" fill="#0d132b"></polygon>
+                                        </svg>
+                                    </div>
+
+                                    <div class="ms-plinth-body">
+                                        <div>
+                                            <p class="ms-plinth-kicker">
+                                                <template data-text="award.acronym"></template> · <template data-text="award.cadence"></template>
+                                            </p>
+                                            <h3 class="ms-plinth-title" data-text="award.name"></h3>
+                                            <p class="ms-plinth-desc" data-text="award.tagline"></p>
+                                        </div>
+                                        <div class="ms-plinth-footer">
+                                            <button
+                                                type="button"
+                                                data-on-click="() =&gt; this.onSelectAward(award)"
+                                                class="ms-btn-gold is-full"
+                                            >
+                                                <span>Learn More</span>
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                    <path d="M5 12h14"></path>
+                                                    <path d="m12 5 7 7-7 7"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="ms-scrubber-wrap">
+                        <div
+                            role="slider"
+                            tabindex="0"
+                            aria-label="Awards scroll progress"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            data-attr-aria-valuenow="Math.round(state.awardScrollProgress * 100)"
+                            data-on-click="onAwardScrubClick"
+                            data-on-pointerdown="onAwardScrubPointerDown"
+                            data-on-pointermove="onAwardScrubPointerMove"
+                            data-on-pointerup="onAwardScrubPointerUp"
+                            data-on-pointercancel="onAwardScrubPointerUp"
+                            class="ms-scrubber"
+                        >
+                            <div class="ms-scrubber-thumb" data-attr-style="awardThumbStyle"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>

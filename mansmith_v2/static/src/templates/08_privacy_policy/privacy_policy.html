@@ -1,0 +1,213 @@
+<template data-template="mansmith_v2.PrivacyPolicyPage">
+        <div class="ms-pp-page-wrap">
+            <!-- BAND 1: EDITORIAL INSTITUTIONAL HEADER -->
+            <section id="privacy-policy-page" aria-labelledby="ms-pp-heading" class="ms-pp-hero-band">
+                <div aria-hidden="true" class="ms-vision-aura"></div>
+                <div class="ms-container ms-pp-hero-inner">
+                    <div class="ms-pp-topbar">
+                        <nav aria-label="Breadcrumb" class="ms-about-breadcrumb">
+                            <button
+                                type="button"
+                                data-on-click="onBackHome"
+                                class="ms-about-crumb-link ms-pp-crumb-link"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                                <span>Home</span>
+                            </button>
+                            <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                            <span aria-current="page" class="ms-about-crumb-current">Privacy Policy</span>
+                        </nav>
+                        <span class="ms-pp-topbar-meta">Data Governance · Confidentiality &amp; Protection</span>
+                    </div>
+
+                    <header class="ms-pp-hero-header">
+                        <p class="ms-eyebrow">Data Governance &amp; Confidentiality</p>
+                        <h1 id="ms-pp-heading" class="ms-pp-hero-title">Mansmith Data Privacy Policy</h1>
+                        <div aria-hidden="true" class="ms-pp-hero-rule"></div>
+                        <div class="ms-pp-hero-statements">
+                            <p class="ms-pp-hero-lead">
+                                Our Mansmith Privacy Policy represents our commitment to treat the information of employees,
+                                customers, stakeholders and other interested parties with the utmost care and confidentiality.
+                            </p>
+                            <p class="ms-pp-hero-sub">
+                                With this policy, we present transparently that we gather, store and handle the data of our
+                                respected clientele fairly.
+                            </p>
+                        </div>
+                    </header>
+                </div>
+            </section>
+
+            <!-- BAND 2: STRUCTURED PRIVACY DOCUMENT -->
+            <section aria-label="Mansmith Data Privacy Policy Details" class="ms-pp-body-band">
+                <div class="ms-container">
+                    <div class="ms-pp-layout">
+                        <!-- Left Rail: Section Index & Data Stewardship Contact -->
+                        <aside class="ms-pp-rail" aria-label="Policy sections">
+                            <div class="ms-pp-rail-inner">
+                                <p class="ms-pp-rail-kicker">Policy Contents</p>
+                                <nav class="ms-pp-toc">
+                                    <template data-each="sections" data-as="sec" data-key="sec.id">
+                                        <button
+                                            type="button"
+                                            data-on-click="() =&gt; this.onScrollToSection(sec.id)"
+                                            data-attr-class="state.activeSection === sec.id ? 'ms-pp-toc-btn is-active' : 'ms-pp-toc-btn'"
+                                        >
+                                            <span class="ms-pp-toc-num ms-tabular" data-text="sec.index"></span>
+                                            <span class="ms-pp-toc-label" data-text="sec.label"></span>
+                                        </button>
+                                    </template>
+                                </nav>
+
+                                <div class="ms-pp-steward-box">
+                                    <p class="ms-pp-steward-title">Data Access &amp; Updates</p>
+                                    <p class="ms-pp-steward-copy">
+                                        To request modification, reduction, correction, or erasure of your records in our
+                                        databases, reach our coordination desk directly.
+                                    </p>
+                                    <a href="mailto:info@mansmith.net" class="ms-pp-steward-email">
+                                        info@mansmith.net
+                                    </a>
+                                    <button
+                                        type="button"
+                                        data-on-click="onContactDataDesk"
+                                        class="ms-pp-steward-btn"
+                                    >
+                                        <span>Submit a Data Request</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M5 12h14"></path>
+                                            <path d="m12 5 7 7-7 7"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- Right Document Column -->
+                        <div class="ms-pp-doc">
+                            <!-- 01. Scope & Permission -->
+                            <article id="pp-scope" class="ms-pp-section">
+                                <div class="ms-pp-section-head">
+                                    <span class="ms-pp-section-num ms-tabular">01</span>
+                                    <h2 class="ms-pp-section-title">Information We Collect &amp; Consent</h2>
+                                </div>
+                                <div class="ms-pp-prose">
+                                    <p>
+                                        As part of our drive to serve you better, we need to obtain and process your
+                                        information. This includes any offline or online data that makes a person
+                                        identifiable such as names, addresses, usernames and passwords, digital
+                                        footprints, photographs, social security numbers, financial data etc.
+                                    </p>
+                                    <p>
+                                        Mansmith collects this information only with the full cooperation, knowledge
+                                        and permission of interested parties. Once this information is available to us,
+                                        the following rules apply.
+                                    </p>
+                                </div>
+                            </article>
+
+                            <!-- 02. Data Handling Rules (Will Be / Will Not Be) -->
+                            <article id="pp-handling" class="ms-pp-section">
+                                <div class="ms-pp-section-head">
+                                    <span class="ms-pp-section-num ms-tabular">02</span>
+                                    <h2 class="ms-pp-section-title">Standards Governing Your Data</h2>
+                                </div>
+
+                                <div class="ms-pp-rules-grid">
+                                    <!-- Your data will be -->
+                                    <div class="ms-pp-rule-card is-positive">
+                                        <div class="ms-pp-rule-head">
+                                            <span class="ms-pp-rule-icon is-positive" aria-hidden="true">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                                    <path d="m9 12 2 2 4-4"></path>
+                                                </svg>
+                                            </span>
+                                            <h3 class="ms-pp-rule-title">Your data will be:</h3>
+                                        </div>
+                                        <ul class="ms-pp-rule-list">
+                                            <template data-each="dataWillBe" data-as="rule" data-key="rule_index">
+                                                <li class="ms-pp-rule-item">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="ms-pp-item-icon is-positive" aria-hidden="true">
+                                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                                    </svg>
+                                                    <span data-text="rule"></span>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Your data will not be -->
+                                    <div class="ms-pp-rule-card is-restricted">
+                                        <div class="ms-pp-rule-head">
+                                            <span class="ms-pp-rule-icon is-restricted" aria-hidden="true">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <path d="m4.9 4.9 14.2 14.2"></path>
+                                                </svg>
+                                            </span>
+                                            <h3 class="ms-pp-rule-title">Your data will not be:</h3>
+                                        </div>
+                                        <ul class="ms-pp-rule-list">
+                                            <template data-each="dataWillNotBe" data-as="rule" data-key="rule_index">
+                                                <li class="ms-pp-rule-item">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="ms-pp-item-icon is-restricted" aria-hidden="true">
+                                                        <path d="M18 6 6 18"></path>
+                                                        <path d="m6 6 12 12"></path>
+                                                    </svg>
+                                                    <span data-text="rule"></span>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- 03. Direct Obligations -->
+                            <article id="pp-obligations" class="ms-pp-section">
+                                <div class="ms-pp-section-head">
+                                    <span class="ms-pp-section-num ms-tabular">03</span>
+                                    <h2 class="ms-pp-section-title">Direct Obligations to Data Owners</h2>
+                                </div>
+                                <p class="ms-pp-section-lead">
+                                    In addition to our methods of handling the data, Mansmith has direct obligations towards
+                                    people to whom the data belongs. Specifically, we must:
+                                </p>
+
+                                <ol class="ms-pp-obligations-list">
+                                    <template data-each="directObligations" data-as="item" data-key="item.index">
+                                        <li class="ms-pp-obligation-row">
+                                            <span class="ms-pp-row-num ms-tabular" data-text="item.index"></span>
+                                            <span class="ms-pp-row-text" data-text="item.text"></span>
+                                        </li>
+                                    </template>
+                                </ol>
+                            </article>
+
+                            <!-- 04. Actions -->
+                            <article id="pp-actions" class="ms-pp-section is-last">
+                                <div class="ms-pp-section-head">
+                                    <span class="ms-pp-section-num ms-tabular">04</span>
+                                    <h2 class="ms-pp-section-title">Actions</h2>
+                                </div>
+                                <p class="ms-pp-section-lead">
+                                    To exercise your data protection, Mansmith is committed to:
+                                </p>
+
+                                <ol class="ms-pp-actions-grid">
+                                    <template data-each="committedActions" data-as="act" data-key="act.index">
+                                        <li class="ms-pp-action-card">
+                                            <span class="ms-pp-action-num ms-tabular" data-text="act.index"></span>
+                                            <p class="ms-pp-action-text" data-text="act.text"></p>
+                                        </li>
+                                    </template>
+                                </ol>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>

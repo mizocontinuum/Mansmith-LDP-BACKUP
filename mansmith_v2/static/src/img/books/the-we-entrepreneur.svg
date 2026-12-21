@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 1000" width="660" height="1000">
+  <defs>
+    <linearGradient id="royalBg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0d1b4a"/>
+    </linearGradient>
+    <linearGradient id="warmOrange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="660" height="1000" fill="url(#royalBg)"/>
+  <rect x="0" y="0" width="660" height="22" fill="url(#warmOrange)"/>
+  <text x="330" y="106" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3.5" fill="#fbbf24" text-anchor="middle">PURPOSEFUL ENTREPRENEURSHIP</text>
+  <text x="330" y="196" font-family="'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="6" fill="#ffffff" text-anchor="middle">THE</text>
+  <text x="330" y="294" font-family="'Helvetica Neue', Arial, sans-serif" font-size="112" font-weight="900" letter-spacing="4" fill="url(#warmOrange)" text-anchor="middle">WE</text>
+  <text x="330" y="368" font-family="'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="900" letter-spacing="2" fill="#ffffff" text-anchor="middle">ENTREPRENEUR</text>
+  <!-- Interlocking 5 Tasks & 5 Treasures Emblem -->
+  <g transform="translate(330 572)">
+    <circle cx="-48" cy="0" r="102" fill="none" stroke="#fbbf24" stroke-width="5"/>
+    <circle cx="48" cy="0" r="102" fill="none" stroke="#f97316" stroke-width="5"/>
+    <text x="-66" y="-8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="900" fill="#ffffff" text-anchor="middle">5</text>
+    <text x="-66" y="22" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#fbbf24" text-anchor="middle">TASKS</text>
+    <text x="66" y="-8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="900" fill="#ffffff" text-anchor="middle">5</text>
+    <text x="66" y="22" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#fb923c" text-anchor="middle">TREASURES</text>
+  </g>
+  <text x="330" y="746" font-family="'Georgia', serif" font-size="22" font-style="italic" fill="#e2e8f0" text-anchor="middle">Understanding the Five Tasks and the Five</text>
+  <text x="330" y="780" font-family="'Georgia', serif" font-size="22" font-style="italic" fill="#e2e8f0" text-anchor="middle">Treasures of Every Entrepreneur</text>
+  <line x1="170" y1="836" x2="490" y2="836" stroke="#fbbf24" stroke-width="2" opacity="0.6"/>
+  <text x="330" y="888" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="2.5" fill="#ffffff" text-anchor="middle">JOSIAH GO &amp; CHIQUI ESCAREAL-GO</text>
+  <text x="330" y="930" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#fbbf24" text-anchor="middle">MANSMITH &amp; FIELDERS</text>
+</svg>

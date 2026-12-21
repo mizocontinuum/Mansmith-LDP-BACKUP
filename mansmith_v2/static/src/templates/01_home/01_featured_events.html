@@ -1,0 +1,287 @@
+<template data-template="mansmith_v2.FeaturedEvents">
+        <section
+            id="top"
+            aria-labelledby="learn-heading"
+            class="o_mansmith_showcase_root ms-hero-section"
+        >
+            <div aria-hidden="true" class="ms-grid-bg"></div>
+            <div aria-hidden="true" class="ms-hero-aura"></div>
+
+            <div class="ms-container ms-hero-inner">
+                <!-- Top Editorial Hero Band -->
+                <div class="ms-hero-band">
+                    <div class="ms-hero-copy">
+                        <p class="ms-eyebrow">Mansmith and Fielders, Inc. · Executive Learning</p>
+                        <h1 id="learn-heading" class="ms-hero-title">
+                            Learn with <span class="ms-gold-text">Mansmith</span>
+                        </h1>
+                        <p class="ms-hero-subtitle">
+                            Engage your leadership team with seminars, executive forums, and
+                            boardroom workshops led by experienced consultants renowned for
+                            proven commercial results.
+                        </p>
+                    </div>
+
+                    <div class="ms-hero-side">
+                        <div class="ms-hero-ctas">
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.jumpTo('practice-events')"
+                                class="ms-btn-gold ms-btn-sheen"
+                            >
+                                <span>Explore 2026 Events</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Events Header Bar -->
+                <div id="featured-events" class="ms-section-bar">
+                    <div>
+                        <p class="ms-eyebrow">Calendar Spotlight</p>
+                        <h2 class="ms-title">Featured Events</h2>
+                    </div>
+
+                    <div class="ms-stepper-bar">
+                        <span class="ms-counter ms-tabular" data-text="counterLabel"></span>
+                        <button type="button" data-on-click="onPrev" aria-label="Previous featured event" class="ms-arrow-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="m12 19-7-7 7-7"></path>
+                                <path d="M19 12H5"></path>
+                            </svg>
+                        </button>
+                        <button type="button" data-on-click="onNext" aria-label="Next featured event" class="ms-arrow-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Banner-First Cinema Stage -->
+                <article
+                    aria-roledescription="slide"
+                    data-attr-aria-label="activeEvent.title"
+                    data-attr-class="stageSlideClass"
+                    data-on-pointerdown="onStagePointerDown"
+                    data-on-pointermove="onStagePointerMove"
+                    data-on-pointerup="onStagePointerUp"
+                    data-on-pointercancel="onStagePointerCancel"
+                >
+                    <figure
+                        data-attr-class="mediaFigureClass"
+                        data-on-dragover="onBannerDragOver"
+                        data-on-dragleave="onBannerDragLeave"
+                        data-on-drop="onBannerDrop"
+                    >
+                        <div class="ms-featured-visual" data-attr-style="stageVisualStyle">
+                            <img
+                                data-if="!hasImageError &amp;&amp; isBannerFitMode"
+                                data-key="activeBannerKey + ':bg'"
+                                data-attr-src="activeImageSrc"
+                                alt=""
+                                aria-hidden="true"
+                                class="ms-featured-backdrop" />
+                            <img
+                                data-if="!hasImageError"
+                                data-key="activeBannerKey"
+                                data-attr-src="activeImageSrc"
+                                data-attr-alt="activeEvent.imageAlt"
+                                data-attr-class="mediaImageClass"
+                                referrerpolicy="no-referrer"
+                                decoding="async"
+                                data-on-load="onImageLoad"
+                                data-on-error="onImageError" />
+                            <div data-else="" class="ms-featured-fallback" role="img" data-attr-aria-label="activeEvent.imageAlt">
+                                <span aria-hidden="true" class="ms-diamond"></span>
+                                <p class="ms-eyebrow is-xs" data-text="activeEvent.eyebrow"></p>
+                                <p class="ms-featured-fallback-title" data-text="activeEvent.title"></p>
+                                <p class="ms-featured-fallback-meta ms-tabular">
+                                    <template data-text="activeEvent.dateLabel"></template> · <template data-text="activeEvent.timeLabel"></template>
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                data-on-click="onPrev"
+                                aria-label="Previous featured slide"
+                                class="ms-stage-arrow is-prev"
+                            >
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                data-on-click="onNext"
+                                aria-label="Next featured slide"
+                                class="ms-stage-arrow is-next"
+                            >
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div data-if="state.isDraggingBanner" class="ms-banner-drop-overlay" aria-live="polite">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                                <circle cx="9" cy="9" r="2"></circle>
+                                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
+                            </svg>
+                            <span>Drop picture to preview in banner stage</span>
+                        </div>
+
+                        <p data-if="state.uploadFeedback" class="ms-banner-feedback" role="alert" data-text="state.uploadFeedback"></p>
+
+                        <figcaption class="ms-featured-caption">
+                            <span class="ms-featured-caption-group">
+                                <span class="ms-featured-caption-index ms-tabular" data-text="counterLabel"></span>
+                                <span aria-hidden="true" class="ms-featured-caption-sep"></span>
+                                <span class="ms-featured-caption-eyebrow" data-text="activeEvent.eyebrow"></span>
+                            </span>
+                            <span class="ms-featured-caption-right">
+                                <span class="ms-featured-caption-format ms-tabular" data-text="captionMetaLabel"></span>
+                                <button
+                                    data-if="hasCustomBanner"
+                                    type="button"
+                                    data-on-click="onResetBanner"
+                                    class="ms-caption-reset-btn"
+                                    title="Restore default event picture"
+                                >
+                                    Reset
+                                </button>
+                            </span>
+                        </figcaption>
+                    </figure>
+
+                    <div class="ms-featured-details">
+                        <div data-key="activeBannerKey + ':brief'" class="ms-featured-brief">
+                            <p class="ms-eyebrow ms-tabular">
+                                <template data-text="activeEvent.eyebrow"></template> · <template data-text="timingLabel"></template>
+                            </p>
+                            <h3 class="ms-featured-title" data-text="activeEvent.title"></h3>
+                            <p class="ms-featured-subtitle" data-text="activeEvent.subtitle"></p>
+
+                            <div class="ms-featured-topics">
+                                <p class="ms-micro-label">Key Focus Areas</p>
+                                <ul>
+                                    <template data-each="activeEvent.topics" data-as="topic" data-key="topic">
+                                        <li>
+                                            <span aria-hidden="true" class="ms-diamond"></span>
+                                            <span data-text="topic"></span>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+
+                            <div class="ms-speakers-list">
+                                <template data-each="activeEvent.speakers" data-as="speaker" data-key="speaker.name">
+                                    <div class="ms-speaker-row">
+                                        <span aria-hidden="true" class="ms-avatar-badge" data-text="getInitials(speaker.name)"></span>
+                                        <p>
+                                            <strong data-text="speaker.name"></strong> · <span data-text="speaker.role"></span>
+                                        </p>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="ms-featured-ledger-panel">
+                            <ul class="ms-featured-meta-list">
+                                <li class="ms-tabular">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M8 2v4"></path>
+                                        <path d="M16 2v4"></path>
+                                        <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                                        <path d="M3 10h18"></path>
+                                    </svg>
+                                    <span data-text="activeEvent.dateLabel"></span>
+                                </li>
+                                <li class="ms-tabular">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                    <span data-text="activeEvent.timeLabel"></span>
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path>
+                                        <rect x="2" y="6" width="14" height="12" rx="2"></rect>
+                                    </svg>
+                                    <span data-text="activeEvent.formatLabel"></span>
+                                </li>
+                            </ul>
+
+                            <div class="ms-featured-actions">
+                                <p class="ms-featured-note">
+                                    Includes live faculty Q&amp;A and digital executive workbook
+                                </p>
+                                <div class="ms-btn-cluster">
+                                    <button
+                                        type="button"
+                                        data-on-click="onReserveSeat"
+                                        data-attr-class="qtyInBag &gt; 0 ? 'ms-btn-gold-outline ms-tabular' : 'ms-btn-gold ms-tabular'"
+                                        data-text="reserveButtonLabel"></button>
+                                    <button type="button" data-on-click="onViewOutline" class="ms-btn-outline">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text" aria-hidden="true">
+                                            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                                            <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                            <path d="M10 9H8"></path>
+                                            <path d="M16 13H8"></path>
+                                            <path d="M16 17H8"></path>
+                                        </svg>
+                                        <span>Outline</span>
+                                    </button>
+                                    <button
+                                        data-if="activeEvent.icsStartUTC"
+                                        type="button"
+                                        data-on-click="onDownloadIcs"
+                                        data-attr-aria-label="'Save ' + activeEvent.title + ' to calendar'"
+                                        title="Download calendar invite (.ics)"
+                                        class="ms-arrow-btn"
+                                    >
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M8 2v4"></path>
+                                            <path d="M16 2v4"></path>
+                                            <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                                            <path d="M3 10h18"></path>
+                                            <path d="M10 16h4"></path>
+                                            <path d="M12 14v4"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Slide Selector Dock -->
+                <div data-ref="dock" role="tablist" aria-label="Featured event selector" class="ms-featured-dock">
+                    <template data-each="events" data-as="ev" data-key="ev.id">
+                        <button
+                            type="button"
+                            role="tab"
+                            data-attr-aria-selected="ev_index === state.activeIndex ? 'true' : 'false'"
+                            data-on-click="() =&gt; this.onSelectSlide(ev_index)"
+                            data-attr-class="ev_index === state.activeIndex ? 'ms-slide-pill is-selected' : 'ms-slide-pill'"
+                        >
+                            <img data-attr-src="getEventImage(ev)" alt="" aria-hidden="true" class="ms-slide-thumb" />
+                            <span class="ms-slide-copy">
+                                <span class="ms-slide-kicker ms-tabular">
+                                    <template data-text="formatSlideIndex(ev_index)"></template> · <template data-text="ev.formatLabel"></template><template data-if="hasEventCustomBanner(ev)"> · Custom</template>
+                                </span>
+                                <span class="ms-slide-title" data-text="ev.title"></span>
+                            </span>
+                        </button>
+                    </template>
+                </div>
+            </div>
+        </section>
+    </template>

@@ -1,0 +1,361 @@
+<template data-template="mansmith_v2.AboutPage">
+        <div class="ms-about-page-wrap">
+            <section id="about-us" aria-labelledby="ms-about-heading" class="ms-about-section">
+            <div class="ms-container">
+                <!-- Editorial Breadcrumb Bar -->
+                <div class="ms-about-topbar">
+                    <nav aria-label="Breadcrumb" class="ms-about-breadcrumb">
+                        <button
+                            type="button"
+                            data-on-click="onBackHome"
+                            class="ms-about-crumb-link"
+                        >
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m15 18-6-6 6-6"></path>
+                            </svg>
+                            <span>Home</span>
+                        </button>
+                        <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                        <span aria-current="page" class="ms-about-crumb-current">About Us</span>
+                    </nav>
+                    <span class="ms-about-established ms-tabular">Est. 1990 · Philippines &amp; Asia</span>
+                </div>
+
+                <!-- Two-Column Balanced Editorial Split -->
+                <div class="ms-about-grid">
+                    <!-- Left Column: Framed Workshop Photo + Hairline Institutional Ledger -->
+                    <aside class="ms-about-media-col">
+                        <figure class="ms-about-photo-card">
+                            <div class="ms-about-photo-frame">
+                                <img
+                                    data-if="!state.imageError"
+                                    data-attr-src="photoUrl"
+                                    alt="Mansmith and Fielders facilitators and participants collaborating during an interactive executive training workshop"
+                                    referrerpolicy="no-referrer"
+                                    data-on-error="onImageError"
+                                    class="ms-about-photo-img" />
+                                <div data-else="" class="ms-about-photo-fallback">
+                                    <span>Mansmith &amp; Fielders Workshop</span>
+                                </div>
+                            </div>
+                            <figcaption class="ms-about-photo-caption">
+                                <span class="ms-about-caption-kicker">Facilitator-Practitioners</span>
+                                <span class="ms-about-caption-text">Executive experience backed by practical knowledge transfer</span>
+                            </figcaption>
+                        </figure>
+
+                        <dl class="ms-about-facts">
+                            <template data-each="institutionFacts" data-as="fact" data-key="fact.label">
+                                <div class="ms-about-fact-row">
+                                    <dt class="ms-about-fact-label" data-text="fact.label"></dt>
+                                    <dd class="ms-about-fact-value ms-tabular" data-text="fact.value"></dd>
+                                </div>
+                            </template>
+                        </dl>
+                    </aside>
+
+                    <!-- Right Column: Who We Are Narrative, Actions & Interactive Methodology -->
+                    <div class="ms-about-copy-col">
+                        <span class="ms-eyebrow">About Mansmith &amp; Fielders, Inc.</span>
+                        <h1 id="ms-about-heading" class="ms-about-title">Who We Are</h1>
+                        <div aria-hidden="true" class="ms-about-rule"></div>
+
+                        <p class="ms-about-lead">
+                            Established in 1990, Mansmith and Fielders, Inc is the leading training and consultancy
+                            company in the Philippines offering the widest range of marketing and sales, strategy and
+                            innovation courses in Asia. Setting the bar one notch higher, Mansmith's strength lies in
+                            its team of facilitators-practitioners whose top management, corporate, and entrepreneurial
+                            experiences are backed by a solid academic foundation that facilitates applicable transfer
+                            of knowledge and best practices. Our comprehensive programs are both insightful and
+                            practical which participants can easily understand and apply in their respective industries.
+                        </p>
+
+                        <div class="ms-about-actions">
+                            <button
+                                type="button"
+                                data-on-click="onOpenWhoWeArePage"
+                                class="ms-btn-gold ms-btn-sheen"
+                            >
+                                <span>Click here to learn more</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </button>
+
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.onContactDesk()"
+                                class="ms-btn-outline"
+                            >
+                                Inquire With Us
+                            </button>
+                        </div>
+
+                        <!-- Interactive Training Program Methodology Design -->
+                        <div class="ms-about-methodology">
+                            <div class="ms-about-method-head">
+                                <h2 class="ms-about-method-title">Training Program Methodology Design</h2>
+                            </div>
+
+                            <ul class="ms-about-method-grid">
+                                <template data-each="methodologyItems" data-as="item" data-key="item.index">
+                                    <li class="ms-about-method-item">
+                                        <span class="ms-about-method-top">
+                                            <span class="ms-about-method-num ms-tabular" data-text="item.index"></span>
+                                            <span class="ms-about-method-tag" data-text="item.shortTag"></span>
+                                        </span>
+                                        <span class="ms-about-method-label" data-text="item.label"></span>
+                                        <span class="ms-about-method-detail" data-text="item.detail"></span>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+            <!-- Vision, Mission & Core Values Section -->
+            <section id="about-vision-values" aria-labelledby="ms-vision-heading" class="ms-vision-section">
+                <div aria-hidden="true" class="ms-vision-aura"></div>
+                <div class="ms-container ms-vision-inner">
+                    <div class="ms-vision-grid">
+                        <!-- Left Column: Our Vision and Mission Manifesto -->
+                        <div class="ms-vision-col">
+                            <div class="ms-vision-manifesto">
+                                <div aria-hidden="true" class="ms-vision-rim"></div>
+                                <div class="ms-vision-manifesto-body">
+                                    <span class="ms-eyebrow">Purpose &amp; Direction</span>
+                                    <h2 id="ms-vision-heading" class="ms-vision-title">Our Vision and Mission</h2>
+                                    <p class="ms-vision-lead">
+                                        We are Mansmith. We will be the premiere gateway to:
+                                    </p>
+
+                                    <ol class="ms-vision-list">
+                                        <template data-each="visionMissionPillars" data-as="pillar" data-key="pillar.index">
+                                            <li class="ms-vision-item">
+                                                <span class="ms-vision-num ms-tabular" data-text="pillar.index"></span>
+                                                <span class="ms-vision-text" data-text="pillar.text"></span>
+                                            </li>
+                                        </template>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Our Core Values Architectural Grid (1 Featured + 2x2) -->
+                        <div class="ms-values-col">
+                            <div class="ms-values-header">
+                                <div>
+                                    <span class="ms-eyebrow">Guiding Principles</span>
+                                    <h2 class="ms-values-title">Our Core Values</h2>
+                                </div>
+                                <span class="ms-values-meta ms-tabular">5 Institutional Pillars</span>
+                            </div>
+
+                            <ol class="ms-values-bento">
+                                <template data-each="coreValues" data-as="val" data-key="val.index">
+                                    <li data-attr-class="val.index === '01' ? 'ms-value-card is-featured' : 'ms-value-card'">
+                                        <div class="ms-value-card-head">
+                                            <span class="ms-value-num ms-tabular" data-text="val.index"></span>
+                                            <span aria-hidden="true" class="ms-value-rule"></span>
+                                        </div>
+                                        <h3 class="ms-value-name" data-text="val.title"></h3>
+                                        <p class="ms-value-desc" data-text="val.description"></p>
+                                    </li>
+                                </template>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leadership & Faculty Section: Partners + Speakers Bureau -->
+            <section id="about-speakers" aria-labelledby="ms-speakers-heading" class="ms-speakers-section">
+                <div class="ms-container ms-speakers-inner">
+                    <!-- Managing Partners -->
+                    <div id="about-partners" class="ms-about-partners">
+                        <div class="ms-about-partners-header">
+                            <div>
+                                <div class="ms-sb-eyebrow ms-about-partners-eyebrow">
+                                    <span aria-hidden="true" class="ms-sb-eyebrow-rule"></span>
+                                    <span>Executive Leadership</span>
+                                </div>
+                                <h2 class="ms-about-partners-title">Partners</h2>
+                            </div>
+                            <span class="ms-values-meta ms-tabular">Principal Strategists</span>
+                        </div>
+
+                        <div class="ms-about-partners-grid">
+                            <template data-each="partners" data-as="partner" data-key="partner.index">
+                                <article class="ms-sb-card ms-about-partner-card">
+                                    <button
+                                        type="button"
+                                        data-on-click="() =&gt; this.onContactDesk(partner.inquiryTopic)"
+                                        data-attr-aria-label="'Request Executive Advisory with ' + partner.name"
+                                        class="ms-sb-media ms-partner-media"
+                                    >
+                                        <span class="ms-sb-media-idx ms-tabular" data-text="partner.index"></span>
+                                        <div class="ms-sb-zoom-stage">
+                                            <div aria-hidden="true" class="ms-sb-studio-aura"></div>
+                                            <div aria-hidden="true" class="ms-sb-studio-ring"></div>
+                                            <div class="ms-about-partner-avatar ms-sb-portrait">
+                                                <img
+                                                    data-attr-src="partnersPhotoUrl"
+                                                    data-attr-alt="partner.name + ' — ' + partner.role"
+                                                    loading="lazy"
+                                                    draggable="false"
+                                                    referrerpolicy="no-referrer"
+                                                    data-attr-class="partner.cropClass" />
+                                            </div>
+                                        </div>
+                                    </button>
+
+                                    <div class="ms-partner-info">
+                                        <div class="ms-partner-top">
+                                            <span class="ms-partner-focus" data-text="partner.focus"></span>
+                                            <h3 class="ms-sb-name ms-partner-name" data-text="partner.name"></h3>
+                                            <p class="ms-sb-role ms-partner-role-wrap" data-text="partner.role"></p>
+                                            <p class="ms-partner-bio" data-text="partner.bio"></p>
+                                            <a
+                                                href="mailto:info@mansmith.net"
+                                                data-on-click.prevent="() =&gt; this.onContactDesk(partner.inquiryTopic)"
+                                                data-attr-title="'Inquire for Executive Advisory with ' + partner.name"
+                                                class="ms-sb-email ms-partner-email"
+                                                data-text="partner.email"></a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Editorial Speakers Bureau Showcase -->
+                    <div
+                        data-ref="sbShowcase"
+                        data-attr-class="state.speakersInView ? 'ms-sb-showcase is-inview' : 'ms-sb-showcase'"
+                    >
+                        <div class="ms-sb-head-row">
+                            <header class="ms-sb-header">
+                                <div
+                                    class="ms-sb-eyebrow ms-sb-reveal"
+                                    style="--sb-delay: 0s; --sb-dist: 32px;"
+                                >
+                                    <span aria-hidden="true" class="ms-sb-eyebrow-rule"></span>
+                                    <span>Speakers Bureau</span>
+                                </div>
+
+                                <h2
+                                    id="ms-speakers-heading"
+                                    class="ms-sb-headline ms-sb-reveal"
+                                    style="--sb-delay: 0.15s; --sb-dist: 40px;"
+                                >
+                                    Practitioners Built For <span class="ms-sb-serif-accent">Strategy</span>
+                                </h2>
+
+                                <p
+                                    class="ms-sb-subhead ms-sb-reveal"
+                                    style="--sb-delay: 0.3s; --sb-dist: 40px;"
+                                >
+                                    Facilitators-practitioners leading marketing, sales, insight, digital,
+                                    business development, and strategic alliance capabilities across Asia.
+                                </p>
+                            </header>
+
+                            <div
+                                class="ms-sb-toolbar ms-sb-reveal"
+                                style="--sb-delay: 0.35s; --sb-dist: 30px;"
+                            >
+                                <span class="ms-sb-count ms-tabular">7 Chief Strategists</span>
+                                <div class="ms-sb-nav-group">
+                                    <button
+                                        type="button"
+                                        data-on-click="() =&gt; this.onScrollSpeakers(-1)"
+                                        data-attr-disabled="!state.sbCanScrollPrev ? 'disabled' : undefined"
+                                        aria-label="Scroll speakers left"
+                                        class="ms-sb-nav-btn"
+                                    >
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="m15 18-6-6 6-6"></path>
+                                        </svg>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        data-on-click="() =&gt; this.onScrollSpeakers(1)"
+                                        data-attr-disabled="!state.sbCanScrollNext ? 'disabled' : undefined"
+                                        aria-label="Scroll speakers right"
+                                        class="ms-sb-nav-btn"
+                                    >
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="m9 18 6-6-6-6"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Horizontally Drag-Scrollable Portrait Row -->
+                        <div class="ms-sb-track-wrap">
+                            <div
+                                data-ref="sbTrack"
+                                data-on-scroll="onSbScroll"
+                                data-on-pointerdown="onSbPointerDown"
+                                data-on-pointermove="onSbPointerMove"
+                                data-on-pointerup="onSbPointerUp"
+                                data-on-pointercancel="onSbPointerCancel"
+                                data-on-mouseleave="onSbPointerCancel"
+                                aria-label="Mansmith Speakers Bureau"
+                                data-attr-class="state.sbDragging ? 'ms-sb-scroll is-dragging' : 'ms-sb-scroll'"
+                            >
+                                <template data-each="speakers" data-as="speaker" data-key="speaker.index">
+                                    <article
+                                        class="ms-sb-card ms-sb-reveal"
+                                        data-attr-style="speaker.delayStyle"
+                                    >
+                                        <div class="ms-sb-media">
+                                            <span class="ms-sb-media-idx ms-tabular" data-text="speaker.index"></span>
+                                            <div class="ms-sb-zoom-stage">
+                                                <div aria-hidden="true" class="ms-sb-studio-aura"></div>
+                                                <div aria-hidden="true" class="ms-sb-studio-ring"></div>
+                                                <div class="ms-speaker-avatar ms-sb-portrait">
+                                                    <img
+                                                        data-attr-src="speakersPhotoUrl"
+                                                        data-attr-alt="speaker.name"
+                                                        loading="lazy"
+                                                        draggable="false"
+                                                        referrerpolicy="no-referrer"
+                                                        data-attr-class="speaker.cropClass" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="ms-sb-details">
+                                            <h3 class="ms-sb-name" data-text="speaker.name"></h3>
+                                            <a
+                                                href="mailto:info@mansmith.net"
+                                                data-on-click.prevent="() =&gt; this.onContactDesk(speaker.inquiryTopic)"
+                                                data-attr-title="'Inquire with Mansmith for ' + speaker.name"
+                                                class="ms-sb-email"
+                                                data-text="speaker.email"></a>
+                                            <p class="ms-sb-role" data-attr-title="speaker.role" data-text="speaker.role"></p>
+                                        </div>
+                                    </article>
+                                </template>
+                            </div>
+
+                            <!-- Subtle Scroll Progress Track -->
+                            <div class="ms-sb-progress-row">
+                                <div class="ms-sb-progress-bar">
+                                    <div
+                                        class="ms-sb-progress-fill"
+                                        data-attr-style="'width: ' + state.sbProgressPct + '%;'"></div>
+                                </div>
+                                <span class="ms-sb-drag-hint">Drag or scroll to explore</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>

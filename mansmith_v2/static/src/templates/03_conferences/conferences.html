@@ -1,0 +1,292 @@
+<template data-template="mansmith_v2.ConferencesPage">
+        <div class="ms-conf-page-wrap">
+            <section id="conferences-page" aria-labelledby="ms-conf-heading" class="ms-conf-hero-section">
+                <div aria-hidden="true" class="ms-vision-aura"></div>
+                <div class="ms-container ms-conf-inner">
+                    <!-- Editorial Breadcrumb Bar -->
+                    <div class="ms-about-topbar">
+                        <nav aria-label="Breadcrumb" class="ms-about-breadcrumb">
+                            <button
+                                type="button"
+                                data-on-click="onBackHome"
+                                class="ms-about-crumb-link"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                                <span>Home</span>
+                            </button>
+                            <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                            <span aria-current="page" class="ms-about-crumb-current">Conferences</span>
+                        </nav>
+                        <span class="ms-about-established ms-tabular">Best in Marketing · 6 Focused Summits</span>
+                    </div>
+
+                    <!-- Centered Editorial Header & Opening Overview -->
+                    <header class="ms-conf-editorial-header">
+                        <span class="ms-eyebrow">Annual Executive &amp; Industry Gatherings</span>
+                        <h1 id="ms-conf-heading" class="ms-conf-main-title">Conferences</h1>
+                        <div aria-hidden="true" class="ms-conf-title-rule"></div>
+                        <p class="ms-conf-intro-lead">
+                            Mansmith's well-attended conference, an exciting collection of activities for a range of
+                            consumer demographics, represents the best in marketing.
+                        </p>
+
+                        <!-- Interactive Track Filter Tabs -->
+                        <div role="tablist" aria-label="Filter summits by audience track" class="ms-filter-tabs ms-conf-tabs">
+                            <template data-each="tracks" data-as="trk" data-key="trk.id">
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    data-attr-aria-selected="state.activeTrack === trk.id ? 'true' : 'false'"
+                                    data-on-click="() =&gt; this.onSetTrack(trk.id)"
+                                    data-attr-class="state.activeTrack === trk.id ? 'ms-filter-tab is-active' : 'ms-filter-tab'"
+                                    data-text="trk.label"></button>
+                            </template>
+                        </div>
+                    </header>
+
+                    <!-- Symmetrical 2-Column Editorial Summit Grid -->
+                    <div class="ms-conf-bento">
+                        <template data-each="filteredSummits" data-as="summit" data-key="summit.id">
+                            <article class="ms-conf-card">
+                                <div class="ms-conf-card-meta-row">
+                                    <span class="ms-value-num ms-tabular" data-text="summit.index"></span>
+                                    <span aria-hidden="true" class="ms-value-rule"></span>
+                                    <span class="ms-conf-card-kicker" data-text="summit.kicker"></span>
+                                </div>
+
+                                <div class="ms-conf-card-head">
+                                    <div class="ms-conf-emblem" aria-hidden="true">
+                                        <template data-if="summit.logoKey === 'market-masters'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_77ed017a.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img" />
+                                        </template>
+                                        <template data-elif="summit.logoKey === 'innovation'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_8a82f493.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img" />
+                                        </template>
+                                        <template data-elif="summit.logoKey === 'brand-summit'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_317af662.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img" />
+                                        </template>
+                                        <template data-elif="summit.logoKey === 'sales-summit'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_76dff5c0.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img" />
+                                        </template>
+                                        <template data-elif="summit.logoKey === 'ymma-summit'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_8c89add5.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img" />
+                                        </template>
+                                        <template data-else="">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_84a6e667.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img" />
+                                        </template>
+                                    </div>
+
+                                    <div class="ms-conf-card-titles">
+                                        <h2 class="ms-conf-card-title" data-text="summit.title"></h2>
+                                        <p class="ms-conf-card-audience" data-text="summit.audience"></p>
+                                    </div>
+                                </div>
+
+                                <p class="ms-conf-card-detail" data-text="summit.detail"></p>
+                            </article>
+                        </template>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: SYMMETRIC COVERFLOW SUMMIT SHOWCASE -->
+            <section
+                id="conferences-summits"
+                aria-labelledby="ms-conf-summits-heading"
+                class="ms-conf-summits-section"
+            >
+                <div aria-hidden="true" class="ms-cf-stage-aura"></div>
+
+                <div class="ms-cf-container">
+                    <header class="ms-cf-header">
+                        <span class="ms-eyebrow">Annual Summits</span>
+                        <h2 id="ms-conf-summits-heading" class="ms-cf-heading">Summit Lineup</h2>
+                    </header>
+                </div>
+
+                <!-- Full-Width Coverflow Carousel Block -->
+                <div
+                    data-on-pointerdown="onCarouselPointerDown"
+                    data-on-pointermove="onCarouselPointerMove"
+                    data-on-pointerup="onCarouselPointerUp"
+                    data-on-pointercancel="onCarouselPointerCancel"
+                    data-on-mouseleave="onCarouselPointerCancel"
+                    data-on-wheel="onCarouselWheel"
+                    data-on-keydown="onCarouselKeyDown"
+                    role="region"
+                    aria-roledescription="carousel"
+                    aria-label="Mansmith Annual Summits Coverflow"
+                    data-attr-class="state.isDragging ? 'ms-cf-carousel is-dragging' : 'ms-cf-carousel'"
+                >
+                    <div aria-hidden="true" class="ms-cf-edge-fade is-left"></div>
+                    <div aria-hidden="true" class="ms-cf-edge-fade is-right"></div>
+
+                    <!-- Fixed-Order 8-Card 3D Coverflow Stage -->
+                    <div data-ref="cfStage" class="ms-cf-stage">
+                        <template data-each="coverflowCards" data-as="slot" data-key="slot.card.id">
+                            <button
+                                type="button"
+                                data-on-click="() =&gt; this.onSelectSummitSlot(slot)"
+                                data-attr-aria-label="slot.isCenter ? 'Open ' + slot.card.title + ' details' : 'Focus ' + slot.card.title"
+                                data-attr-aria-pressed="slot.isCenter ? 'true' : 'false'"
+                                data-attr-aria-hidden="slot.isHidden ? 'true' : undefined"
+                                data-attr-tabindex="slot.isHidden ? '-1' : undefined"
+                                data-attr-class="slot.cardClass"
+                            >
+                                <div aria-hidden="true" class="ms-cf-card-rim"></div>
+
+                                <div class="ms-cf-card-plaque">
+                                    <div class="ms-cf-artwork">
+                                        <template data-if="slot.card.logoKey === 'market-masters'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_77ed017a.png"
+                                                alt="Mansmith Market Masters Conference"
+                                                class="ms-cf-logo-img" />
+                                        </template>
+                                        <template data-elif="slot.card.logoKey === 'innovation'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_8a82f493.png"
+                                                alt="Mansmith Innovation"
+                                                class="ms-cf-logo-img" />
+                                        </template>
+                                        <template data-elif="slot.card.logoKey === 'brand-summit'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_317af662.png"
+                                                alt="Brand Summit"
+                                                class="ms-cf-logo-img" />
+                                        </template>
+                                        <template data-elif="slot.card.logoKey === 'sales-summit'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_76dff5c0.png"
+                                                alt="Sales Summit"
+                                                class="ms-cf-logo-img" />
+                                        </template>
+                                        <template data-elif="slot.card.logoKey === 'b2b-summit'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_97315bf1.png"
+                                                alt="Mansmith B2B Summit"
+                                                class="ms-cf-logo-img" />
+                                        </template>
+                                        <template data-elif="slot.card.logoKey === 'ymma-summit'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_8c89add5.png"
+                                                alt="Young Market Masters Summit"
+                                                class="ms-cf-logo-img" />
+                                        </template>
+                                        <template data-elif="slot.card.logoKey === 'day8-msme'">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_84a6e667.png"
+                                                alt="Day 8 Business Academy MSME Summit"
+                                                class="ms-cf-logo-img" />
+                                        </template>
+                                        <template data-else="">
+                                            <img
+                                                src="/mansmith_v2/static/src/img/media/image_148c5bc8.png"
+                                                alt="Senseitional — Sensei Student Summit"
+                                                class="ms-cf-logo-img" />
+                                        </template>
+                                    </div>
+                                </div>
+
+                                <!-- Signature Diagonal Wedge + Architectural Index Base -->
+                                <div aria-hidden="true" class="ms-cf-card-footband">
+                                    <svg viewBox="0 0 400 28" preserveAspectRatio="none" class="ms-cf-card-wedge">
+                                        <polygon points="0,28 400,0 400,28" fill="#0d132b"></polygon>
+                                    </svg>
+                                    <div class="ms-cf-card-base">
+                                        <span class="ms-cf-card-idx ms-tabular" data-text="slot.card.indexLabel"></span>
+                                        <span class="ms-cf-card-base-rule"></span>
+                                    </div>
+                                </div>
+
+                                <div aria-hidden="true" class="ms-cf-scrim"></div>
+                            </button>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Active Summit Details Cross-Fading Below -->
+                <div class="ms-cf-container">
+                    <div class="ms-cf-details" aria-live="polite">
+                        <template data-each="[state.swapTick]" data-as="tick" data-key="tick">
+                            <div data-attr-class="activeDetailsClass">
+                                <span class="ms-cf-active-num ms-tabular" data-text="activeSummitStepLabel"></span>
+                                <h3 class="ms-cf-active-title" data-text="activeSummitCard.title"></h3>
+                                <p class="ms-cf-active-caption" data-text="activeSummitCard.caption"></p>
+                                <div class="ms-cf-active-actions">
+                                    <button
+                                        type="button"
+                                        data-on-click="() =&gt; this.onLearnMore(activeSummitCard.catalogId)"
+                                        class="ms-btn-gold ms-btn-sheen"
+                                    >
+                                        <span>Learn More</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M5 12h14"></path>
+                                            <path d="m12 5 7 7-7 7"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Bottom Navigation Bar: Compact Stepper + Pagination Dots -->
+                        <div class="ms-cf-controls">
+                            <button
+                                type="button"
+                                data-on-click="onPrevSummit"
+                                aria-label="Previous summit"
+                                class="ms-cf-mini-nav"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                            </button>
+
+                            <div class="ms-cf-dots" role="tablist" aria-label="Select summit">
+                                <template data-each="summitCards" data-as="dot" data-key="dot.id">
+                                    <button
+                                        type="button"
+                                        role="tab"
+                                        data-attr-aria-selected="dot_index === state.activeSummitIndex ? 'true' : 'false'"
+                                        data-attr-aria-label="dot.title"
+                                        data-on-click="() =&gt; this.onJumpSummit(dot_index)"
+                                        data-attr-class="dot_index === state.activeSummitIndex ? 'ms-cf-dot is-active' : 'ms-cf-dot'"></button>
+                                </template>
+                            </div>
+
+                            <button
+                                type="button"
+                                data-on-click="onNextSummit"
+                                aria-label="Next summit"
+                                class="ms-cf-mini-nav"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>

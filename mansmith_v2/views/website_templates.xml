@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="showcase_page" name="Mansmith Executive 3D Showcase">
+        <html lang="en" data-ms-theme="dark">
+            <head>
+                <meta charset="UTF-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+                <title>Mansmith Executive 3D Showcase | Mansmith and Fielders, Inc.</title>
+                <meta
+                    name="description"
+                    content="Executive learning, conferences, awards, mentor publications, and 3D showcase platform for Mansmith and Fielders, Inc."
+                />
+                <meta property="og:title" content="Mansmith Executive 3D Showcase"/>
+                <meta
+                    property="og:description"
+                    content="Executive learning, conferences, awards, mentor publications, and 3D showcase platform for Mansmith and Fielders, Inc."
+                />
+                <meta property="og:type" content="website"/>
+                <link rel="icon" type="image/png" href="/mansmith_v2/static/src/img/mansmith-logo.png"/>
+                <link rel="preconnect" href="https://fonts.googleapis.com"/>
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+                <link
+                    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap"
+                    rel="stylesheet"
+                />
+                <link rel="stylesheet" href="/mansmith_v2/static/src/css/mansmith.css"/>
+            </head>
+            <body>
+                <div id="mansmith-root"></div>
+                <script type="application/json" id="mansmith-templates-json"><t t-out="templates_json"/></script>
+                <script>
+                    (function () {
+                        var el = document.getElementById("mansmith-templates-json");
+                        if (el) {
+                            window.__MANSMITH_TEMPLATES__ = JSON.parse(el.textContent || "{}");
+                        }
+                    })();
+                </script>
+                <script src="/mansmith_v2/static/lib/three/three-studio-vendor.js"></script>
+                <script type="module" src="/mansmith_v2/static/src/js/app.js"></script>
+            </body>
+        </html>
+    </template>
+
+    <record id="menu_mansmith_showcase" model="website.menu">
+        <field name="name">Mansmith Showcase</field>
+        <field name="url">/mansmith</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">20</field>
+    </record>
+</odoo>

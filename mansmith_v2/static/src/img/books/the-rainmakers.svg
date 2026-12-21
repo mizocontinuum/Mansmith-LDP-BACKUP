@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 1000" width="660" height="1000">
+  <defs>
+    <linearGradient id="navyBg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#1b4459"/>
+      <stop offset="55%" stop-color="#122b3d"/>
+      <stop offset="100%" stop-color="#091823"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3d478"/>
+      <stop offset="50%" stop-color="#d4a63f"/>
+      <stop offset="100%" stop-color="#a67c1e"/>
+    </linearGradient>
+  </defs>
+  <rect width="660" height="1000" fill="url(#navyBg)"/>
+  <rect x="28" y="28" width="604" height="944" fill="none" stroke="url(#foil)" stroke-width="2" opacity="0.55"/>
+  <rect x="44" y="44" width="572" height="912" fill="none" stroke="url(#foil)" stroke-width="1" opacity="0.3"/>
+  <text x="330" y="112" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3.5" fill="#d4a63f" text-anchor="middle">25TH ANNIVERSARY SPECIAL</text>
+  <line x1="180" y1="134" x2="480" y2="134" stroke="url(#foil)" stroke-width="1.5"/>
+  <text x="330" y="232" font-family="'Georgia', serif" font-size="34" font-weight="700" letter-spacing="6" fill="#f8fafc" text-anchor="middle">THE</text>
+  <text x="330" y="316" font-family="'Georgia', serif" font-size="72" font-weight="700" letter-spacing="3" fill="url(#foil)" text-anchor="middle">RAINMAKERS</text>
+  <!-- Rain / architectural crest -->
+  <g transform="translate(330 530)" stroke="url(#foil)" fill="none">
+    <circle cx="0" cy="0" r="132" stroke-width="2" opacity="0.75"/>
+    <circle cx="0" cy="0" r="96" stroke-width="1.5" opacity="0.45"/>
+    <line x1="-60" y1="-88" x2="-60" y2="88" stroke-width="2.5" opacity="0.7"/>
+    <line x1="-20" y1="-108" x2="-20" y2="108" stroke-width="2.5"/>
+    <line x1="20" y1="-108" x2="20" y2="108" stroke-width="2.5"/>
+    <line x1="60" y1="-88" x2="60" y2="88" stroke-width="2.5" opacity="0.7"/>
+    <circle cx="0" cy="0" r="42" fill="#122b3d" stroke-width="3"/>
+    <text x="0" y="11" font-family="'Georgia', serif" font-size="30" font-weight="700" fill="#f3d478" stroke="none" text-anchor="middle">25</text>
+  </g>
+  <text x="330" y="732" font-family="'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="500" fill="#e2e8f0" text-anchor="middle">Marketing and Strategy Lessons</text>
+  <text x="330" y="768" font-family="'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="500" fill="#e2e8f0" text-anchor="middle">From 25 Top CEOs</text>
+  <rect x="210" y="830" width="240" height="2" fill="url(#foil)"/>
+  <text x="330" y="886" font-family="'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="5" fill="#f8fafc" text-anchor="middle">JOSIAH GO</text>
+  <text x="330" y="924" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#d4a63f" text-anchor="middle">MANSMITH &amp; FIELDERS</text>
+</svg>
